@@ -18,6 +18,7 @@ import PriceIncludes from "../components/laser/PriceIncludes";
 import CompactAdvantages from "../components/laser/CompactAdvantages";
 import LaserFAQ from "../components/laser/LaserFAQ";
 import CityFAQ from "../components/CityFAQ";
+import CitySeoText from "../components/CitySeoText";
 import CityLenses from "../components/CityLenses";
 import MidPageCta from "../components/conversion/MidPageCta";
 import WhatsAppFunnel from "../components/conversion/WhatsAppFunnel";
@@ -64,6 +65,7 @@ export default function HomePage() {
       <Doctors />
       <Reviews />
       {IS_ALMATY && <AlmatyPhotoGallery />}
+      <CitySeoText />
       <CityFAQ />
       <WhatsAppFunnel />
       <Booking />

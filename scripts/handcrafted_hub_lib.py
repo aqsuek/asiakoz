@@ -49,6 +49,7 @@ class HubConfig:
     remove_sections: tuple[str, ...] = ("iol", "secondary")
     extra_replacements: list = field(default_factory=list)
     section_overrides: dict[str, str] = field(default_factory=dict)
+    remove_sections: list[str] = field(default_factory=list)
 
 
 def replace_section(html: str, section_id: str, inner_html: str) -> str:
@@ -154,6 +155,9 @@ def apply(html: str, rules: list) -> str:
         else:
             html = html.replace(old, new)
     return html
+
+
+HUB_PRICES = {"deti": ("10000", "20000"), "diagnostika": ("10000", "20000"), "glaukoma": ("20000", None), "icl": ("20000", None)}
 
 
 def remove_section(html: str, section_id: str) -> str:
@@ -420,9 +424,16 @@ def render_hub(cfg: HubConfig, source: Path | None = None) -> tuple[str, str]:
 
     for section_id, content in cfg.section_overrides.items():
         html = replace_section(html, section_id, content)
+    for section_id in cfg.remove_sections:
+        html = remove_section(html, section_id)
 
     html = global_scrub(html)
     html = patch_json_ld(html, cfg)
+    # The katarakta template carries the cataract price (from 450 000 ₸); hubs show their own
+    # entry price instead, otherwise Google and ChatGPT quote cataract prices for kids pages.
+    lo, hi = HUB_PRICES.get(cfg.dx_id, ("20000", None))
+    html = re.sub(r'"lowPrice": "\d+",(\s*"highPrice": "\d+",)?',
+                  f'"lowPrice": "{lo}",' + (f' "highPrice": "{hi}",' if hi else ""), html)
 
     # WhatsApp links
     html = re.sub(

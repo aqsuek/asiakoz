@@ -47,6 +47,48 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   <meta name="twitter:image" content="https://asiakoz.com/images/clinic-building.png" />
   <link rel="stylesheet" href="/css/style.css?v=20261129c" />
   <link rel="preload" as="image" href="/images/clinic-building.png?v=20260824d" />
+  <style>
+    .cataract-medical-visual {
+      position: relative;
+      overflow: hidden;
+      width: min(100%, 920px);
+      margin: 26px auto 4px;
+      border: 1px solid rgba(14,165,233,0.18);
+      border-radius: 22px;
+      background: #edfaff;
+      box-shadow: 0 18px 42px rgba(14,116,144,0.13);
+    }
+    .cataract-medical-visual img {
+      display: block;
+      width: 100%;
+      height: auto;
+      aspect-ratio: 3 / 2;
+      object-fit: cover;
+    }
+    .cataract-medical-visual figcaption {
+      position: absolute;
+      right: 14px;
+      bottom: 14px;
+      left: 14px;
+      padding: 10px 13px;
+      border: 1px solid rgba(255,255,255,0.78);
+      border-radius: 13px;
+      background: rgba(255,255,255,0.9);
+      backdrop-filter: blur(8px);
+      color: #365469;
+      font-size: 13px;
+      line-height: 1.5;
+    }
+    @media (max-width: 700px) {
+      .cataract-medical-visual { margin-top: 20px; border-radius: 18px; }
+      .cataract-medical-visual figcaption {
+        position: static;
+        border: 0;
+        border-radius: 0;
+        background: rgba(255,255,255,0.94);
+      }
+    }
+  </style>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -55,7 +97,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
         "@type": "MedicalWebPage",
         "@id": "https://asiakoz.com/diagnostika-almaty/#webpage",
         "url": "https://asiakoz.com/diagnostika-almaty/",
-        "name": "Проверка зрения в Алматы — от 20 000 ₸",
+        "name": "Операция катаракты в Алматы — цена от 450 000 ₸ | asiakoz",
         "description": "Проверка зрения у офтальмолога (окулиста) в Алматы: острота, давление, глазное дно, ОКТ по показаниям. От 20 000 ₸. Турецкие врачи, Райымбека, 176а.",
         "inLanguage": "ru-KZ",
         "isPartOf": { "@id": "https://asiakoz.com/#website" },
@@ -171,8 +213,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
         "offers": {
           "@type": "AggregateOffer",
           "priceCurrency": "KZT",
-          "lowPrice": "10000",
-          "highPrice": "20000",
+          "lowPrice": "10000", "highPrice": "20000",
           "availability": "https://schema.org/InStock",
           "url": "https://asiakoz.com/diagnostika-almaty/#price",
           "description": "Проверка зрения у офтальмолога (окулиста) в Алматы: острота, давление, глазное дно, ОКТ по показаниям. От 20 000 ₸. Турецкие врачи, Райымбека, 176а."
@@ -196,7 +237,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <div class="container">
     <header class="site-header">
       <a href="/" class="logo" title="AsiaKoz"><img src="/images/logo-asiakoz.png" alt="AsiaKoz" class="logo-img" width="160" height="40" /></a>
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              <nav class="header-nav" aria-label="Основная навигация">
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          <nav class="header-nav" aria-label="Основная навигация">
         <a href="/#about">О клинике</a>
         <a href="/#services">Услуги</a>
         <a href="/#doctors">Врачи</a>
@@ -226,7 +267,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <section class="seo-hero spa-hero diagnostika-hero">
       <div class="diagnostika-hero__text">
         <div class="spa-eyebrow">AsiaKoz · Алматы</div>
-        <h1>Диагностика зрения в Алматы: полное обследование перед лечением</h1>
+        <h1>Удаление катаракты в Алматы</h1>
         <p>
           Перед любой операцией и при жалобах на зрение нужна диагностика, а не «запись сразу на лазер».
           В клинике AsiaKoz в Алматы проверяем остроту зрения, рефракцию, внутриглазное давление, глазное дно;
@@ -294,29 +335,13 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     </section>
 
     <section class="section" id="why-almaty">
-      <h2 class="section-title">Почему выбирают AsiaKoz в Алматы</h2>
-      <p class="section-subtitle">
-        Филиал AsiaKoz в Алматы специализируется на диагностике катаракты, факоэмульсификации и подборе искусственного хрусталика.
-        План лечения врач определяет после обследования, а не по рекламным обещаниям.
-      </p>
-      <div class="why-grid">
-        <article class="card">
-          <h3 class="card-title">Команда врачей в Алматы</h3>
-          <p class="card-text">В филиале работают Мехмет Есат Текер, Орел Талип, Алия Ганимуратовна Усманова и главный врач Нурмухамед Мусай. Катаракту оперируют Мехмет Есат Текер, Орел Талип и Алия Усманова.</p>
-        </article>
-        <article class="card">
-          <h3 class="card-title">Индивидуальный план лечения</h3>
-          <p class="card-text">Тактика лечения подбирается по диагнозу, стадии и динамике. Полная диагностика и приём специалиста — от 20 000 ₸.</p>
-        </article>
-        <article class="card">
-          <h3 class="card-title">Понятный маршрут лечения</h3>
-          <p class="card-text">Сначала обследование, затем обсуждение тактики и ожидаемого результата. Точная стоимость называется после диагностики.</p>
-        </article>
-        <article class="card">
-          <h3 class="card-title">Филиал в Алматы</h3>
-          <p class="card-text">Адрес: проспект Райымбека, 176а. WhatsApp +7 700 360 01 80, call-центр +7 777 888 01 80. Подробности о клинике — на <a class="link" href="/almaty/">странице филиала Алматы</a>.</p>
-        </article>
-      </div>
+      <h2 class="section-title">Почему проверяют зрение в AsiaKoz Алматы</h2>
+      <ul class="plain-list">
+        <li>комплексная проверка зрения у офтальмолога (окулиста) за один визит;</li>
+        <li>приём турецкого врача — 20 000 ₸, включены диагностика, врач и переводчик; у казахстанского врача — 10 000–15 000 ₸;</li>
+        <li>если найдена катаракта, глаукома или нужна лазерная коррекция — лечение в той же клинике;</li>
+        <li>проспект Райымбека, 176а; пн–пт 09:00–17:00, сб до 14:00.</li>
+      </ul>
     </section>
 
     <section class="section" id="what">
@@ -336,27 +361,20 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     </section>
 
     <section class="section" id="when">
-      <h2 class="section-title">Когда нужна операция при катаракте</h2>
-      <p>
-        Решение об операции принимается не только по степени помутнения хрусталика, но и по тому, насколько катаракта влияет на повседневную жизнь пациента.
-        Операция может рассматриваться, если снижение зрения мешает читать, работать, водить автомобиль, ориентироваться в пространстве или выполнять обычные бытовые задачи.
-      </p>
-      <p style="margin-top:12px;">
-        Срок операции определяет офтальмолог после диагностики с учётом состояния второго глаза, сетчатки, зрительного нерва и сопутствующих заболеваний.
-      </p>
-      <p class="section-note">Не следует самостоятельно ждать, пока катаракта «созреет». Оптимальный срок лечения определяет врач.</p>
+      <h2 class="section-title">Кому и когда нужна проверка зрения</h2>
+      <ul class="plain-list">
+        <li>после 40 лет — раз в 1–2 года, даже если ничего не беспокоит (ранняя глаукома протекает без симптомов);</li>
+        <li>при сахарном диабете и гипертонии — раз в год, чтобы не пропустить изменения сетчатки;</li>
+        <li>если зрение стало хуже, появились «туман», вспышки, плавающие точки, двоение;</li>
+        <li>перед лазерной коррекцией, подбором очков или линз;</li>
+        <li>детям — перед садом, школой и затем ежегодно.</li>
+      </ul>
     </section>
 
     <section class="section" id="without-surgery">
-      <h2 class="section-title">Можно ли вылечить катаракту без операции</h2>
-      <p>
-        Глазные капли, витамины и упражнения не могут вернуть прозрачность уже помутневшему хрусталику.
-        Они могут назначаться при других состояниях глаза, но не заменяют хирургическое лечение катаракты.
-      </p>
-      <p style="margin-top:12px;">
-        Основной метод восстановления прозрачности оптической системы глаза при катаракте — удаление помутневшего хрусталика и имплантация искусственной линзы.
-        Необходимость и срок операции определяет врач.
-      </p>
+      <h2 class="section-title">Чем проверка у офтальмолога отличается от проверки в оптике</h2>
+      <p>В оптике обычно измеряют только остроту зрения и подбирают очки. Офтальмолог дополнительно измеряет внутриглазное давление, осматривает хрусталик, сетчатку и зрительный нерв.</p>
+      <p style="margin-top:12px;">Поэтому именно на приёме у врача выявляют глаукому, катаракту, изменения сетчатки при диабете и другие заболевания на ранней стадии.</p>
     </section>
 
     <section class="section" id="diagnostics">
@@ -367,6 +385,104 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <li>осмотр глазного дна;</li>
         <li>ОКТ, периметрия, топография — по показаниям.</li>
       </ul>
+    </section>
+
+    <section class="section" id="iol">
+      <h2 class="section-title">Какой искусственный хрусталик выбрать</h2>
+      <p class="section-subtitle">
+        Искусственный хрусталик, или ИОЛ, устанавливается внутрь глаза вместо помутневшего естественного хрусталика.
+        Это не контактная линза: её не снимают на ночь. Выбор зависит от состояния глаза, астигматизма, образа жизни, зрительных задач и бюджета пациента.
+      </p>
+      <p>
+        Контактные линзы и очки не возвращают прозрачность уже помутневшему хрусталику.
+        При катаракте основной метод — факоэмульсификация с имплантацией ИОЛ по показаниям врача.
+      </p>
+      <figure class="cataract-medical-visual">
+        <img src="/images/katarakta/illustrations/cataract-iol-replacement-3d.webp" alt="3D-иллюстрация помутневшего хрусталика и положения интраокулярной линзы" width="1200" height="800" loading="lazy" />
+        <figcaption>Схематическая иллюстрация: помутневший естественный хрусталик удаляют, а рассчитанную интраокулярную линзу устанавливают внутрь глаза.</figcaption>
+      </figure>
+      <div class="iol-table-wrap" role="region" aria-label="Сравнение типов искусственных хрусталиков" tabindex="0">
+        <table class="iol-table">
+          <thead>
+            <tr>
+              <th scope="col">Тип ИОЛ</th>
+              <th scope="col">Для каких задач</th>
+              <th scope="col">Очки после операции</th>
+              <th scope="col">Важно знать</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">Монофокальная</th>
+              <td>Фокус преимущественно на одном расстоянии, чаще вдаль</td>
+              <td>Для чтения и работы вблизи часто нужны очки</td>
+              <td>Подходит широкому кругу пациентов по показаниям врача</td>
+            </tr>
+            <tr>
+              <th scope="row">Торическая</th>
+              <td>Катаракта и роговичный астигматизм</td>
+              <td>Зависимость от очков зависит от расчёта и состояния глаза</td>
+              <td>Подходит не каждому; нужны точные измерения</td>
+            </tr>
+            <tr>
+              <th scope="row">Мультифокальная / трифокальная</th>
+              <td>Зрение на нескольких расстояниях</td>
+              <td>Может уменьшить зависимость от очков, но не гарантирует отказ от них</td>
+              <td>Возможность имплантации определяется после диагностики</td>
+            </tr>
+            <tr>
+              <th scope="row">EDOF</th>
+              <td>Расширенный диапазон: даль и средняя дистанция</td>
+              <td>Для мелкого текста вблизи очки могут понадобиться</td>
+              <td>Подходит не всем пациентам</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="iol-compare">
+        <article>
+          <h3>Монофокальная ИОЛ</h3>
+          <ul>
+            <li>Обеспечивает фокус преимущественно на одном расстоянии.</li>
+            <li>Чаще выбирается настройка зрения вдаль.</li>
+            <li>Для чтения и работы вблизи могут понадобиться очки.</li>
+            <li>Подходит широкому кругу пациентов по показаниям врача.</li>
+          </ul>
+        </article>
+        <article>
+          <h3>Торическая ИОЛ</h3>
+          <ul>
+            <li>Применяется при катаракте и роговичном астигматизме.</li>
+            <li>Позволяет одновременно заменить хрусталик и скорректировать часть астигматизма.</li>
+            <li>Подходит не каждому пациенту.</li>
+            <li>Требует точных предварительных измерений.</li>
+          </ul>
+        </article>
+        <article>
+          <h3>Мультифокальная или трифокальная ИОЛ</h3>
+          <ul>
+            <li>Предназначена для зрения на нескольких расстояниях.</li>
+            <li>Может уменьшить зависимость от очков.</li>
+            <li>Не гарантирует полный отказ от очков.</li>
+            <li>Возможность имплантации определяется после диагностики.</li>
+          </ul>
+        </article>
+        <article>
+          <h3>EDOF-ИОЛ</h3>
+          <ul>
+            <li>Обеспечивает расширенный диапазон фокуса.</li>
+            <li>Может быть удобна для зрения вдаль и на среднем расстоянии.</li>
+            <li>Для мелкого текста вблизи могут понадобиться очки.</li>
+            <li>Подходит не всем пациентам.</li>
+          </ul>
+        </article>
+      </div>
+      <p class="section-note">
+        Даже премиальная ИОЛ не гарантирует идеальное зрение или полный отказ от очков.
+        Ожидаемый результат зависит от состояния роговицы, сетчатки, зрительного нерва и других индивидуальных факторов.
+        Отдельные страницы: <a class="link" href="/toricheskie-linzy-almaty/">торические ИОЛ</a> и
+        <a class="link" href="/multifokalnye-linzy-almaty/">мультифокальные ИОЛ</a>.
+      </p>
     </section>
 
     <section class="section" id="exam-types">
@@ -383,16 +499,13 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <p class="section-note">Указанная стоимость ориентировочная и не является публичной офертой.</p>
     </section>
     <section class="section" id="how">
-      <h2 class="section-title">Как проходит лечение</h2>
+      <h2 class="section-title">Как проходит проверка зрения</h2>
       <div class="steps-grid">
-        <div class="step-card"><div class="step-num">1</div><h3>Диагностика</h3><p>Врач подтверждает диагноз, оценивает состояние глаза и проводит необходимые измерения.</p></div>
-        <div class="step-card"><div class="step-num">2</div><h3>Выбор ИОЛ</h3><p>Хирург обсуждает с пациентом зрительные задачи и подбирает подходящий тип искусственного хрусталика.</p></div>
-        <div class="step-card"><div class="step-num">3</div><h3>Подготовка</h3><p>Пациент получает список необходимых анализов и индивидуальные рекомендации.</p></div>
-        <div class="step-card"><div class="step-num">4</div><h3>Факоэмульсификация</h3><p>Через микроразрез хирург удаляет помутневший хрусталик и подготавливает место для установки ИОЛ.</p></div>
-        <div class="step-card"><div class="step-num">5</div><h3>Имплантация ИОЛ</h3><p>Внутрь глаза устанавливается искусственный хрусталик с рассчитанной оптической силой.</p></div>
-        <div class="step-card"><div class="step-num">6</div><h3>Наблюдение</h3><p>После операции пациент получает назначения и график контрольных осмотров.</p></div>
+        <div class="step-card"><div class="step-num">1</div><h3>Острота и рефракция</h3><p>Таблица, авторефрактометр, подбор коррекции.</p></div>
+        <div class="step-card"><div class="step-num">2</div><h3>Давление</h3><p>Тонометрия — основной тест на глаукому.</p></div>
+        <div class="step-card"><div class="step-num">3</div><h3>Осмотр глаза</h3><p>Щелевая лампа, глазное дно; ОКТ и поля зрения — по показаниям.</p></div>
+        <div class="step-card"><div class="step-num">4</div><h3>Заключение</h3><p>Диагноз и письменный план: наблюдение, очки, капли, лазер или операция.</p></div>
       </div>
-      <p class="section-note">Сама операция часто занимает около 15–20 минут, но точное время зависит от клинической ситуации.</p>
     </section>
 
     <section class="section" id="surgeon">
@@ -487,55 +600,15 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       </div>
     </section>
 
-    <section class="section" id="preparation">
-      <h2 class="section-title">Подготовка к операции</h2>
-      <p>
-        После диагностики врач выдаёт индивидуальный список анализов и заключений.
-        Он зависит от возраста, общего состояния здоровья, сопутствующих заболеваний и выбранной тактики операции.
-      </p>
-      <ul class="plain-list">
-        <li>сообщить врачу обо всех заболеваниях и аллергиях;</li>
-        <li>предоставить список принимаемых лекарств;</li>
-        <li>не отменять препараты самостоятельно;</li>
-        <li>пройти назначенные анализы;</li>
-        <li>уточнить режим приёма лекарств в день операции;</li>
-        <li>заранее договориться о сопровождении домой;</li>
-        <li>взять документы и результаты обследований.</li>
-      </ul>
-    </section>
-
     <section class="section" id="recovery">
-      <h2 class="section-title">Восстановление и контроль</h2>
-      <p>
-        Зрение после операции может улучшаться постепенно. Скорость восстановления зависит от состояния глаза, выбранной ИОЛ и сопутствующих заболеваний.
-        Важно использовать назначенные препараты и соблюдать график контрольных осмотров.
-      </p>
-      <div class="grid-2" style="margin-top:16px;">
-        <div class="card"><div class="card-title">Капли</div><p class="card-text">Используйте препараты только по схеме, назначенной врачом.</p></div>
-        <div class="card"><div class="card-title">Гигиена</div><p class="card-text">Не трите глаз и соблюдайте рекомендации по умыванию и уходу.</p></div>
-        <div class="card"><div class="card-title">Физическая нагрузка</div><p class="card-text">Срок возвращения к спорту и тяжёлой работе определяет хирург.</p></div>
-        <div class="card"><div class="card-title">Работа и экран</div><p class="card-text">Возможность читать, работать за компьютером и вернуться к работе зависит от состояния глаза и рекомендаций врача.</p></div>
-        <div class="card"><div class="card-title">Контрольные осмотры</div><p class="card-text">Приходите на осмотры по индивидуальному графику, даже если самочувствие хорошее.</p></div>
-      </div>
-      <p class="section-note">Срочно свяжитесь с клиникой при резкой боли, внезапном снижении зрения, выраженном покраснении или других необычных симптомах.</p>
-    </section>
-
-    <section class="section" id="risks">
-      <h2 class="section-title">Возможные риски и ограничения</h2>
-      <p>
-        Любое лечение имеет риски и ограничения — их обсуждают на приёме до начала терапии.
-        Они зависят от исходного состояния глаза, сетчатки, зрительного нерва, сопутствующих заболеваний и сложности операции.
-      </p>
-      <p style="margin-top:12px;">
-        Перед лечением хирург объясняет ожидаемый результат, альтернативы и возможные осложнения.
-        Невозможно заранее гарантировать полное восстановление зрения или полный отказ от очков.
-      </p>
+      <h2 class="section-title">После диагностики</h2>
+      <p>Если в план входили капли для расширения зрачка, 2–4 часа может быть нечётким зрение вблизи и появится чувствительность к свету — лучше не садиться за руль сразу после приёма.</p>
     </section>
 
     <section class="section" id="reviews">
       <h2 class="section-title">Видеоотзывы пациентов</h2>
       <p>
-        На этой странице нет отдельных видео с подтверждённым диагнозом «катаракта», поэтому мы не подписываем чужие ролики как отзывы после ФЭК.
+        Узнайте, как пациенты оценивают приём, лечение и сопровождение в asiakoz.
         Реальные видеоотзывы пациентов AsiaKoz собраны в разделе
         <a class="link" href="/otzyvy-asiakoz-almaty/">отзывы о клинике</a>.
       </p>
@@ -604,6 +677,12 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     
     
     
+    <section class="section" id="cataract-diagnoses"><h2 class="section-title">Виды катаракты и связанные методы лечения</h2><div class="retina-related-grid"><p><a class="link" href="/vozrastnaya-diagnostika-almaty/">Возрастная катаракта</a></p><p><a class="link" href="/zrelaya-diagnostika-almaty/">Зрелая катаракта</a></p><p><a class="link" href="/diabeticheskaya-diagnostika-almaty/">Катаракта при сахарном диабете</a></p><p><a class="link" href="/travmaticheskaya-diagnostika-almaty/">Травматическая катаракта</a></p><p><a class="link" href="/vrozhdennaya-diagnostika-almaty/">Врождённая катаракта</a></p><p><a class="link" href="/vtorichnaya-diagnostika-almaty/">Вторичная катаракта</a></p><p><a class="link" href="/zamena-hrustalika-almaty/">Замена хрусталика при катаракте</a></p></div></section>
+    
+    
+    
+    
+    
     <!--city-links:start--><style>.city-links{margin:32px 0 8px;padding:20px 0;border-top:1px solid rgba(15,23,42,.08)}.city-links h2{font-size:18px;margin:0 0 12px}.city-links .cl-grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}.city-links h3{font-size:15px;margin:0 0 6px}.city-links ul{list-style:none;margin:0;padding:0}.city-links li a{display:inline-block;padding:5px 0;font-size:14px;color:#33545e}.city-links li a:hover{color:#00839a}</style><nav class="city-links" aria-label="Филиалы и услуги"><h2>Филиалы и услуги</h2><div class="cl-grid"><div><h3>Алматы</h3><ul><li><a href="/almaty/">Клиника в Алматы</a></li><li><a href="/laser/">Лазер SMILE</a></li><li><a href="/katarakta-almaty/">Катаракта</a></li><li><a href="/glaukoma-almaty/">Глаукома</a></li><li><a href="/vitrektomiya-almaty/">Витрэктомия</a></li><li><a href="/kosoglazie/">Косоглазие</a></li><li><a href="/deti-almaty/">Детский офтальмолог</a></li><li><a href="/diagnostika-almaty/">Проверка зрения</a></li></ul></div><div><h3>Актау</h3><ul><li><a href="/aktau/">Клиника в Актау</a></li><li><a href="/lazer-aktau/">Лазер SMILE</a></li><li><a href="/katarakta-aktau/">Катаракта</a></li><li><a href="/glaukoma-aktau/">Глаукома</a></li><li><a href="/vitrektomiya-aktau/">Витрэктомия</a></li><li><a href="/kosoglazie-aktau/">Косоглазие</a></li><li><a href="/deti-aktau/">Детский офтальмолог</a></li><li><a href="/diagnostika-aktau/">Проверка зрения</a></li></ul></div><div><h3>Шымкент</h3><ul><li><a href="/shymkent/">Клиника в Шымкенте</a></li><li><a href="/lazer-shymkent/">Лазер LASIK и PRK</a></li><li><a href="/katarakta-shymkent/">Катаракта</a></li><li><a href="/glaukoma-shymkent/">Глаукома</a></li><li><a href="/vitrektomiya-shymkent/">Витрэктомия</a></li><li><a href="/kosoglazie-shymkent/">Косоглазие</a></li><li><a href="/deti-shymkent/">Детский офтальмолог</a></li><li><a href="/diagnostika-shymkent/">Проверка зрения</a></li></ul></div><div><h3>AsiaKoz</h3><ul><li><a href="/doctors/">Врачи</a></li><li><a href="/prices/">Цены</a></li><li><a href="/smile-lasik-prk/">SMILE, LASIK или PRK</a></li><li><a href="/otzyvy-asiakoz-almaty/">Отзывы</a></li></ul></div></div></nav><!--city-links:end-->
     <footer class="site-footer">
       <div class="footer-inner">
@@ -634,5 +713,8 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
   <script src="/js/conversion.js?v=1"></script>
   <script src="/js/compliance.js?v=13"></script>
+
+  <script src="/js/lead-form-config.js?v=20261020-clean"></script>
+  <script src="/js/lead-form.js?v=20261020-clean"></script>
 </body>
 </html>
