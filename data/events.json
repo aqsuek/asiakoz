@@ -130019,5 +130019,17 @@
     "language": "ru",
     "session_id": "mx0tibb9-i3m3hfx4",
     "referrer": "https://asiakoz.com/"
+  },
+  {
+    "id": "1795898233970-0j7pr2",
+    "ts": 1795898233970,
+    "event": "page_view",
+    "page_path": "/laser/",
+    "city": "almaty",
+    "language": "ru",
+    "session_id": "mx0vf9ac-48po7l02",
+    "utm_source": "ig",
+    "utm_medium": "social",
+    "referrer": "https://l.instagram.com/"
   }
 ]
