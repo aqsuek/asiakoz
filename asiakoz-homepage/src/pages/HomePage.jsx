@@ -42,6 +42,7 @@ function LaserHome() {
       <PriceIncludes />
       <CompactAdvantages />
       <Reviews skipFirst />
+      <CitySeoText />
       <LaserFAQ />
       <WhatsAppFunnel />
       <Booking laserMode />

@@ -100,6 +100,8 @@ def main() -> None:
             continue
         lang = "kk" if '<html lang="kk"' in t else "ru"
         t2 = re.sub(re.escape(START) + r".*?" + re.escape(END), "", t, flags=re.S)
+        # /lazer-almaty/ is only a redirect to /laser/; link the real page directly.
+        t2 = t2.replace('href="/lazer-almaty/', 'href="/laser/').replace('href="/kk/lazer-almaty/', 'href="/kk/laser/')
         i = t2.find("<footer")
         t2 = t2[:i] + blocks[lang] + "\n    " + t2[i:]
         if t2 != t:
