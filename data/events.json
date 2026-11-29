@@ -130857,5 +130857,17 @@
     "language": "ru",
     "session_id": "mx21fqhd-thqw1h8a",
     "referrer": "https://asiakoz.com/news/"
+  },
+  {
+    "id": "1795970933298-7ll0ee",
+    "ts": 1795970933298,
+    "event": "page_view",
+    "page_path": "/shymkent/",
+    "city": "shymkent",
+    "language": "ru",
+    "session_id": "mx22pky8-ac4dvovq",
+    "utm_source": "ig",
+    "utm_medium": "social",
+    "referrer": "https://l.instagram.com/"
   }
 ]
