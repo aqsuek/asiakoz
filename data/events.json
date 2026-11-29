@@ -130536,5 +130536,15 @@
     "language": "kk",
     "session_id": "mx1imifg-u8hbxd9x",
     "referrer": "https://www.google.com/"
+  },
+  {
+    "id": "1795937685640-9ej62y",
+    "ts": 1795937685640,
+    "event": "page_view",
+    "page_path": "/",
+    "city": "aqtau",
+    "language": "ru",
+    "session_id": "mx1iwytb-zrmefmr6",
+    "referrer": "https://www.google.com/"
   }
 ]
