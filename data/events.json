@@ -130546,5 +130546,15 @@
     "language": "ru",
     "session_id": "mx1iwytb-zrmefmr6",
     "referrer": "https://www.google.com/"
+  },
+  {
+    "id": "1795937866242-naa9e6",
+    "ts": 1795937866242,
+    "event": "page_view",
+    "page_path": "/",
+    "city": "almaty",
+    "language": "ru",
+    "session_id": "mx1j0s4z-nvnguj29",
+    "utm_source": "chatgpt.com"
   }
 ]
