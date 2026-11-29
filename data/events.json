@@ -130330,5 +130330,17 @@
     "language": "ru",
     "session_id": "mx1at9br-wcdsecd0",
     "referrer": "https://asiakoz.com/smile-almaty/"
+  },
+  {
+    "id": "1795924317507-22xj67",
+    "ts": 1795924317507,
+    "event": "page_view",
+    "page_path": "/shymkent/",
+    "city": "shymkent",
+    "language": "ru",
+    "session_id": "mx1ayg2r-nbcoq1ly",
+    "utm_source": "ig",
+    "utm_medium": "social",
+    "referrer": "https://l.instagram.com/"
   }
 ]
