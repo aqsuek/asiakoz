@@ -130302,5 +130302,14 @@
     "city": "almaty",
     "language": "ru",
     "session_id": "mx18pq3d-sw2pfr2k"
+  },
+  {
+    "id": "1795920574195-mlfabu",
+    "ts": 1795920574195,
+    "event": "page_view",
+    "page_path": "/aktau/doctor/ali-keskin/",
+    "city": "aqtau",
+    "language": "ru",
+    "session_id": "mx18q8bz-wpgjazl4"
   }
 ]
