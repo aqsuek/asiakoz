@@ -131831,5 +131831,14 @@
     "language": "ru",
     "session_id": "mx2vw9r6-8qrztcdb",
     "referrer": "https://www.google.com/"
+  },
+  {
+    "id": "1796020164036-iao03y",
+    "ts": 1796020164036,
+    "event": "page_view",
+    "page_path": "/laser/",
+    "city": "almaty",
+    "language": "ru",
+    "session_id": "mx2i4g40-8rvqo3r4"
   }
 ]
