@@ -131694,5 +131694,15 @@
     "city": "aqtau",
     "language": "ru",
     "session_id": "mx2ubjv7-rng8ajhv"
+  },
+  {
+    "id": "1796017636587-msgg2w",
+    "ts": 1796017636587,
+    "event": "page_view",
+    "page_path": "/",
+    "city": "almaty",
+    "language": "ru",
+    "session_id": "mx2u3g3x-1ys308cd",
+    "referrer": "https://asiakoz.com/laser/"
   }
 ]
