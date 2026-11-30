@@ -131352,5 +131352,14 @@
     "language": "ru",
     "session_id": "mx2rpd67-j4u2dazf",
     "referrer": "http://localhost:8765/"
+  },
+  {
+    "id": "1796013612060-ntqkt7",
+    "ts": 1796013612060,
+    "event": "page_view",
+    "page_path": "/kk/laser/",
+    "city": "almaty",
+    "language": "kk",
+    "session_id": "mx2rpx5x-yv2mu03z"
   }
 ]
