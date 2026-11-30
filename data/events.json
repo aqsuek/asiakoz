@@ -131601,5 +131601,15 @@
     "city": "almaty",
     "language": "ru",
     "session_id": "mx2tyk9s-llig2f2y"
+  },
+  {
+    "id": "1796016865496-vuppe8",
+    "ts": 1796016865496,
+    "event": "page_view",
+    "page_path": "/",
+    "city": "almaty",
+    "language": "ru",
+    "session_id": "mx2rpd67-j4u2dazf",
+    "referrer": "http://localhost:8765/404.html"
   }
 ]
