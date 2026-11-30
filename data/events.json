@@ -131414,5 +131414,14 @@
     "city": "almaty",
     "language": "ru",
     "session_id": "mx2t6fi0-00iqbc1d"
+  },
+  {
+    "id": "1796015424363-u03dxx",
+    "ts": 1796015424363,
+    "event": "page_view",
+    "page_path": "/laser/",
+    "city": "almaty",
+    "language": "ru",
+    "session_id": "mx2t73tt-kr25lyiw"
   }
 ]
