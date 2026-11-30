@@ -131242,5 +131242,14 @@
     "language": "ru",
     "session_id": "mx2rpd67-j4u2dazf",
     "referrer": "http://localhost:8765/"
+  },
+  {
+    "id": "1796013126029-1ky7wi",
+    "ts": 1796013126029,
+    "event": "page_view",
+    "page_path": "/almaty/",
+    "city": "almaty",
+    "language": "ru",
+    "session_id": "mx2rpx5x-yv2mu03z"
   }
 ]
