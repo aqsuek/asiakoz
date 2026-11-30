@@ -131988,5 +131988,15 @@
     "language": "kk",
     "session_id": "mx32syx5-40rk4vjj",
     "referrer": "https://www.google.com/"
+  },
+  {
+    "id": "1796032930518-8x1rzn",
+    "ts": 1796032930518,
+    "event": "page_view",
+    "page_path": "/",
+    "city": "almaty",
+    "language": "ru",
+    "session_id": "mx33m0g2-efungkt0",
+    "referrer": "https://asiakoz.com/"
   }
 ]
