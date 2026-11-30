@@ -131732,5 +131732,14 @@
     "city": "almaty",
     "language": "ru",
     "session_id": "mx2uly69-xekjt4q2"
+  },
+  {
+    "id": "1796017841369-23b6l9",
+    "ts": 1796017841369,
+    "event": "page_view",
+    "page_path": "/almaty/",
+    "city": "almaty",
+    "language": "ru",
+    "session_id": "mx2umnt5-5sde9qus"
   }
 ]
