@@ -131771,5 +131771,15 @@
     "utm_source": "ig",
     "utm_medium": "social",
     "referrer": "https://l.instagram.com/"
+  },
+  {
+    "id": "1796018770869-3bkl8d",
+    "ts": 1796018770869,
+    "event": "page_view",
+    "page_path": "/shymkent/",
+    "city": "shymkent",
+    "language": "ru",
+    "session_id": "mx2v6if0-wl22b9e7",
+    "referrer": "https://www.google.com/"
   }
 ]
