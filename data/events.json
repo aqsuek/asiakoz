@@ -131111,5 +131111,14 @@
     "language": "ru",
     "session_id": "mx2r3v13-ir88jjxa",
     "referrer": "https://asiakoz.com/"
+  },
+  {
+    "id": "1796012091508-cd5alr",
+    "ts": 1796012091508,
+    "event": "page_view",
+    "page_path": "/almaty/",
+    "city": "almaty",
+    "language": "ru",
+    "session_id": "mx2r3v13-ir88jjxa"
   }
 ]
