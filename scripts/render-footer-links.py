@@ -56,6 +56,7 @@ EXTRA = [
     ("SMILE, LASIK или PRK", "SMILE, LASIK әлде PRK", "/smile-lasik-prk/", "/kk/smile-lasik-prk/"),
     ("Отзывы", "Пікірлер", "/otzyvy-asiakoz-almaty/", "/kk/otzyvy-asiakoz-almaty/"),
     ("Статьи", "Мақалалар", "/stati/", "/kk/stati/"),
+    ("Контакты", "Байланыс", "/kontakty/", "/kk/kontakty/"),
 ]
 
 CSS = (

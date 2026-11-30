@@ -29,7 +29,8 @@ STATIC_SKIP_PREFIXES = (
     "doctors/",
     "uslugi/",
     "news/",
-    "o-klinike/",  # own Kazakh text (render-about.py)
+    "o-klinike/",
+    "kontakty/",  # own Kazakh text (render-about.py)
     "stati/",  # articles have their own Kazakh text (render-articles.py)
     "admin/",
     "assets/",

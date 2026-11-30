@@ -101,7 +101,10 @@ def polish(t: str, kk: bool) -> str:
     t = re.sub(r'<a\b[^>]*target="_blank"[^>]*>', rel, t)
 
     # 5b. «О клинике» opens the About page, not a home-page anchor
-    t = t.replace('href="/#about"', 'href="/o-klinike/"').replace('href="/kk/#about"', 'href="/kk/o-klinike/"')
+    # Every menu item opens its own page, not a home-page block (owner's request 30.11.2026).
+    for anchor, page in (("about", "o-klinike"), ("services", "uslugi"), ("doctors", "doctors"),
+                         ("reviews", "otzyvy-asiakoz-almaty"), ("contacts", "kontakty")):
+        t = t.replace(f'href="/#{anchor}"', f'href="/{page}/"').replace(f'href="/kk/#{anchor}"', f'href="/kk/{page}/"')
 
     # 6. tiny inline text
     t = re.sub(r"font-size:\s*11px", "font-size:12px", t)

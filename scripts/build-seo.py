@@ -1617,6 +1617,9 @@ def main() -> None:
     about_script = ROOT / "scripts" / "render-about.py"
     if about_script.exists():
         subprocess.check_call([sys.executable, str(about_script)], cwd=str(ROOT))
+    contacts_script = ROOT / "scripts" / "render-contacts.py"
+    if contacts_script.exists():
+        subprocess.check_call([sys.executable, str(contacts_script)], cwd=str(ROOT))
     labels_script = ROOT / "scripts" / "render-table-labels.py"
     if labels_script.exists():
         subprocess.check_call([sys.executable, str(labels_script)], cwd=str(ROOT))

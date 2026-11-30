@@ -56,6 +56,9 @@ export function corporateAboutUrl() {
   return `${prefix}/o-klinike/`;
 }
 
+/** Menu pages: each item opens its own static page (owner's request 30.11.2026). */
+export const corporatePageUrl = (slug) => () => `${kkPrefix()}/${slug}/`;
+
 export function corporateNewsUrl() {
   const prefix = kkPrefix();
   return `${prefix}/news/`;

@@ -27,6 +27,7 @@ LINKS = [
     ("/katarakta-almaty/", "/kk/katarakta-almaty/", "Катаракта", "Катаракта"),
     ("/doctors/", "/kk/doctors/", "Врачи", "Дәрігерлер"),
     ("/prices/", "/kk/prices/", "Цены", "Бағалар"),
+    ("/kontakty/", "/kk/kontakty/", "Контакты", "Байланыс"),
 ]
 
 

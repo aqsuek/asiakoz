@@ -1,13 +1,14 @@
-import { corporateAboutUrl, corporateHomeUrl, corporateNewsUrl } from "./routes";
+import { corporateAboutUrl, corporateHomeUrl, corporateNewsUrl, corporatePageUrl } from "./routes";
 
 /** Corporate homepage menu — used on every branch and page. */
 export const CORPORATE_NAV_ITEMS = [
   { key: "about", href: corporateAboutUrl },
-  { key: "services", hash: "#services" },
-  { key: "doctors", hash: "#doctors" },
-  { key: "reviews", hash: "#reviews" },
+  { key: "services", href: corporatePageUrl("uslugi") },
+  { key: "doctors", href: corporatePageUrl("doctors") },
+  { key: "reviews", href: corporatePageUrl("otzyvy-asiakoz-almaty") },
+  { key: "prices", href: corporatePageUrl("prices") },
   { key: "news", href: corporateNewsUrl },
-  { key: "contacts", hash: "#contacts" },
+  { key: "contacts", href: corporatePageUrl("kontakty") },
 ];
 
 export function navItemHref(item) {
