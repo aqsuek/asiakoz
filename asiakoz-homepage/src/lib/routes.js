@@ -50,6 +50,12 @@ export function corporateHomeUrl(hash = "") {
   return `${prefix}/${h}`;
 }
 
+/** «О клинике» is its own static page (/o-klinike/), not a home-page anchor. */
+export function corporateAboutUrl() {
+  const prefix = kkPrefix();
+  return `${prefix}/o-klinike/`;
+}
+
 export function corporateNewsUrl() {
   const prefix = kkPrefix();
   return `${prefix}/news/`;

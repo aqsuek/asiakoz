@@ -100,6 +100,9 @@ def polish(t: str, kk: bool) -> str:
         return tag.replace(' target="_blank"', ' target="_blank" rel="noopener"', 1)
     t = re.sub(r'<a\b[^>]*target="_blank"[^>]*>', rel, t)
 
+    # 5b. «О клинике» opens the About page, not a home-page anchor
+    t = t.replace('href="/#about"', 'href="/o-klinike/"').replace('href="/kk/#about"', 'href="/kk/o-klinike/"')
+
     # 6. tiny inline text
     t = re.sub(r"font-size:\s*11px", "font-size:12px", t)
 

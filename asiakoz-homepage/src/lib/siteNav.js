@@ -1,8 +1,8 @@
-import { corporateHomeUrl, corporateNewsUrl } from "./routes";
+import { corporateAboutUrl, corporateHomeUrl, corporateNewsUrl } from "./routes";
 
 /** Corporate homepage menu — used on every branch and page. */
 export const CORPORATE_NAV_ITEMS = [
-  { key: "about", hash: "#about" },
+  { key: "about", href: corporateAboutUrl },
   { key: "services", hash: "#services" },
   { key: "doctors", hash: "#doctors" },
   { key: "reviews", hash: "#reviews" },

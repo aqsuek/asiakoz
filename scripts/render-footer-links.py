@@ -50,6 +50,7 @@ CITIES = [
     ]),
 ]
 EXTRA = [
+    ("О клинике", "Клиника туралы", "/o-klinike/", "/kk/o-klinike/"),
     ("Врачи", "Дәрігерлер", "/doctors/", "/kk/doctors/"),
     ("Цены", "Бағалар", "/prices/", "/kk/prices/"),
     ("SMILE, LASIK или PRK", "SMILE, LASIK әлде PRK", "/smile-lasik-prk/", "/kk/smile-lasik-prk/"),

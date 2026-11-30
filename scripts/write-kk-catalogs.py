@@ -133,7 +133,7 @@ def write_kk_uslugi() -> None:
 {footer_kk()}
   </div>
   <script src="/js/conversion.js?v=2"></script>
-  <script src="/js/compliance.js?v=13"></script>
+  <script src="/js/compliance.js?v=14"></script>
 </body>
 </html>
 """

@@ -1,0 +1,213 @@
+#!/usr/bin/env python3
+"""«О клинике» page: /o-klinike/ and /kk/o-klinike/.
+
+Why: until 30.11.2026 the menu item «О клинике» only scrolled to a four-card block on the
+home page; the site had no page that says who runs the clinic, where the branches are,
+which doctors work where, prices, ratings and the licence. Facts here come from the
+branch data (asiakoz-homepage/src/data/branches.js, ratings.js), the licence block on
+/glaznaya-klinika-almaty/ and the price list. Runs from build-seo.py.
+"""
+from __future__ import annotations
+
+import html
+import importlib.util
+import json
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+SITE = "https://asiakoz.com"
+_spec = importlib.util.spec_from_file_location("news", ROOT / "scripts" / "render-news-pages.py")
+news = importlib.util.module_from_spec(_spec)
+_spec.loader.exec_module(news)
+
+BRANCHES = [
+    {
+        "ru": "Алматы", "kk": "Алматы", "href": ("/almaty/", "/kk/almaty/"),
+        "addr": ("проспект Райымбека, 176А", "Райымбек даңғылы, 176А"),
+        "phone": "+7 777 888 01 80", "tel": "+77778880180", "wa": "77003600180", "wa_show": "+7 700 360 01 80",
+        "rating": ("4,9", "1 443", "https://2gis.kz/almaty/firm/70000001081905733/tab/reviews"),
+        "what": ("ReLEx SMILE, катаракта, витрэктомия, косоглазие, пересадка роговицы, глаукома, детский приём",
+                 "ReLEx SMILE, катаракта, витрэктомия, қылилық, мөлдір қабықты ауыстыру, глаукома, балалар қабылдауы"),
+    },
+    {
+        "ru": "Актау", "kk": "Ақтау", "href": ("/aktau/", "/kk/aqtau/"),
+        "addr": ("7А микрорайон, 11/3, 1 этаж", "7А шағынауданы, 11/3, 1-қабат"),
+        "phone": "+7 775 863 01 80", "tel": "+77758630180", "wa": "77758630180", "wa_show": "+7 775 863 01 80",
+        "rating": ("4,8", "521", "https://2gis.kz/aktau/firm/70000001104276081/tab/reviews"),
+        "what": ("ReLEx SMILE, косоглазие, катаракта, приём взрослых и детей",
+                 "ReLEx SMILE, қылилық, катаракта, ересектер мен балаларды қабылдау"),
+    },
+    {
+        "ru": "Шымкент", "kk": "Шымкент", "href": ("/shymkent/", "/kk/shymkent/"),
+        "addr": ("улица Байтурсынова, 86/7, мкр. Туран", "Байтұрсынов көшесі, 86/7, Тұран"),
+        "phone": "+7 708 075 01 80", "tel": "+77080750180", "wa": "77080750180", "wa_show": "+7 708 075 01 80",
+        "rating": ("4,9", "116", "https://2gis.kz/shymkent/firm/70000001116492847/tab/reviews"),
+        "what": ("LASIK и PRK, катаракта, диагностика, хирургия",
+                 "LASIK және PRK, катаракта, диагностика, хирургия"),
+    },
+]
+
+DOCTORS = [
+    ("/doctor-mehmet-esat-teker/", "Мехмет Есат Текер", "Мехмет Есат Текер", "Алматы", "Алматы",
+     "ведущий офтальмохирург: катаракта, роговица, лазерная коррекция", "жетекші офтальмохирург: катаракта, мөлдір қабық, лазерлік түзету"),
+    ("/doctor-orel/", "Орел Талип", "Орел Талип", "Алматы", "Алматы",
+     "офтальмохирург: витрэктомия, сетчатка, ReLEx SMILE (8 000+ лазерных коррекций)", "офтальмохирург: витрэктомия, тор қабық, ReLEx SMILE (8 000+ лазерлік түзету)"),
+    ("/doctor-aliya/", "Алия Усманова", "Алия Усманова", "Алматы", "Алматы",
+     "офтальмохирург высшей категории: катаракта", "жоғары санатты офтальмохирург: катаракта"),
+    ("/doctor-musay/", "Нурмухамед Мусай", "Нұрмұхамед Мусай", "Алматы", "Алматы",
+     "главный врач: глаукома, диагностика", "бас дәрігер: глаукома, диагностика"),
+    ("/doctor-ali-keskin/", "Али Кескин", "Али Кескин", "Актау", "Ақтау",
+     "офтальмохирург: косоглазие, ReLEx SMILE", "офтальмохирург: қылилық, ReLEx SMILE"),
+    ("/doctor-erol/", "Эрол Джошкун", "Эрол Джошкун", "Актау", "Ақтау",
+     "офтальмохирург: ReLEx SMILE, косоглазие", "офтальмохирург: ReLEx SMILE, қылилық"),
+    ("/doctor-nazgul/", "Назгуль Сагындыкова", "Назгуль Сагындыкова", "Актау", "Ақтау",
+     "врач-офтальмолог: приём взрослых и детей", "офтальмолог-дәрігер: ересектер мен балаларды қабылдау"),
+    ("/doctor-kadyr-kyrboga/", "Кадыр Кырбога", "Қадыр Қырбога", "Шымкент", "Шымкент",
+     "офтальмохирург из Турции", "Түркиядан келген офтальмохирург"),
+]
+
+PRICES = [
+    ("Приём турецкого офтальмолога (диагностика, врач и переводчик включены)", "Түрік офтальмологының қабылдауы (диагностика, дәрігер және аудармашы кіреді)", "20 000 ₸", "20 000 ₸"),
+    ("Приём казахстанского офтальмолога", "Қазақстандық офтальмолог қабылдауы", "10 000–15 000 ₸", "10 000–15 000 ₸"),
+    ("ReLEx SMILE, оба глаза (Алматы, Актау)", "ReLEx SMILE, екі көз (Алматы, Ақтау)", "650 000 ₸", "650 000 ₸"),
+    ("LASIK / PRK, оба глаза (Шымкент)", "LASIK / PRK, екі көз (Шымкент)", "от 300 000 / от 200 000 ₸", "300 000 / 200 000 ₸-ден"),
+    ("Операция катаракты", "Катаракта операциясы", "от 450 000 ₸", "450 000 ₸-ден"),
+    ("Операция при глаукоме", "Глаукома операциясы", "от 500 000 ₸", "500 000 ₸-ден"),
+    ("Операция на косоглазие", "Қылилық операциясы", "от 600 000 ₸", "600 000 ₸-ден"),
+    ("Витрэктомия", "Витрэктомия", "от 1 000 000 ₸", "1 000 000 ₸-ден"),
+]
+
+CSS = """  <style>
+  .ab{max-width:900px}.ab p,.ab li{font-size:17px;line-height:1.65}
+  .ab h2.section-title{font-size:24px;margin:34px 0 12px}
+  .ab-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:20px 0}
+  .ab-stat{background:var(--accent-soft);border-radius:14px;padding:14px}
+  .ab-stat b{display:block;font-size:24px;color:var(--accent-hover)}.ab-stat span{font-size:14px;color:var(--text-muted)}
+  .ab-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+  .ab-card{border:1px solid rgba(12,18,34,.1);border-radius:14px;padding:16px;background:#fff}
+  .ab-card h3{margin:0 0 8px;font-size:19px}.ab-card p{font-size:15px;margin:4px 0}
+  .ab-docs{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;list-style:none;padding:0}
+  .ab-docs li{border:1px solid rgba(12,18,34,.1);border-radius:12px;padding:12px 14px;font-size:15px}
+  .ab-docs a{font-weight:700;color:var(--text);text-decoration:none}.ab-docs a:hover{color:var(--accent)}
+  .ab-price{width:100%;border-collapse:collapse;font-size:15px}.ab-price td{padding:10px 8px;border-bottom:1px solid rgba(12,18,34,.08)}
+  .ab-price td:last-child{text-align:right;font-weight:700;white-space:nowrap}
+  .ab .ab-card a,.ab .ab-docs a{display:inline!important;padding:0!important;border:0!important;background:none!important;box-shadow:none!important;border-radius:0!important;font-size:inherit!important}
+  .ab h1.section-title{font-size:34px;line-height:1.2}
+  .ab .ab-card p a{color:var(--accent-hover);font-weight:600}
+  .ab .ab-card h3 a{color:var(--text);font-weight:800}
+  @media(max-width:760px){.ab h1.section-title{font-size:26px}.ab-stats{grid-template-columns:repeat(2,1fr)}.ab-grid,.ab-docs{grid-template-columns:1fr}}
+  </style>"""
+
+
+def render(lang: str) -> str:
+    kk = lang == "kk"
+    i = 1 if kk else 0
+    pre = "/kk" if kk else ""
+    h = html.escape
+    T = (lambda ru, kz: kz if kk else ru)
+
+    stats = [
+        ("3", T("филиала: Алматы, Актау, Шымкент", "филиал: Алматы, Ақтау, Шымкент")),
+        ("8", T("врачей, из них 5 хирургов из Турции", "дәрігер, оның 5-еуі Түркиядан келген хирург")),
+        ("4,9", T("рейтинг в 2ГИС, 1 443 оценки в Алматы", "2ГИС рейтингі, Алматыда 1 443 баға")),
+        ("8 000+", T("лазерных коррекций у Орел Талипа", "Орел Талиптің лазерлік түзетулері")),
+    ]
+    stats_html = "".join(f'<div class="ab-stat"><b>{h(a)}</b><span>{h(b)}</span></div>' for a, b in stats)
+
+    branches = ""
+    for b in BRANCHES:
+        r, cnt, url = b["rating"]
+        branches += (
+            f'<div class="ab-card"><h3><a class="link" href="{b["href"][i]}">{h(b["kk" if kk else "ru"])}</a></h3>'
+            f'<p>{h(b["addr"][i])}</p>'
+            f'<p>WhatsApp: <a href="https://wa.me/{b["wa"]}" target="_blank" rel="noopener" data-fixed-contact>{b["wa_show"]}</a></p>'
+            f'<p>{T("Пн–Пт 09:00–17:00, Сб до 14:00", "Дс–Жм 09:00–17:00, Сб 14:00-ге дейін")}</p>'
+            f'<p><a href="{url}" target="_blank" rel="noopener">2ГИС: ★ {r} · {cnt} {T("оценок", "баға")}</a></p>'
+            f'<p style="color:var(--text-muted)">{h(b["what"][i])}</p></div>'
+        )
+
+    docs = "".join(
+        f'<li><a href="{pre}{href}">{h(nk if kk else nr)}</a> · {h(ck if kk else cr)}<br>'
+        f'<span style="color:var(--text-muted)">{h(dk if kk else dr)}</span></li>'
+        for href, nr, nk, cr, ck, dr, dk in DOCTORS
+    )
+    prices = "".join(f"<tr><td>{h(k if kk else r)}</td><td>{h(vk if kk else vr)}</td></tr>" for r, k, vr, vk in PRICES)
+
+    title = T("О клинике AsiaKoz — глазные клиники в Алматы, Актау и Шымкенте",
+              "AsiaKoz клиникасы туралы — Алматы, Ақтау және Шымкенттегі көз клиникалары")
+    h1 = T("О клинике AsiaKoz", "AsiaKoz клиникасы туралы")
+    desc = T("AsiaKoz (Азиякөз) — сеть глазных клиник с турецкими офтальмохирургами: 3 филиала, врачи, цены, рейтинг 4,9 в 2ГИС, лицензия.",
+             "AsiaKoz (Азиякөз) — түрік офтальмохирургтері жұмыс істейтін көз клиникалары желісі: 3 филиал, дәрігерлер, бағалар, 2ГИС-те 4,9, лицензия.")
+
+    body = f"""    <article class="section ab">
+      <h1 class="section-title">{h1}</h1>
+      <p>{T("AsiaKoz (Азиякөз) — сеть офтальмологических клиник в Казахстане, где принимают и оперируют турецкие офтальмохирурги вместе с казахстанскими врачами. Мы делаем полный путь в одной клинике: диагностику, консультацию, лазерную коррекцию зрения, операции на хрусталике, сетчатке, роговице и глазных мышцах, наблюдение после лечения.",
+               "AsiaKoz (Азиякөз) — Қазақстандағы офтальмологиялық клиникалар желісі. Мұнда түрік офтальмохирургтері қазақстандық дәрігерлермен бірге қабылдап, ота жасайды. Барлық жол бір клиникада: диагностика, кеңес, лазерлік көру түзету, хрусталик, тор қабық, мөлдір қабық және көз бұлшықеттеріне ота, емнен кейінгі бақылау.")}</p>
+      <p>{T("Приём турецкого врача идёт с переводчиком, поэтому пациенту не нужно знать турецкий язык. План лечения и точную цену врач называет только после полной диагностики.",
+               "Түрік дәрігерінің қабылдауы аудармашымен өтеді, сондықтан пациентке түрік тілін білу қажет емес. Ем жоспары мен нақты бағаны дәрігер толық диагностикадан кейін ғана айтады.")}</p>
+      <div class="ab-stats">{stats_html}</div>
+
+      <h2 class="section-title">{T("Филиалы", "Филиалдар")}</h2>
+      <div class="ab-grid">{branches}</div>
+
+      <h2 class="section-title">{T("Врачи", "Дәрігерлер")}</h2>
+      <ul class="ab-docs">{docs}</ul>
+      <p><a class="link" href="{pre}/doctors/">{T("Все врачи и их опыт →", "Барлық дәрігерлер және тәжірибесі →")}</a></p>
+
+      <h2 class="section-title">{T("Что мы лечим", "Нені емдейміз")}</h2>
+      <ul class="plain-list">
+        <li><a class="link" href="{pre}/laser/">{T("Лазерная коррекция зрения ReLEx SMILE", "ReLEx SMILE лазерлік көру түзету")}</a> {T("— Алматы и Актау; LASIK и PRK — Шымкент", "— Алматы мен Ақтау; LASIK және PRK — Шымкент")}</li>
+        <li><a class="link" href="{pre}/katarakta-almaty/">{T("Катаракта", "Катаракта")}</a> {T("— замена хрусталика (линзы Alcon, Rayner)", "— хрусталикті ауыстыру (Alcon, Rayner линзалары)")}</li>
+        <li><a class="link" href="{pre}/vitrektomiya-almaty/">{T("Витрэктомия и болезни сетчатки", "Витрэктомия және тор қабық аурулары")}</a></li>
+        <li><a class="link" href="{pre}/kosoglazie/">{T("Косоглазие у детей и взрослых", "Балалар мен ересектердегі қылилық")}</a></li>
+        <li><a class="link" href="{pre}/peresadka-rogovitsy-almaty/">{T("Пересадка роговицы, кератоконус", "Мөлдір қабықты ауыстыру, кератоконус")}</a></li>
+        <li><a class="link" href="{pre}/glaukoma-almaty/">{T("Глаукома", "Глаукома")}</a>, <a class="link" href="{pre}/deti-almaty/">{T("детский офтальмолог", "балалар офтальмологы")}</a>, <a class="link" href="{pre}/diagnostika-almaty/">{T("диагностика зрения", "көру диагностикасы")}</a></li>
+      </ul>
+
+      <h2 class="section-title">{T("Цены", "Бағалар")}</h2>
+      <table class="ab-price"><tbody>{prices}</tbody></table>
+      <p style="color:var(--text-muted);font-size:15px">{T("Точная стоимость операции — после диагностики. Полный прайс:", "Отаның нақты бағасы — диагностикадан кейін. Толық баға тізімі:")} <a class="link" href="{pre}/prices/">{T("цены", "бағалар")}</a>.</p>
+
+      <h2 class="section-title">{T("Отзывы пациентов", "Пациенттер пікірлері")}</h2>
+      <p>{T("Рейтинг в 2ГИС: Алматы — 4,9 (1 443 оценки), Актау — 4,8 (521), Шымкент — 4,9 (116). Видеоотзывы пациентов собраны на странице", "2ГИС рейтингі: Алматы — 4,9 (1 443 баға), Ақтау — 4,8 (521), Шымкент — 4,9 (116). Пациенттердің видеопікірлері мына бетте:")} <a class="link" href="{pre}/otzyvy-asiakoz-almaty/">{T("отзывы", "пікірлер")}</a>.</p>
+
+      <h2 class="section-title" id="rekvizity">{T("Лицензия и реквизиты", "Лицензия және деректемелер")}</h2>
+      <p>{T("ТОО «ASIA KOZ», БИН 231040028960. Государственная лицензия на медицинскую деятельность № 23027526 от 20.12.2023, приложение 002 от 12.01.2024: офтальмология. Выдана Департаментом Комитета медицинского и фармацевтического контроля МЗ РК по городу Алматы.",
+               "«ASIA KOZ» ЖШС, БСН 231040028960. Медициналық қызметке арналған мемлекеттік лицензия № 23027526, 20.12.2023, 002 қосымша, 12.01.2024: офтальмология. ҚР ДСМ Медициналық және фармацевтикалық бақылау комитетінің Алматы қаласы бойынша департаменті берген.")}
+        <a class="link" href="https://elicense.kz/" target="_blank" rel="noopener">eLicense</a></p>
+      <p style="margin-top:24px"><a class="btn" href="https://wa.me/77003600180" target="_blank" rel="noopener">{T("Записаться в WhatsApp", "WhatsApp арқылы жазылу")}</a></p>
+    </article>"""
+
+    ld = {
+        "@context": "https://schema.org",
+        "@graph": [
+            {"@type": "AboutPage", "@id": f"{SITE}{pre}/o-klinike/#webpage", "url": f"{SITE}{pre}/o-klinike/", "name": title,
+             "description": desc, "inLanguage": "kk-KZ" if kk else "ru-KZ", "about": {"@id": f"{SITE}/#organization"}},
+            {"@type": "MedicalOrganization", "@id": f"{SITE}/#organization", "name": "AsiaKoz", "alternateName": "Азиякөз",
+             "legalName": "ТОО «ASIA KOZ»", "url": f"{SITE}/", "logo": f"{SITE}/images/logo.png", "medicalSpecialty": "Ophthalmology",
+             "department": [
+                 {"@type": "MedicalClinic", "name": f"AsiaKoz {b['ru']}", "telephone": b["tel"],
+                  "address": {"@type": "PostalAddress", "streetAddress": b["addr"][0], "addressLocality": b["ru"], "addressCountry": "KZ"}}
+                 for b in BRANCHES]},
+        ],
+    }
+    page = news.shell(
+        lang=lang, title=title, desc=desc, canonical=f"{SITE}{pre}/o-klinike/",
+        ru_url=f"{SITE}/o-klinike/", kk_url=f"{SITE}/kk/o-klinike/",
+        breadcrumb=f'<nav class="breadcrumb"><a href="{pre}/">{T("Главная", "Басты бет")}</a> / {h1}</nav>',
+        body=body, lang_switch=news.lang_switch_block(lang, "/o-klinike/", "/kk/o-klinike/"),
+        og_image=f"{SITE}/images/clinic-building.png",
+        extra_head=CSS + f'\n  <script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>',
+    )
+    return page
+
+
+def main() -> None:
+    for lang, d in (("ru", ROOT / "o-klinike"), ("kk", ROOT / "kk" / "o-klinike")):
+        d.mkdir(parents=True, exist_ok=True)
+        (d / "index.html").write_text(render(lang), encoding="utf-8")
+    print("about page: /o-klinike/ x2")
+
+
+if __name__ == "__main__":
+    main()

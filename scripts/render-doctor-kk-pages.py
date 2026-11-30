@@ -199,7 +199,7 @@ def render_page(ui: dict, meta: dict | None) -> str:
     </footer>
   </div>
   <script src="/js/conversion.js?v=2"></script>
-  <script src="/js/compliance.js?v=13"></script>
+  <script src="/js/compliance.js?v=14"></script>
 </body>
 </html>
 <!-- kk-doctor-generated -->

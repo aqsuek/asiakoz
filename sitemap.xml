@@ -397,6 +397,12 @@
     <priority>0.80</priority>
   </url>
   <url>
+    <loc>https://asiakoz.com/o-klinike/</loc>
+    <lastmod>2026-11-30</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.80</priority>
+  </url>
+  <url>
     <loc>https://asiakoz.com/operatsiya-glaukoma-almaty/</loc>
     <lastmod>2026-11-30</lastmod>
     <changefreq>monthly</changefreq>
@@ -818,6 +824,12 @@
   </url>
   <url>
     <loc>https://asiakoz.com/kk/news/smile-aksiya-dekabr-2026/</loc>
+    <lastmod>2026-11-30</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.75</priority>
+  </url>
+  <url>
+    <loc>https://asiakoz.com/kk/o-klinike/</loc>
     <lastmod>2026-11-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.75</priority>

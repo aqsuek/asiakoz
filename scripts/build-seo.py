@@ -753,7 +753,7 @@ def write_kk_hub_from_ru(ru_path: Path, kk_path: Path, page_key: str, branch_id:
     <p><a class="btn" href="{wa}" target="_blank" rel="noopener">{cta}</a></p>
     <p><a href="{ru_url}">Орысша нұсқа / RU</a></p>
   </div>
-  <script src="/js/compliance.js?v=13"></script>
+  <script src="/js/compliance.js?v=14"></script>
 </body>
 </html>
 """
@@ -1117,7 +1117,7 @@ def write_html_sitemap(entries: list[tuple[str, str, float]]) -> None:
     </section>
   </div>
   <script src="/js/conversion.js?v=2"></script>
-  <script src="/js/compliance.js?v=13"></script>
+  <script src="/js/compliance.js?v=14"></script>
 </body>
 </html>
 """
@@ -1471,8 +1471,8 @@ def inject_conversion_js() -> None:
         if is_redirect(html):
             continue
         new_html = html.replace(
-            '<script src="/js/compliance.js?v=13"></script>',
-            f"{tag}\n  <script src=\"/js/compliance.js?v=13\"></script>",
+            '<script src="/js/compliance.js?v=14"></script>',
+            f"{tag}\n  <script src=\"/js/compliance.js?v=14\"></script>",
             1,
         )
         if new_html != html:
@@ -1614,6 +1614,9 @@ def main() -> None:
     articles_script = ROOT / "scripts" / "render-articles.py"
     if articles_script.exists():
         subprocess.check_call([sys.executable, str(articles_script)], cwd=str(ROOT))
+    about_script = ROOT / "scripts" / "render-about.py"
+    if about_script.exists():
+        subprocess.check_call([sys.executable, str(about_script)], cwd=str(ROOT))
     labels_script = ROOT / "scripts" / "render-table-labels.py"
     if labels_script.exists():
         subprocess.check_call([sys.executable, str(labels_script)], cwd=str(ROOT))

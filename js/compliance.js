@@ -294,6 +294,8 @@
     document.querySelectorAll('a[href*="wa.me"]').forEach(function (a) {
       var href = a.getAttribute("href") || "";
       if (href.indexOf("wa.me") === -1) return;
+      // Pages listing all branches (/o-klinike/) keep each branch's own number.
+      if (a.hasAttribute("data-fixed-contact")) return;
       var textMatch = href.match(/[?&]text=([^&]*)/);
       var text = textMatch ? textMatch[1] : encodeURIComponent(contact.waText);
       a.setAttribute("href", "https://wa.me/" + contact.wa + "?text=" + text);
