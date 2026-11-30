@@ -131260,5 +131260,14 @@
     "city": "almaty",
     "language": "kk",
     "session_id": "mx2rvcb4-cwn5g3j2"
+  },
+  {
+    "id": "1796013221199-g29f21",
+    "ts": 1796013221199,
+    "event": "page_view",
+    "page_path": "/kk/shymkent/",
+    "city": "almaty",
+    "language": "kk",
+    "session_id": "mx2rvvbm-k36681o5"
   }
 ]
