@@ -131045,5 +131045,14 @@
     "city": "almaty",
     "language": "ru",
     "session_id": "mx2q1v98-s0duu2nh"
+  },
+  {
+    "id": "1796010159926-onp89w",
+    "ts": 1796010159926,
+    "event": "page_view",
+    "page_path": "/shymkent/",
+    "city": "almaty",
+    "language": "ru",
+    "session_id": "mx2q2dol-n3rzid7u"
   }
 ]
