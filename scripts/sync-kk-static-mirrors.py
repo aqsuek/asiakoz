@@ -87,7 +87,13 @@ def _patch_lang_switch(html: str, rel_s: str) -> str:
     return patch_lang_switch(html, rel_s)
 
 
+# Pages whose /kk/ version is translated by hand (30.11.2026): never overwrite with the RU copy.
+KK_TRANSLATED = {"politika-konfidentsialnosti/index.html", "polzovatelskoe-soglashenie/index.html"}
+
+
 def _skip_mirror(rel_s: str) -> bool:
+    if rel_s in KK_TRANSLATED or rel_s.rstrip("/") + "/index.html" in KK_TRANSLATED:
+        return True
     try:
         from kk_hub_slugs import GENERATOR_KK_SLUGS
     except ImportError:
