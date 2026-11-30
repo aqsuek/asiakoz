@@ -21,7 +21,7 @@ START, END = "<!--review-videos:start-->", "<!--review-videos:end-->"
 # page slug (without /kk) -> (topics in priority order, city)
 PAGE_TOPICS: dict[str, tuple[list[str], str]] = {}
 for city, suf in (("almaty", "-almaty"), ("aktau", "-aktau"), ("shymkent", "-shymkent")):
-    PAGE_TOPICS[f"katarakta{suf}"] = (["katarakta", "general"], city)
+    PAGE_TOPICS[f"katarakta{suf}"] = (["katarakta", "general"], city)  # general = adult reviews only
     PAGE_TOPICS[f"vitrektomiya{suf}"] = (["vitrektomiya", "setchatka", "general"], city)
     PAGE_TOPICS[f"glaukoma{suf}"] = (["glaukoma", "general"], city)
     PAGE_TOPICS[f"deti{suf}"] = (["deti", "kosoglazie", "general"], city)
@@ -55,7 +55,7 @@ PAGE_TOPICS.update({
 })
 
 
-def pick(videos: list[dict], topics: list[str], city: str, n: int = 3) -> list[dict]:
+def pick(videos: list[dict], topics: list[str], city: str, n: int = 4) -> list[dict]:
     out: list[dict] = []
     for t in topics:
         cand = [v for v in videos if t in v["topics"]]
@@ -68,17 +68,20 @@ def pick(videos: list[dict], topics: list[str], city: str, n: int = 3) -> list[d
     return out
 
 
+STYLE = ("<style>.rv-grid{display:grid;gap:14px;grid-template-columns:repeat(4,1fr);margin:14px 0}"
+         ".rv-grid video{width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:12px;background:#0f172a}"
+         ".rv-grid figcaption{font-size:13px;line-height:1.4;margin-top:6px;color:#475569}"
+         "@media(max-width:640px){.rv-grid{grid-template-columns:repeat(2,1fr)}}</style>")
+
+
 def grid(vids: list[dict], kk: bool) -> str:
     cards = "".join(
-        f'<figure style="margin:0"><video controls preload="none" playsinline poster="{v["poster"]}" '
-        f'style="width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:12px;background:#0f172a">'
+        f'<figure style="margin:0"><video controls preload="none" playsinline poster="{v["poster"]}">'
         f'<source src="{v["src"]}" type="video/mp4"></video>'
-        f'<figcaption style="font-size:13px;margin-top:6px;color:#475569">'
-        f'{html.escape(v["captionKz"] if kk else v["captionRu"])}</figcaption></figure>'
+        f'<figcaption>{html.escape(v["captionKz"] if kk else v["captionRu"])}</figcaption></figure>'
         for v in vids
     )
-    return (f'{START}<div style="display:grid;gap:14px;margin:14px 0;'
-            f'grid-template-columns:repeat(auto-fill,minmax(180px,1fr))">{cards}</div>{END}')
+    return f'{START}{STYLE}<div class="rv-grid">{cards}</div>{END}'
 
 
 def main() -> None:
