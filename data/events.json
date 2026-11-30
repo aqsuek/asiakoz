@@ -131140,5 +131140,15 @@
     "session_id": "mx2rhhgp-nqcdyekq",
     "button_location": "sticky",
     "referrer": "https://www.google.com/"
+  },
+  {
+    "id": "1796012577711-y9vip9",
+    "ts": 1796012577711,
+    "event": "whatsapp_click",
+    "page_path": "/",
+    "city": "almaty",
+    "language": "ru",
+    "session_id": "mx2rhzul-e8m413sz",
+    "button_location": "hero"
   }
 ]
