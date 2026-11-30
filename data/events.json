@@ -131486,5 +131486,17 @@
     "city": "almaty",
     "language": "kk",
     "session_id": "mx2tbaa1-kdk023co"
+  },
+  {
+    "id": "1796015777115-3ubhz2",
+    "ts": 1796015777115,
+    "event": "page_view",
+    "page_path": "/laser/",
+    "city": "almaty",
+    "language": "ru",
+    "session_id": "mx2te2zf-tzf2iac2",
+    "utm_source": "ig",
+    "utm_medium": "social",
+    "referrer": "https://l.instagram.com/"
   }
 ]
