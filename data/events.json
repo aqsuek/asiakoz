@@ -132049,5 +132049,15 @@
     "language": "ru",
     "session_id": "mx35r62j-lr76k0xs",
     "referrer": "https://www.google.com/"
+  },
+  {
+    "id": "1796036839265-gmy6m1",
+    "ts": 1796036839265,
+    "event": "page_view",
+    "page_path": "/",
+    "city": "shymkent",
+    "language": "ru",
+    "session_id": "mx35xugf-wzikucs8",
+    "referrer": "https://asiakoz.com/shymkent/"
   }
 ]
