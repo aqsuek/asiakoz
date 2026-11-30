@@ -131812,5 +131812,14 @@
     "utm_source": "ig",
     "utm_medium": "social",
     "referrer": "https://l.instagram.com/"
+  },
+  {
+    "id": "1796019928002-0kfbee",
+    "ts": 1796019928003,
+    "event": "page_view",
+    "page_path": "/laser/",
+    "city": "almaty",
+    "language": "ru",
+    "session_id": "mx2vv5io-vn58hmii"
   }
 ]
