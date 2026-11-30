@@ -131129,5 +131129,16 @@
     "city": "almaty",
     "language": "kk",
     "session_id": "mx2r3v13-ir88jjxa"
+  },
+  {
+    "id": "1796012551079-wxmi9j",
+    "ts": 1796012551079,
+    "event": "whatsapp_click",
+    "page_path": "/almaty/",
+    "city": "almaty",
+    "language": "ru",
+    "session_id": "mx2rhhgp-nqcdyekq",
+    "button_location": "sticky",
+    "referrer": "https://www.google.com/"
   }
 ]
