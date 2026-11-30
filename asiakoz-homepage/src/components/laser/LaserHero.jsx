@@ -100,7 +100,7 @@ export default function LaserHero() {
     <section id="promo" className="scroll-mt-24 scroll-mb-28 pb-4 pt-2 sm:pb-8 sm:pt-6">
       <div className="section-container">
         <div className="grid items-start gap-4 lg:grid-cols-[1.1fr_0.9fr] lg:items-center lg:gap-12">
-          <div className="max-w-xl">
+          <div className="min-w-0 max-w-xl">
             {badge && (
               <p className="mb-1.5 inline-flex items-center rounded-full border border-brand/20 bg-brand-soft px-2.5 py-0.5 text-xs font-bold uppercase tracking-wider text-brand">
                 {badge}

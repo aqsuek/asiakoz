@@ -120,8 +120,8 @@ def polish(t: str, kk: bool) -> str:
 
 def main() -> None:
     n = 0
-    for page in ROOT.glob("**/index.html"):
-        if any(p in page.parts for p in ("node_modules", "asiakoz-homepage", ".git")):
+    for page in [*ROOT.glob("**/index.html"), ROOT / "404.html"]:
+        if not page.exists() or any(p in page.parts for p in ("node_modules", "asiakoz-homepage", ".git")):
             continue
         t = page.read_text(encoding="utf-8")
         if 'id="root"' in t:

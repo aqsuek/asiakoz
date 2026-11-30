@@ -41,7 +41,7 @@ export default function Hero() {
 
       <div className="section-container">
         <div className="grid items-center gap-8 lg:grid-cols-[1.05fr_0.95fr] lg:gap-14">
-          <div className="max-w-xl">
+          <div className="min-w-0 max-w-xl">
             <p className="section-eyebrow mb-3 sm:mb-5">
               {IS_HOME
                 ? lang === "ru"

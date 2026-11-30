@@ -217,9 +217,9 @@ def render_index(posts: list[dict], lang: str) -> str:
         cover = post.get("cover") or "/images/clinic-building.png"
         cards.append(
             f"""        <article class="card">
-          <a class="link" href="{href}"><img src="{html.escape(cover)}" alt="" style="width:100%;border-radius:8px;margin-bottom:12px;" loading="lazy" /></a>
+          <a href="{href}" style="display:block"><img src="{html.escape(cover)}" alt="{html.escape(ptitle)}" style="display:block;width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:8px;margin-bottom:12px;" loading="lazy" /></a>
           <p style="font-size:13px;color:var(--text-muted);margin-bottom:6px;">{html.escape(date)}</p>
-          <h2 class="card-title" style="font-size:18px;"><a class="link" href="{href}">{html.escape(ptitle)}</a></h2>
+          <h2 class="card-title" style="font-size:18px;line-height:1.3;"><a href="{href}" style="color:inherit;text-decoration:none;">{html.escape(ptitle)}</a></h2>
           <p class="card-text">{html.escape(excerpt)}</p>
           <p><a class="link" href="{href}">{read}</a></p>
         </article>"""
