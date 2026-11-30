@@ -131222,5 +131222,15 @@
     "city": "almaty",
     "language": "kk",
     "session_id": "mx2rnohx-53i01b5x"
+  },
+  {
+    "id": "1796012931015-pq46ip",
+    "ts": 1796012931015,
+    "event": "page_view",
+    "page_path": "/",
+    "city": "almaty",
+    "language": "ru",
+    "session_id": "mx2rpd67-j4u2dazf",
+    "referrer": "http://localhost:8765/"
   }
 ]
