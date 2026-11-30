@@ -34,7 +34,7 @@ def label_table(m: re.Match) -> str:
 
         return re.sub(r"<(td|th)(\b[^>]*)>", cell, r.group(0))
 
-    body = re.sub(r"<tbody>.*?</tbody>", lambda b: re.sub(r"<tr>.*?</tr>", row, b.group(0), flags=re.S), inner, flags=re.S)
+    body = re.sub(r"<tbody>.*?</tbody>", lambda b: re.sub(r"<tr\b[^>]*>.*?</tr>", row, b.group(0), flags=re.S), inner, flags=re.S)
     return m.group(1) + body + m.group(3)
 
 

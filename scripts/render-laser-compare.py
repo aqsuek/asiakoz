@@ -138,8 +138,8 @@ def render(lang: str) -> str:
       <h1 class="section-title">{e(c["h1"])}</h1>
       <p style="font-size:13px;color:var(--text-muted);">{c["updated"]}: <time datetime="{TODAY}">{TODAY}</time></p>
       <p>{e(c["lead"])}</p>
-      <div style="overflow-x:auto;margin:20px 0;">
-        <table style="width:100%;min-width:640px;border-collapse:collapse;font-size:14px;">
+      <div class="iol-table-wrap" role="region" tabindex="0">
+        <table class="iol-table">
           <thead><tr>{head_cells}</tr></thead>
           <tbody>{rows}</tbody>
         </table>

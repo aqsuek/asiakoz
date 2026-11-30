@@ -29,6 +29,7 @@ STATIC_SKIP_PREFIXES = (
     "doctors/",
     "uslugi/",
     "news/",
+    "stati/",  # articles have their own Kazakh text (render-articles.py)
     "admin/",
     "assets/",
     "doctor-",
@@ -128,6 +129,14 @@ def fix_stale_kk_hybrid_locatives() -> int:
         # Real Kazakh pages (generator, news, doctors) use «Алматыда» correctly;
         # only Russian-text mirror copies need the Russian «в Алматы» form back.
         if any(m in html for m in KK_OWNED_MARKERS):
+            continue
+        # Only Russian-text mirrors need «в Алматы» back. Pages written in Kazakh (React
+        # prerender, catalogs, translated pages) must keep «Алматыда»: found 30.11.2026
+        # «Көз дәрігерлері в Алматы» on /kk/almaty/ and /kk/uslugi/.
+        body = re.sub(r"<script.*?</script>|<style.*?</style>|<[^>]+>", " ", html, flags=re.S)
+        low = body.lower()
+        kz_share = len(re.findall(r"[әғқңөұүі]", low)) / max(1, len(re.findall(r"[а-яёәғқңөұүһі]", low)))
+        if kz_share > 0.05 or 'id="root"' in html:
             continue
         fixed = revert_ru_hybrid_city_locatives(html)
         if fixed != html:

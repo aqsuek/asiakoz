@@ -170,7 +170,7 @@ def render_index(arts: list[dict], lang: str) -> str:
     kk = lang == "kk"
     pre = "/kk" if kk else ""
     cards = "".join(
-        f'<div class="card art-card"><a href="{pre}/stati/{a["slug"]}/"><img src="{a["cover"].replace(".jpg", ".webp")}" alt="" loading="lazy" width="1200" height="675"/></a>'
+        f'<div class="card art-card"><a href="{pre}/stati/{a["slug"]}/"><img src="{a["cover"].replace(".jpg", ".webp")}" alt="{html.escape(a["titleKz"] if kk else a["titleRu"])}" loading="lazy" width="1200" height="675"/></a>'
         f'<div><h2><a href="{pre}/stati/{a["slug"]}/">{html.escape(a["titleKz"] if kk else a["titleRu"])}</a></h2>'
         f'<p>{html.escape(nb(a["descKz"] if kk else a["descRu"]))}</p></div></div>'
         for a in arts

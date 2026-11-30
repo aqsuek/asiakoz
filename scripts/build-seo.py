@@ -1620,6 +1620,9 @@ def main() -> None:
     sizes_script = ROOT / "scripts" / "render-img-sizes.py"
     if sizes_script.exists():
         subprocess.check_call([sys.executable, str(sizes_script)], cwd=str(ROOT))
+    polish_script = ROOT / "scripts" / "render-polish.py"
+    if polish_script.exists():
+        subprocess.check_call([sys.executable, str(polish_script)], cwd=str(ROOT))
     links_script = ROOT / "scripts" / "render-footer-links.py"
     if links_script.exists():
         subprocess.check_call([sys.executable, str(links_script)], cwd=str(ROOT))
