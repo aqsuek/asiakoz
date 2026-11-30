@@ -130946,5 +130946,14 @@
     "language": "ru",
     "session_id": "mx2m6r1y-uz8grpr3",
     "referrer": "https://m.facebook.com/"
+  },
+  {
+    "id": "1796004897203-ouo6ar",
+    "ts": 1796004897203,
+    "event": "page_view",
+    "page_path": "/",
+    "city": "almaty",
+    "language": "ru",
+    "session_id": "mx2mx981-b1bj5fmg"
   }
 ]
