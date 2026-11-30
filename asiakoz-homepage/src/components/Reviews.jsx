@@ -36,7 +36,7 @@ function VideoCard({ review, openLabel, playLabel, caption, onPlay, wide }) {
             href={review.instagramUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-1 text-sm font-semibold text-brand hover:underline"
+            className="inline-flex min-h-[40px] items-center gap-1 text-sm font-semibold text-brand hover:underline"
           >
             {openLabel}
             <Icon name="arrow" className="h-3.5 w-3.5" />

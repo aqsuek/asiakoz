@@ -1134,7 +1134,7 @@ def _render_page(dx_id: str, city: str, lang: str) -> str:
   <meta property="og:image" content="{SITE}{image}" />
   <meta name="twitter:card" content="summary_large_image" />
   <link rel="icon" href="/favicon.ico" />
-  <link rel="stylesheet" href="/css/style.css?v=20261129c" />
+  <link rel="stylesheet" href="/css/style.css?v=20261130b" />
   <script type="application/ld+json">
 {schema}
   </script>
@@ -1194,7 +1194,7 @@ def _render_page(dx_id: str, city: str, lang: str) -> str:
     </footer>
   </div>
   <script src="/js/compliance.js?v=13"></script>
-  <script src="/js/conversion.js?v=1"></script>
+  <script src="/js/conversion.js?v=2"></script>
 </body>
 </html>
 """

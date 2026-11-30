@@ -359,14 +359,14 @@ export const branchTranslationOverrides = {
         {
           id: "laser",
           href: "/laser/",
-          title: "650 000 ₸, 700 000 ₸ орнына · ReLEx SMILE · екі көзге · {month} соңына дейін",
+          title: "ReLEx SMILE",
           subtitle: "Лазерлік түзету · түрік дәрігерлер",
           cta: "Толығырақ",
         },
         {
           id: "strabismus",
           href: "/kosoglazie/",
-          title: "Қылилық операциясына 10% жеңілдік · {month} соңына дейін",
+          title: "Қылилық операциясына 10% жеңілдік",
           subtitle: "Балалар мен ересектер",
           cta: "Толығырақ",
         },
@@ -672,7 +672,7 @@ export const branchTranslationOverrides = {
         subtitle: "Коротко: чем мы занимаемся",
       },
       laserOffer: {
-        title: "650 000 ₸ вместо 700 000 ₸ · ReLEx SMILE · за оба глаза · до конца {month}",
+        title: "ReLEx SMILE",
         subtitle: "Лазерная коррекция у турецких врачей",
         cta: "Подробнее",
       },
@@ -680,14 +680,14 @@ export const branchTranslationOverrides = {
         {
           id: "laser",
           href: "/laser/",
-          title: "650 000 ₸ вместо 700 000 ₸ · ReLEx SMILE · за оба глаза · до конца {month}",
+          title: "ReLEx SMILE",
           subtitle: "Лазерная коррекция · турецкие врачи",
           cta: "Подробнее",
         },
         {
           id: "strabismus",
           href: "/kosoglazie/",
-          title: "Скидка 10% на операцию при косоглазии · до конца {month}",
+          title: "Скидка 10% на операцию при косоглазии",
           subtitle: "Детям и взрослым",
           cta: "Подробнее",
         },

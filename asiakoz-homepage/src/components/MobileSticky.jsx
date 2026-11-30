@@ -156,7 +156,7 @@ export default function MobileSticky() {
               page_url: window.location.href,
             });
           }}
-          className="inline-flex h-11 min-h-11 flex-1 items-center justify-center gap-1.5 rounded-full bg-[#25D366] px-3 text-[13px] font-semibold leading-tight text-white"
+          className="inline-flex h-11 min-h-11 flex-1 items-center justify-center gap-1.5 rounded-full bg-[#15803D] px-3 text-[13px] font-semibold leading-tight text-white"
           tabIndex={hidden ? -1 : 0}
         >
           <WhatsAppIcon className="h-3.5 w-3.5 shrink-0" />

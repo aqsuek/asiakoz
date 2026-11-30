@@ -2,8 +2,8 @@
 @import url("https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap");
 
 :root {
-  --accent: #00a9c1;
-  --accent-hover: #008fa3;
+  --accent: #007c8f; /* was #007C8F: white text on it had 2.8:1 contrast */
+  --accent-hover: #006575;
   --accent-deep: #0b3a4a;
   --accent-soft: #edfafc;
   --accent-light: #d4f4f9;
@@ -13,7 +13,7 @@
   --surface-muted: #f5f8fb;
   --text: #0c1222;
   --text-muted: #4a5568;
-  --text-faint: #7a8494;
+  --text-faint: #5e6878;
   --card: #ffffff;
   --border: rgba(12, 18, 34, 0.08);
   --border-light: rgba(12, 18, 34, 0.05);
@@ -88,7 +88,7 @@ select:focus-visible {
 .header-nav a:focus-visible {
   border-radius: 6px;
 }
-img { max-width: 100%; display: block; }
+img { max-width: 100%; height: auto; display: block; }
 a { color: inherit; text-decoration: none; }
 
 .container {
@@ -129,7 +129,7 @@ a { color: inherit; text-decoration: none; }
   width: 44px;
   height: 44px;
   border-radius: 12px;
-  background: linear-gradient(135deg, #00A9C1 0%, #00A9C1 100%);
+  background: linear-gradient(135deg, #007C8F 0%, #007C8F 100%);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -193,24 +193,24 @@ a { color: inherit; text-decoration: none; }
   min-height: 32px;
   padding: 0 10px;
   border-radius: 999px;
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 700;
   letter-spacing: 0.04em;
   text-transform: uppercase;
-  color: #64748b;
+  color: #475569;
   text-decoration: none;
 }
 .lang-switch a.is-active,
 .lang-switch a[aria-current="page"] {
   background: #fff;
-  color: var(--brand, #00a9c1);
+  color: var(--brand, #007C8F);
   box-shadow: 0 1px 3px rgba(15, 23, 42, 0.08);
 }
 .lang-switch a:hover { color: var(--text, #0f172a); }
 .hreflang-switch {
   font-size: 12px;
   font-weight: 700;
-  color: var(--brand, #00a9c1);
+  color: var(--brand, #007C8F);
   text-decoration: none;
 }
 .header-contacts { text-align: right; font-size: 14px; }
@@ -318,13 +318,13 @@ a { color: inherit; text-decoration: none; }
   display: inline-flex;
   align-items: center;
   gap: 4px;
-  padding: 3px 9px;
+  padding: 5px 10px;
   border-radius: 999px;
   border: 1px solid var(--accent-border);
   background: var(--accent-soft);
-  color: #008FA3;
+  color: #006575;
   font-weight: 600;
-  font-size: 0.94em;
+  font-size: max(0.94em, 13px);
   line-height: 1.35;
   text-decoration: none !important;
   box-shadow: 0 1px 0 rgba(0, 169, 193, 0.08);
@@ -371,7 +371,7 @@ a { color: inherit; text-decoration: none; }
   .header-contacts { text-align: left; }
 }
 /* Stats block (index) */
-.stats-block { background: linear-gradient(135deg, #00A9C1 0%, #008FA3 100%); border-radius: var(--radius); padding: 28px 24px; margin-bottom: 40px; box-shadow: 0 16px 48px rgba(0,169,193,0.25); }
+.stats-block { background: linear-gradient(135deg, #007C8F 0%, #006575 100%); border-radius: var(--radius); padding: 28px 24px; margin-bottom: 40px; box-shadow: 0 16px 48px rgba(0,169,193,0.25); }
 .stats-inner { display: grid; grid-template-columns: repeat(5, 1fr); gap: 16px; max-width: 900px; margin: 0 auto; }
 .stat-item { text-align: center; color: #fff; }
 .stat-num { display: block; font-size: 28px; font-weight: 800; margin-bottom: 4px; }
@@ -421,7 +421,7 @@ a { color: inherit; text-decoration: none; }
 /* CTA: синий блок «Запишитесь на консультацию» */
 .cta-block {
   margin-top: 48px;
-  background: linear-gradient(135deg, #00A9C1, #008FA3);
+  background: linear-gradient(135deg, #007C8F, #006575);
   border-radius: var(--radius);
   padding: 40px 32px;
   text-align: center;
@@ -443,7 +443,7 @@ a { color: inherit; text-decoration: none; }
 }
 .cta-block .btn {
   background: #fff;
-  color: #00A9C1;
+  color: #007C8F;
 }
 .cta-block .btn:hover {
   background: #f8fafc;
@@ -627,7 +627,7 @@ a { color: inherit; text-decoration: none; }
   width: 38px;
   height: 38px;
   border-radius: 50%;
-  background: linear-gradient(135deg, #00A9C1, #00A9C1);
+  background: linear-gradient(135deg, #007C8F, #007C8F);
   color: #fff;
   font-weight: 800;
   font-size: 16px;
@@ -919,10 +919,10 @@ a { color: inherit; text-decoration: none; }
   .grid-2, .grid-3 { gap: 14px; }
   .stats-block { padding: 20px 16px; margin-bottom: 28px; }
   .stat-num { font-size: 24px; }
-  .stat-label { font-size: 11px; }
+  .stat-label { font-size: 12px; }
   .footer-title { font-size: 12px; }
   .footer-col a, .footer-desc { font-size: 13px; }
-  .footer-disclaimer, .footer-copy { font-size: 11px; }
+  .footer-disclaimer, .footer-copy { font-size: 12px; }
   .site-header {
     margin-left: -12px;
     margin-right: -12px;
@@ -939,7 +939,7 @@ a { color: inherit; text-decoration: none; }
   border-radius: 999px;
   background: rgba(0, 169, 193, 0.1);
   padding: 4px 12px;
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 700;
   letter-spacing: 0.18em;
   text-transform: uppercase;
@@ -955,7 +955,7 @@ a { color: inherit; text-decoration: none; }
   flex-shrink: 0;
 }
 .page-hero-band {
-  background: linear-gradient(135deg, #008FA3 0%, #00A9C1 55%, #33BDD2 100%);
+  background: linear-gradient(135deg, #006575 0%, #007C8F 55%, #0A8A9C 100%);
   border-radius: var(--radius);
   padding: 28px 24px;
   margin-bottom: 28px;
@@ -1033,7 +1033,7 @@ a { color: inherit; text-decoration: none; }
   width: 56px;
   height: 56px;
   border-radius: 50%;
-  background: #25d366;
+  background: #15803d;
   color: #fff;
   text-decoration: none;
   box-shadow: 0 6px 24px rgba(37, 211, 102, 0.45);
@@ -1042,7 +1042,7 @@ a { color: inherit; text-decoration: none; }
 }
 .wa-fab__btn:hover,
 .asiakoz-wa-fab__link:hover {
-  background: #20bd5a;
+  background: #166534;
   color: #fff;
   transform: translateY(-2px);
   box-shadow: 0 10px 28px rgba(37, 211, 102, 0.5);
@@ -1064,7 +1064,7 @@ a { color: inherit; text-decoration: none; }
   align-items: center;
   gap: 8px;
   margin-bottom: 10px;
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 700;
   letter-spacing: 0.16em;
   text-transform: uppercase;
@@ -1208,11 +1208,11 @@ a { color: inherit; text-decoration: none; }
 }
 .doctor-body { padding: 14px 14px 16px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
 .doctor-meta { display: flex; justify-content: space-between; gap: 8px; align-items: flex-start; }
-.doctor-role { font-size: 11px; font-weight: 700; color: var(--accent); text-transform: uppercase; letter-spacing: .04em; }
+.doctor-role { font-size: 12px; font-weight: 700; color: var(--accent); text-transform: uppercase; letter-spacing: .04em; }
 .doctor-name { font-size: 17px; font-weight: 800; letter-spacing: -.02em; line-height: 1.2; }
 .doctor-tags { display: flex; flex-wrap: wrap; gap: 6px; }
 .doctor-tag {
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 600;
   color: var(--accent-deep);
   background: var(--accent-soft);
@@ -1222,7 +1222,7 @@ a { color: inherit; text-decoration: none; }
 }
 .branch-badge-almaty,
 .branch-badge-aktau {
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 700;
   border-radius: 999px;
   padding: 4px 8px;
@@ -1798,7 +1798,7 @@ a { color: inherit; text-decoration: none; }
   .diagnostika-hero__doctor span,
   .deti-hero__doctor span,
   .setchatka-hero__doctor span {
-    font-size: 11px;
+    font-size: 12px;
   }
   .vitrektomiya-hero__doctor strong,
   .katarakta-hero__doctor strong,
@@ -1863,7 +1863,7 @@ a { color: inherit; text-decoration: none; }
 .breadcrumb a { display: inline-block; padding: 6px 0; }
 
 /* Responsive tables (prices, catalogs): cards on phones */
-.rtable-name { font-weight: 600; color: var(--accent-dark, #00839a); text-decoration: none; }
+.rtable-name { font-weight: 600; color: var(--accent-dark, #007c8f); text-decoration: none; }
 .rtable-name:hover { text-decoration: underline; }
 @media (max-width: 640px) {
   table.rtable thead { display: none; }
@@ -1894,4 +1894,20 @@ a { color: inherit; text-decoration: none; }
 }
 @media (max-width: 768px) {
   .site-header .header-whatsapp, .site-header .header-phone { display: none !important; }
+}
+
+/* 30.11.2026 design audit: comparison tables become stacked cards on phones
+   (the 4-column IOL / methods tables were cut off on the right with no scroll hint). */
+@media (max-width: 640px) {
+  .iol-table-wrap { overflow: visible; }
+  .iol-table-wrap { border: 0; box-shadow: none; background: transparent; }
+  .iol-table { min-width: 0; }
+  .iol-table, .iol-table tbody, .iol-table tr, .iol-table td, .iol-table tbody th { display: block; width: auto; box-sizing: border-box; white-space: normal; }
+  .iol-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  .iol-table tr { border: 1px solid rgba(12, 18, 34, 0.1); border-radius: var(--radius-sm); padding: 12px 14px; margin-bottom: 10px; background: var(--surface); }
+  .iol-table td, .iol-table th[scope="row"] { display: block; padding: 4px 0; border: 0; text-align: left; }
+  .iol-table td::before { content: attr(data-label); display: block; font-size: 12px; font-weight: 700; color: var(--text-muted); text-transform: uppercase; letter-spacing: .03em; }
+  .iol-table tr > :first-child { font-weight: 700; font-size: 16px; }
+  .iol-table tr > :first-child::before { content: none; }
+  .breadcrumb { font-size: 13px; }
 }

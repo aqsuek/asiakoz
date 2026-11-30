@@ -129,7 +129,7 @@ CSS = """<style>
 .dx-wrap{margin:32px 0}.dx-grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
 .dx-card{border:1px solid rgba(15,23,42,.08);border-radius:14px;padding:16px;background:#fff}
 .dx-card h3{margin:0 0 6px;font-size:16px}.dx-card p{margin:0 0 8px;font-size:14px;line-height:1.5}
-.dx-price{font-weight:700;color:#00839a}.dx-q{font-size:14px;line-height:1.5;margin:0}.dx-who{font-size:12px;color:#64748b;margin-top:6px}
+.dx-price{font-weight:700;color:#007c8f}.dx-q{font-size:14px;line-height:1.5;margin:0}.dx-who{font-size:12px;color:#64748b;margin-top:6px}
 .dx-photos{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(180px,1fr))}.dx-photos img{width:100%;height:240px;object-fit:cover;border-radius:12px}
 .dx-stats{display:flex;flex-wrap:wrap;gap:10px}.dx-stats div{background:#eef9fb;border-radius:12px;padding:10px 14px}.dx-stats b{display:block;font-size:20px}
 </style>"""

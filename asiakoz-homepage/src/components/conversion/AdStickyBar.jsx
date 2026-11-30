@@ -21,14 +21,14 @@ export default function AdStickyBar() {
             <span className="inline-flex h-2 w-2 shrink-0 rounded-full bg-emerald-500" aria-hidden />
             {copy.title}
           </p>
-          <p className="truncate text-[11px] text-ink-muted sm:text-xs">{copy.subtitle}</p>
+          <p className="truncate text-xs text-ink-muted sm:text-xs">{copy.subtitle}</p>
         </div>
         <a
           href={href}
           target="_blank"
           rel="noopener noreferrer"
           onClick={() => onWhatsAppClick("ad_sticky_bar", { city: cityId })}
-          className="inline-flex min-h-10 shrink-0 items-center gap-1.5 rounded-full bg-[#25D366] px-3.5 text-xs font-bold text-white shadow-soft sm:px-4 sm:text-sm"
+          className="inline-flex min-h-10 shrink-0 items-center gap-1.5 rounded-full bg-[#15803D] px-3.5 text-xs font-bold text-white shadow-soft sm:px-4 sm:text-sm"
         >
           <WhatsAppIcon className="h-3.5 w-3.5" />
           <span className="hidden xs:inline">{copy.cta}</span>

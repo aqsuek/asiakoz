@@ -73,7 +73,7 @@ function DoctorCard({ doctor, lang, t, cityId }) {
           className="min-w-0 text-left"
         >
           {doctor.branch && (
-            <p className="text-[11px] font-semibold uppercase tracking-wider text-brand">
+            <p className="text-xs font-semibold uppercase tracking-wider text-brand">
               {doctor.branch}
               {doctor.temporaryActive && IS_HOME ? (
                 <span className="ml-1.5 normal-case text-brand-deep/80">
@@ -95,7 +95,7 @@ function DoctorCard({ doctor, lang, t, cityId }) {
               {stats.map((stat) => (
                 <span
                   key={`${stat.value}-${stat.label || ""}`}
-                  className="inline-flex max-w-full items-baseline gap-1 rounded-full border border-brand/15 bg-brand-soft/60 px-2 py-1 text-[11px] text-ink-muted"
+                  className="inline-flex max-w-full items-baseline gap-1 rounded-full border border-brand/15 bg-brand-soft/60 px-2 py-1 text-xs text-ink-muted"
                 >
                   <span className="shrink-0 font-extrabold text-brand">{stat.value}</span>
                   {stat.label ? <span className="min-w-0 leading-none">{stat.label}</span> : null}

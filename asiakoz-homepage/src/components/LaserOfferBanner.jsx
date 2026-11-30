@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { useLang } from "../i18n/LanguageContext";
 import Icon from "./Icon";
+import { getLaserOfferTitle } from "../data/laserPromo";
 
 const MONTHS_KZ = [
   "қаңтар",
@@ -53,7 +54,7 @@ export default function LaserOfferBanner() {
   const now = new Date();
   const monthName = lang === "ru" ? MONTHS_RU[now.getMonth()] : MONTHS_KZ[now.getMonth()];
   const offer = offers[index % offers.length];
-  const title = (offer.title || "").replace("{month}", monthName);
+  const title = offer.id === "laser" ? getLaserOfferTitle(lang) : (offer.title || "").replace("{month}", monthName);
 
   return (
     <section id="laser-offer" className="scroll-mt-24 pt-6 sm:pt-8">
@@ -90,10 +91,14 @@ export default function LaserOfferBanner() {
                   aria-label={item.cta || `Offer ${i + 1}`}
                   aria-current={i === index}
                   onClick={() => setIndex(i)}
-                  className={`h-2 rounded-full transition-all ${
-                    i === index ? "w-6 bg-red-600" : "w-2 bg-red-600/35 hover:bg-red-600/55"
-                  }`}
-                />
+                  className="group flex h-8 items-center px-1"
+                >
+                  <span
+                    className={`block h-2 rounded-full transition-all ${
+                      i === index ? "w-6 bg-red-600" : "w-2 bg-red-600/35 group-hover:bg-red-600/55"
+                    }`}
+                  />
+                </button>
               ))}
             </div>
           )}

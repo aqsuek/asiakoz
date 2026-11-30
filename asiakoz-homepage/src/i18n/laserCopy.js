@@ -14,7 +14,7 @@ export const laserOverrides = {
       book: "Диагностикаға жазылу",
     },
     laserHero: {
-      badge: "АЛМАТЫ · АКЦИЯ {month} СОҢЫНА ДЕЙІН",
+      badge: "АЛМАТЫ · АКЦИЯ {until}",
       title: "Алматыда лазерлік көру түзету — түрік хирургтерінің ReLEx SMILE әдісі",
       discountBadge: "Акция",
       priceNote:
@@ -317,7 +317,7 @@ export const laserOverrides = {
       book: "Записаться на диагностику",
     },
     laserHero: {
-      badge: "АЛМАТЫ · АКЦИЯ ДО КОНЦА {month}",
+      badge: "АЛМАТЫ · АКЦИЯ {until}",
       title: "Лазерная коррекция зрения в Алматы — ReLEx SMILE у турецких хирургов",
       discountBadge: "Акция",
       priceNote:

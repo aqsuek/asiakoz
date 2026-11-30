@@ -76,7 +76,7 @@ export default function NewsArticlePage({ slug }) {
 
           <div className="p-6 sm:p-8 lg:p-10">
             <div className="flex flex-wrap items-center gap-3">
-              <span className="rounded-full bg-brand-soft px-2.5 py-1 text-[11px] font-bold uppercase tracking-wide text-brand-deep">
+              <span className="rounded-full bg-brand-soft px-2.5 py-1 text-xs font-bold uppercase tracking-wide text-brand-deep">
                 {post.type === "vlog" ? t.news.vlog : t.news.news}
               </span>
               {post.publishedAt ? (

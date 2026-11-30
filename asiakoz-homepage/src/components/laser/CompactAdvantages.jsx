@@ -24,7 +24,7 @@ export default function CompactAdvantages() {
               <h3 className="text-[13px] font-bold leading-snug text-ink sm:text-base">
                 {item.title}
               </h3>
-              <p className="mt-1 flex-1 text-[11px] leading-relaxed text-ink-muted sm:text-sm">
+              <p className="mt-1 flex-1 text-xs leading-relaxed text-ink-muted sm:text-sm">
                 {item.text}
               </p>
             </article>

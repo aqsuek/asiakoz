@@ -48,7 +48,7 @@ export default function MidPageCta({ topic = "" }) {
               target="_blank"
               rel="noopener noreferrer"
               onClick={() => onWhatsAppClick("mid_page_cta", { city: cityId, topic })}
-              className="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-full bg-[#25D366] px-6 text-sm font-bold text-white shadow-card transition-transform hover:scale-[1.02] lg:w-auto lg:min-w-[220px]"
+              className="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-full bg-[#15803D] px-6 text-sm font-bold text-white shadow-card transition-transform hover:scale-[1.02] lg:w-auto lg:min-w-[220px]"
             >
               <WhatsAppIcon className="h-5 w-5" />
               {copy.cta}

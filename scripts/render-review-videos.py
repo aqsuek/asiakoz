@@ -32,13 +32,15 @@ PAGE_TOPICS.update({
     "kosoglazie-shymkent": (["kosoglazie"], "shymkent"),
     "lazer-aktau": (["laser"], "aktau"),
     "smile-lasik-prk": (["laser"], "almaty"),
+    # Shymkent does LASIK/PRK only: show laser reviews that do not name SMILE or a doctor
+    "lazer-shymkent": (["laser-generic"], "shymkent"),
     "icl-almaty": (["icl", "laser"], "almaty"),
     "miopiya-almaty": (["laser", "general"], "almaty"),
     "astigmatizm-almaty": (["laser", "general"], "almaty"),
     "setchatka-almaty": (["setchatka", "vitrektomiya", "general"], "almaty"),
-    "makula-almaty": (["setchatka", "vitrektomiya"], "almaty"),
-    "lazernaya-koagulyatsiya-setchatki-almaty": (["setchatka", "vitrektomiya"], "almaty"),
-    "intravitrealnye-inektsii-almaty": (["setchatka", "vitrektomiya"], "almaty"),
+    "makula-almaty": (["setchatka", "vitrektomiya", "general"], "almaty"),
+    "lazernaya-koagulyatsiya-setchatki-almaty": (["setchatka", "vitrektomiya", "general"], "almaty"),
+    "intravitrealnye-inektsii-almaty": (["setchatka", "vitrektomiya", "general"], "almaty"),
     "operatsiya-glaukoma-almaty": (["glaukoma", "general"], "almaty"),
     "peresadka-rogovitsy-almaty": (["rogovitsa", "general"], "almaty"),
     "keratokonus-almaty": (["rogovitsa", "laser"], "almaty"),
@@ -52,6 +54,7 @@ PAGE_TOPICS.update({
     "sukhoy-glaz-almaty": (["general"], "almaty"),
     "pokrasnenie-glaza-almaty": (["general"], "almaty"),
     "bol-v-glazu-almaty": (["general"], "almaty"),
+    "srochnye-simptomy-glaz-almaty": (["general"], "almaty"),
 })
 
 

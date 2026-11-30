@@ -21,7 +21,7 @@ function PostCard({ post, lang, t }) {
             <Icon name={post.type === "vlog" ? "sparkles" : "globe"} className="h-10 w-10 opacity-70" />
           </div>
         )}
-        <span className="absolute left-3 top-3 rounded-full bg-white/95 px-2.5 py-1 text-[11px] font-bold uppercase tracking-wide text-brand-deep">
+        <span className="absolute left-3 top-3 rounded-full bg-white/95 px-2.5 py-1 text-xs font-bold uppercase tracking-wide text-brand-deep">
           {post.type === "vlog" ? t.news.vlog : t.news.news}
         </span>
       </div>

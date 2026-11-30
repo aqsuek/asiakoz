@@ -108,7 +108,7 @@ def write_kk_uslugi() -> None:
   <meta property="og:url" content="{SITE}/kk/uslugi/" />
   <meta property="og:image" content="{SITE}/images/logo-asiakoz.png" />
   <link rel="icon" href="/favicon.ico" />
-  <link rel="stylesheet" href="/css/style.css?v=20261129c" />
+  <link rel="stylesheet" href="/css/style.css?v=20261130b" />
 </head>
 <body>
   <div class="container">
@@ -132,7 +132,7 @@ def write_kk_uslugi() -> None:
     </div>
 {footer_kk()}
   </div>
-  <script src="/js/conversion.js?v=1"></script>
+  <script src="/js/conversion.js?v=2"></script>
   <script src="/js/compliance.js?v=13"></script>
 </body>
 </html>

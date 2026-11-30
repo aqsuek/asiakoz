@@ -5,8 +5,8 @@ export default {
     extend: {
       colors: {
         brand: {
-          DEFAULT: "#00A9C1",
-          dark: "#008FA3",
+          DEFAULT: "#007C8F", // was #00A9C1 (2.8:1 with white text)
+          dark: "#006575",
           deep: "#0B3A4A",
           light: "#D4F4F9",
           soft: "#EDFAFC",

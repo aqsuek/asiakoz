@@ -81,3 +81,25 @@ export function getPromoEndMonthName(lang = "ru") {
 /** Back-compat aliases used by existing components */
 export const getFormattedCurrentPrice = () => formatPromoPrice(LASER_PROMO.currentPrice);
 export const getFormattedOldPrice = () => formatPromoPrice(LASER_PROMO.oldPrice);
+
+/** «до 25 декабря» / «25 желтоқсанға дейін» for banners; empty when no promo. */
+export function getPromoUntilLabel(lang = "ru") {
+  if (!LASER_PROMO.endDate) return "";
+  const d = new Date(`${LASER_PROMO.endDate}T12:00:00`);
+  if (Number.isNaN(d.getTime())) return "";
+  const ru = ["января", "февраля", "марта", "апреля", "мая", "июня", "июля", "августа", "сентября", "октября", "ноября", "декабря"];
+  const kz = ["қаңтарға", "ақпанға", "наурызға", "сәуірге", "мамырға", "маусымға", "шілдеге", "тамызға", "қыркүйекке", "қазанға", "қарашаға", "желтоқсанға"];
+  return lang === "ru" ? `до ${d.getDate()} ${ru[d.getMonth()]}` : `${d.getDate()} ${kz[d.getMonth()]} дейін`;
+}
+
+/** Banner line for the laser offer, built from the promo dates above. */
+export function getLaserOfferTitle(lang = "ru") {
+  const price = formatPromoPrice(LASER_PROMO.currentPrice);
+  if (LASER_PROMO.oldPrice) {
+    const old = formatPromoPrice(LASER_PROMO.oldPrice);
+    return lang === "ru"
+      ? `${price} вместо ${old} · ReLEx SMILE · за оба глаза · ${getPromoUntilLabel("ru")}`
+      : `${price}, ${old} орнына · ReLEx SMILE · екі көзге · ${getPromoUntilLabel("kz")}`;
+  }
+  return lang === "ru" ? `ReLEx SMILE — ${price} за оба глаза` : `ReLEx SMILE — ${price}, екі көзге`;
+}

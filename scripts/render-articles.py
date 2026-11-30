@@ -45,7 +45,7 @@ CSS = """  <style>
   .art-card img{display:block;width:100%;height:auto !important;aspect-ratio:16/9;object-fit:cover;border-radius:8px;margin-bottom:12px}
   .art-card h2{font-size:18px;line-height:1.3;margin:0 0 8px}
   .art-card h2 a{color:#0c1222;text-decoration:none}
-  .art-card h2 a:hover{color:#008fa3}
+  .art-card h2 a:hover{color:#007c8f}
   .art-card p{font-size:15px;line-height:1.5;color:#4a5568;margin:0}
   @media(max-width:900px){.art-grid{grid-template-columns:repeat(2,1fr)}.art-grid .card:first-child{grid-template-columns:1fr}}
   @media(max-width:640px){.rv-grid{grid-template-columns:repeat(2,1fr)}.art-grid{grid-template-columns:1fr}.art-grid .card:first-child h2{font-size:20px}.art h1.section-title{font-size:26px}.art .article-body h2,.art h2.section-title{font-size:20px}}
@@ -158,7 +158,7 @@ def render(art: dict, lang: str) -> str:
     if doc:
         ld["reviewedBy"] = {"@type": "Physician", "url": f"{SITE}{doc}"}
     return news.shell(
-        lang=lang, title=title if len(title) > 55 else f"{title} | AsiaKoz", desc=desc, canonical=canonical,
+        lang=lang, title=(art.get("seoTitleKz" if kk else "seoTitleRu") or title) + " | AsiaKoz", desc=desc, canonical=canonical,
         ru_url=ru_url, kk_url=kk_url, breadcrumb=crumb, body=body,
         lang_switch=news.lang_switch_block(lang, f"/stati/{slug}/", f"/kk/stati/{slug}/"),
         og_image=f"{SITE}{cover}",
@@ -216,8 +216,8 @@ def link_from_services(arts: list[dict]) -> int:
                      "border:1px solid #e5eef0;border-radius:14px;padding:12px}"
                      ".sa-card img{width:42%;aspect-ratio:16/9;object-fit:cover;border-radius:10px;flex:none;height:auto}"
                      ".sa-txt{display:flex;flex-direction:column;gap:6px}.sa-t{font-weight:700;font-size:17px;line-height:1.3;color:#0c1222}"
-                     ".sa-d{font-size:14px;line-height:1.45;color:#4a5568}.sa-more{font-size:14px;font-weight:600;color:#008fa3}"
-                     ".sa-card:hover .sa-t{color:#008fa3}.sa-grid.one{grid-template-columns:1fr;max-width:820px}"
+                     ".sa-d{font-size:14px;line-height:1.45;color:#4a5568}.sa-more{font-size:14px;font-weight:600;color:#007c8f}"
+                     ".sa-card:hover .sa-t{color:#007c8f}.sa-grid.one{grid-template-columns:1fr;max-width:820px}"
                      "@media(max-width:760px){.sa-grid{grid-template-columns:1fr}.sa-card{flex-direction:column;align-items:stretch}.sa-card img{width:100%}}</style>")
             block = (f'{START}{style}<section class="section" id="articles"><h2 class="section-title">'
                      f'{"Тақырып бойынша мақалалар" if kk else "Статьи по теме"}</h2>'

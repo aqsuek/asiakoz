@@ -217,8 +217,7 @@
   "src": "/videos/reviews/dx/kat-ru.mp4",
   "poster": "/images/reviews/dx/kat-ru.webp",
   "topics": [
-   "katarakta",
-   "general"
+   "katarakta"
   ],
   "city": "almaty",
   "score": 7,
@@ -263,7 +262,8 @@
   "src": "/videos/reviews/dx/las-asylzat.mp4",
   "poster": "/images/reviews/dx/las-asylzat.webp",
   "topics": [
-   "laser"
+   "laser",
+   "laser-generic"
   ],
   "city": "almaty",
   "score": 8,
@@ -278,7 +278,8 @@
   "src": "/videos/reviews/dx/las-10min.mp4",
   "poster": "/images/reviews/dx/las-10min.webp",
   "topics": [
-   "laser"
+   "laser",
+   "laser-generic"
   ],
   "city": "almaty",
   "score": 8,
@@ -293,7 +294,8 @@
   "src": "/videos/reviews/dx/las-lenses.mp4",
   "poster": "/images/reviews/dx/las-lenses.webp",
   "topics": [
-   "laser"
+   "laser",
+   "laser-generic"
   ],
   "city": "almaty",
   "score": 7,
@@ -306,7 +308,8 @@
   "src": "/videos/reviews/dx/las-16years.mp4",
   "poster": "/images/reviews/dx/las-16years.webp",
   "topics": [
-   "laser"
+   "laser",
+   "laser-generic"
   ],
   "city": "almaty",
   "score": 7,

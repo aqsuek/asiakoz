@@ -43,7 +43,7 @@ export default function WhatsAppFunnel() {
             target="_blank"
             rel="noopener noreferrer"
             onClick={() => onWhatsAppClick("funnel_cta", { city: cityId })}
-            className="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-full bg-[#25D366] px-6 text-sm font-bold text-white shadow-card sm:text-base"
+            className="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-full bg-[#15803D] px-6 text-sm font-bold text-white shadow-card sm:text-base"
           >
             <WhatsAppIcon className="h-5 w-5" />
             {copy.cta}

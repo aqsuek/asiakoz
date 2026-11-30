@@ -664,6 +664,15 @@ def write_kk_spa_shell(ru_path: Path, kk_path: Path, page_key: str, branch_id: s
         html = put_jsonld(html, schema_clinic(branch_by_id(branch_id), "kk"))
     html = inject_seo_static(html, crawlable_block(branch_id, "kk", page_key))
 
+    # The RU shell carries a Russian prerender snapshot; never copy it under /kk/.
+    # Keep the Kazakh snapshot made by prerender.mjs, or ship an empty root until it runs
+    # (found 30.11.2026: /kk/ pages showed Russian HTML to Google and Yandex).
+    pr = re.compile(r'<div id="root"><!--prerender:start-->.*?<!--prerender:end--></div>', re.S)
+    old = kk_path.read_text(encoding="utf-8") if kk_path.exists() else ""
+    m = pr.search(old)
+    keep = m.group(0) if m and len(re.findall(r"[әғқңөұүі]", m.group(0))) > 150 else '<div id="root"></div>'
+    html = pr.sub(lambda _: keep, html)
+
     kk_path.parent.mkdir(parents=True, exist_ok=True)
     kk_path.write_text(html, encoding="utf-8")
     print(f"kk spa: {kk_path.relative_to(ROOT)}")
@@ -724,7 +733,7 @@ def write_kk_hub_from_ru(ru_path: Path, kk_path: Path, page_key: str, branch_id:
   <meta property="og:image" content="{SITE}/images/logo.png" />
   <meta name="twitter:card" content="summary" />
   <link rel="icon" href="/favicon.ico" />
-  <link rel="stylesheet" href="/css/style.css?v=20261129c" />
+  <link rel="stylesheet" href="/css/style.css?v=20261130b" />
   {schema_html}
 </head>
 <body>
@@ -1092,7 +1101,7 @@ def write_html_sitemap(entries: list[tuple[str, str, float]]) -> None:
   <title>Карта сайта AsiaKoz — все страницы</title>
   <meta name="description" content="Полный список страниц сайта AsiaKoz для поиска: филиалы, врачи, услуги, диагнозы, новости. RU и KK." />
   <link rel="canonical" href="{SITE}/sitemap.html" />
-  <link rel="stylesheet" href="/css/style.css?v=20261129c" />
+  <link rel="stylesheet" href="/css/style.css?v=20261130b" />
 </head>
 <body>
   <div class="container">
@@ -1107,7 +1116,7 @@ def write_html_sitemap(entries: list[tuple[str, str, float]]) -> None:
 {chr(10).join(sections)}
     </section>
   </div>
-  <script src="/js/conversion.js?v=1"></script>
+  <script src="/js/conversion.js?v=2"></script>
   <script src="/js/compliance.js?v=13"></script>
 </body>
 </html>
@@ -1322,6 +1331,7 @@ def noindex_doctor_spa_shells() -> None:
         city = parts[0]
         rest = "/".join(parts[1:])
         if city == "aktau":
+            items.append((f"aqtau/{rest}", canonical))  # old RU path, still served
             items.append((f"kk/aqtau/{rest}", canonical))
             items.append((f"kk/aktau/{rest}", canonical))
         elif city in ("almaty", "shymkent", "laser"):
@@ -1343,6 +1353,20 @@ def noindex_doctor_spa_shells() -> None:
             kk_url = target
             html = inject_hreflang(html, ru_url, kk_url)
         html = set_canonical(html, target)
+        # Title and description of the real doctor page, not of the branch shell
+        # (found 30.11.2026: /aqtau/doctor/ali-keskin/ was titled «AsiaKoz Шымкент»).
+        doc_page = ROOT / target.replace(SITE, "").strip("/") / "index.html"
+        if doc_page.exists():
+            dp = doc_page.read_text(encoding="utf-8")
+            mt = re.search(r"<title>(.*?)</title>", dp, re.S)
+            md = re.search(r'name="description"\s+content="([^"]*)"', dp)
+            if mt:
+                html = re.sub(r"<title>.*?</title>", lambda _: f"<title>{mt.group(1).strip()}</title>", html, count=1, flags=re.S)
+            if md:
+                if re.search(r'name="description"', html):
+                    html = re.sub(r'(name="description"\s+content=")[^"]*', lambda x: x.group(1) + md.group(1), html, count=1)
+                else:
+                    html = html.replace("</title>", f'</title>\n  <meta name="description" content="{md.group(1)}" />', 1)
         html = re.sub(
             r'(property="og:url" content=")[^"]*(")',
             rf"\1{target}\2",
@@ -1436,7 +1460,7 @@ def noindex_legacy_root_html() -> None:
 
 def inject_conversion_js() -> None:
     """Add conversion.js before compliance.js on static pages missing UTM capture."""
-    tag = '<script src="/js/conversion.js?v=1"></script>'
+    tag = '<script src="/js/conversion.js?v=2"></script>'
     n = 0
     for path in ROOT.rglob("index.html"):
         if any(p in SKIP_DIRS for p in path.parts):
@@ -1590,6 +1614,12 @@ def main() -> None:
     articles_script = ROOT / "scripts" / "render-articles.py"
     if articles_script.exists():
         subprocess.check_call([sys.executable, str(articles_script)], cwd=str(ROOT))
+    labels_script = ROOT / "scripts" / "render-table-labels.py"
+    if labels_script.exists():
+        subprocess.check_call([sys.executable, str(labels_script)], cwd=str(ROOT))
+    sizes_script = ROOT / "scripts" / "render-img-sizes.py"
+    if sizes_script.exists():
+        subprocess.check_call([sys.executable, str(sizes_script)], cwd=str(ROOT))
     links_script = ROOT / "scripts" / "render-footer-links.py"
     if links_script.exists():
         subprocess.check_call([sys.executable, str(links_script)], cwd=str(ROOT))

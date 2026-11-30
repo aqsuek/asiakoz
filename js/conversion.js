@@ -153,13 +153,13 @@
       ".asiakoz-ad-bar__inner{max-width:1100px;margin:0 auto;padding:8px 16px;display:flex;align-items:center;justify-content:space-between;gap:12px}" +
       ".asiakoz-ad-bar__inner strong{display:block;font-size:13px;color:#0f172a}" +
       ".asiakoz-ad-bar__inner span{display:block;font-size:11px;color:#64748b}" +
-      ".asiakoz-ad-bar__btn{background:#25D366;color:#fff!important;text-decoration:none;padding:8px 14px;border-radius:999px;font-size:13px;font-weight:700;white-space:nowrap}" +
+      ".asiakoz-ad-bar__btn{background:#15803D;color:#fff!important;text-decoration:none;padding:8px 14px;border-radius:999px;font-size:13px;font-weight:700;white-space:nowrap}" +
       ".wa-funnel{margin:24px 0;padding:20px 16px;border-radius:16px;background:#f8fafc;border:1px solid rgba(15,23,42,.06)}" +
       ".wa-funnel h2{margin:0 0 8px;font-size:1.25rem}" +
       ".wa-funnel ol{display:grid;gap:10px;list-style:none;padding:0;margin:16px 0 0}" +
       "@media(min-width:768px){.wa-funnel ol{grid-template-columns:repeat(3,1fr)}}" +
       ".wa-funnel li{background:#fff;border-radius:12px;padding:14px;border:1px solid rgba(15,23,42,.06)}" +
-      ".wa-funnel .step-num{display:inline-flex;width:28px;height:28px;align-items:center;justify-content:center;border-radius:50%;background:#00A9C1;color:#fff;font-weight:700;font-size:12px;margin-bottom:8px}";
+      ".wa-funnel .step-num{display:inline-flex;width:28px;height:28px;align-items:center;justify-content:center;border-radius:50%;background:#007c8f;color:#fff;font-weight:700;font-size:12px;margin-bottom:8px}";
     document.head.appendChild(style);
   }
 

@@ -316,8 +316,14 @@ def render_hub(cfg: HubConfig, source: Path | None = None) -> tuple[str, str]:
     html = src_path.read_text(encoding="utf-8")
     html = base_slug_swap(html, cfg)
 
-    for sid in cfg.remove_sections:
+    # Cataract-only blocks of the template never belong on other hubs
+    # (found 30.11.2026: glaucoma, kids, diagnostics and ICL pages showed the IOL table
+    # and «Виды катаракты» links rewritten into 404s like /vozrastnaya-glaukoma-almaty/).
+    for sid in dict.fromkeys([*cfg.remove_sections, "iol", "cataract-diagnoses", "secondary"]):
         html = remove_section(html, sid)
+    # Cataract article cards and the cataract surgeon line are re-added only where they fit.
+    html = re.sub(r"<!--articles:start-->.*?<!--articles:end-->\s*", "", html, flags=re.DOTALL)
+    html = html.replace(" Катаракту оперируют Мехмет Есат Текер, Орел Талип и Алия Усманова.", "")
 
     rules = [
         (re.compile(r"<title>.*?</title>", re.DOTALL), f"<title>{cfg.title}</title>"),
@@ -341,10 +347,9 @@ def render_hub(cfg: HubConfig, source: Path | None = None) -> tuple[str, str]:
             re.compile(r'name="twitter:description"\s+content="[^"]*"', re.DOTALL),
             f'name="twitter:description"\n    content="{cfg.meta_desc}"',
         ),
-        (
-            "<h1>Операция катаракты в Алматы: факоэмульсификация с ИОЛ</h1>",
-            f"<h1>{cfg.h1}</h1>",
-        ),
+        # Any H1 of the cataract template (its wording changes; a fixed string once left
+        # «Операция катаракты…» as the H1 of the glaucoma, ICL, kids and diagnostics hubs).
+        (re.compile(r"<h1>.*?</h1>", re.DOTALL), f"<h1>{cfg.h1}</h1>"),
         (
             """        <p>
           Катаракта — это помутнение естественного хрусталика глаза, которое постепенно снижает качество зрения.

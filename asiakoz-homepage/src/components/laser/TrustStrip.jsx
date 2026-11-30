@@ -17,7 +17,7 @@ export default function TrustStrip() {
               <p className="text-sm font-extrabold leading-tight text-brand sm:text-lg">
                 {item.value}
               </p>
-              <p className="mt-1 line-clamp-2 text-[11px] leading-snug text-ink-muted sm:text-xs">
+              <p className="mt-1 line-clamp-2 text-xs leading-snug text-ink-muted sm:text-xs">
                 {item.label}
               </p>
             </div>

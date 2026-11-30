@@ -37,7 +37,7 @@ INLINE_CSS = """
     .doctor-role { font-size: 14px; font-weight: 500; color: var(--accent); margin-bottom: 10px; }
     .doctor-exp { font-size: 13px; color: var(--text-muted); margin-bottom: 18px; }
     .doctor-lead { font-size: 15px; color: #334155; line-height: 1.65; margin-bottom: 24px; }
-    .branch-badge { display: inline-block; background: rgba(18, 183, 213, 0.12); color: #0e9bb5; padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 600; margin-bottom: 12px; }
+    .branch-badge { display: inline-block; background: rgba(18, 183, 213, 0.12); color: #006575; padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 600; margin-bottom: 12px; }
     .stats-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-bottom: 32px; }
     .stat-card { background: var(--card); border-radius: var(--radius-sm); padding: 18px 16px; text-align: center; box-shadow: var(--shadow); }
     .stat-card .num { font-size: 22px; font-weight: 750; color: var(--accent); margin-bottom: 4px; }
@@ -46,7 +46,7 @@ INLINE_CSS = """
     .section-title { font-size: 18px; margin-bottom: 16px; }
     .card { margin-bottom: 14px; }
     .tags-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
-    .tag { background: var(--accent-soft); color: #0e9bb5; padding: 8px 14px; border-radius: 999px; font-size: 13px; font-weight: 500; }
+    .tag { background: var(--accent-soft); color: #006575; padding: 8px 14px; border-radius: 999px; font-size: 13px; font-weight: 500; }
     @media (max-width: 768px) { .doctor-hero { grid-template-columns: 1fr; } .stats-row { grid-template-columns: 1fr; } }
 """
 
@@ -143,7 +143,7 @@ def render_page(ui: dict, meta: dict | None) -> str:
   <meta property="og:image" content="{SITE}{img}" />
   {ld_html}
   <link rel="icon" href="/favicon.ico" />
-  <link rel="stylesheet" href="/css/style.css?v=20261129c" />
+  <link rel="stylesheet" href="/css/style.css?v=20261130b" />
   <style>{INLINE_CSS}</style>
 </head>
 <body>
@@ -198,7 +198,7 @@ def render_page(ui: dict, meta: dict | None) -> str:
       <div class="footer-bottom"><p class="footer-disclaimer">Қарсы көрсеткіштер бар. Маман кеңесі қажет.</p><p class="footer-copy">© Азиякөз. Алматы, Ақтау.</p></div>
     </footer>
   </div>
-  <script src="/js/conversion.js?v=1"></script>
+  <script src="/js/conversion.js?v=2"></script>
   <script src="/js/compliance.js?v=13"></script>
 </body>
 </html>

@@ -7,7 +7,7 @@ import {
   getPromoSpots,
   getPromoPriceLabel,
   getPromoOldPriceLabel,
-  getPromoEndMonthName,
+  getPromoUntilLabel,
   LASER_PROMO,
 } from "../../data/laserPromo";
 import { trackEvent } from "../../lib/analytics";
@@ -46,11 +46,11 @@ function DoctorChipCard({ chip, animate = false }) {
         decoding="async"
       />
       <div className="min-w-0">
-        <p className="text-[11px] font-semibold uppercase tracking-wider text-brand-deep">
+        <p className="text-xs font-semibold uppercase tracking-wider text-brand-deep">
           {chip.label}
         </p>
         <p className="truncate text-sm font-bold text-ink">{chip.name}</p>
-        <p className="truncate text-[11px] text-ink-muted">{chip.stats}</p>
+        <p className="truncate text-xs text-ink-muted">{chip.stats}</p>
       </div>
     </div>
   );
@@ -61,8 +61,8 @@ export default function LaserHero() {
   const { cityId } = useCity();
   const h = t.laserHero || {};
   const active = isLaserPromoActive();
-  const monthName = getPromoEndMonthName(lang);
-  const badge = active && monthName ? (h.badge || "").replace("{month}", monthName) : "";
+  const until = getPromoUntilLabel(lang);
+  const badge = active && until ? (h.badge || "").replace("{until}", until.toUpperCase()) : "";
   const spots = active ? getPromoSpots() : null;
   const priceLabel = getPromoPriceLabel(lang);
   const oldPriceLabel = getPromoOldPriceLabel();
@@ -102,12 +102,12 @@ export default function LaserHero() {
         <div className="grid items-start gap-4 lg:grid-cols-[1.1fr_0.9fr] lg:items-center lg:gap-12">
           <div className="max-w-xl">
             {badge && (
-              <p className="mb-1.5 inline-flex items-center rounded-full border border-brand/20 bg-brand-soft px-2.5 py-0.5 text-[11px] font-bold uppercase tracking-wider text-brand">
+              <p className="mb-1.5 inline-flex items-center rounded-full border border-brand/20 bg-brand-soft px-2.5 py-0.5 text-xs font-bold uppercase tracking-wider text-brand">
                 {badge}
               </p>
             )}
 
-            <h1 className="font-display text-[1.45rem] font-extrabold leading-[1.18] tracking-tight text-ink sm:text-4xl lg:text-[2.5rem]">
+            <h1 className="font-display text-[1.45rem] font-extrabold leading-[1.18] tracking-tight text-ink [overflow-wrap:anywhere] [hyphens:auto] sm:text-4xl lg:text-[2.5rem]">
               {h.title}
             </h1>
 
@@ -225,11 +225,11 @@ export default function LaserHero() {
               />
             </div>
             <div className="absolute -bottom-2 left-2 right-2 rounded-xl border border-ink/[0.06] bg-white/95 p-2.5 shadow-card backdrop-blur-sm sm:left-4 sm:right-auto sm:max-w-xs sm:p-3">
-              <p className="text-[11px] font-semibold uppercase tracking-wider text-brand">
+              <p className="text-xs font-semibold uppercase tracking-wider text-brand">
                 {h.doctorChipLabel}
               </p>
               <p className="mt-0.5 text-sm font-bold text-ink">{h.doctorChipName}</p>
-              <p className="text-[11px] text-ink-muted">{h.doctorChipStats}</p>
+              <p className="text-xs text-ink-muted">{h.doctorChipStats}</p>
             </div>
           </div>
         </div>

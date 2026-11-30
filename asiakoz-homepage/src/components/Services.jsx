@@ -125,7 +125,7 @@ export default function Services() {
                 {serviceHref(item.id, city) ? (
                   <a
                     href={serviceHref(item.id, city)}
-                    className="btn-ghost mt-1.5 self-start !px-0 text-xs sm:mt-3 sm:text-sm"
+                    className="btn-ghost mt-1 min-h-[40px] self-start !px-0 text-sm sm:mt-3"
                   >
                     {t.services.more}
                     <Icon name="arrow" className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
@@ -134,7 +134,7 @@ export default function Services() {
                   <button
                     type="button"
                     onClick={() => openService(item.id)}
-                    className="btn-ghost mt-1.5 self-start !px-0 text-xs sm:mt-3 sm:text-sm"
+                    className="btn-ghost mt-1 min-h-[40px] self-start !px-0 text-sm sm:mt-3"
                   >
                     {t.services.more}
                     <Icon name="arrow" className="h-3.5 w-3.5 sm:h-4 sm:w-4" />

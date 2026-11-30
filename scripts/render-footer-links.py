@@ -61,7 +61,7 @@ CSS = (
     "<style>.city-links{margin:32px 0 8px;padding:20px 0;border-top:1px solid rgba(15,23,42,.08)}"
     ".city-links h2{font-size:18px;margin:0 0 12px}.city-links .cl-grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}"
     ".city-links h3{font-size:15px;margin:0 0 6px}.city-links ul{list-style:none;margin:0;padding:0}"
-    ".city-links li a{display:inline-block;padding:5px 0;font-size:14px;color:#33545e}.city-links li a:hover{color:#00839a}</style>"
+    ".city-links li a{display:inline-block;padding:5px 0;font-size:14px;color:#33545e}.city-links li a:hover{color:#007c8f}</style>"
 )
 
 
