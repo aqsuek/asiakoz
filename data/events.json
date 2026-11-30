@@ -131232,5 +131232,15 @@
     "language": "ru",
     "session_id": "mx2rpd67-j4u2dazf",
     "referrer": "http://localhost:8765/"
+  },
+  {
+    "id": "1796012959477-8ntgb2",
+    "ts": 1796012959477,
+    "event": "page_view",
+    "page_path": "/shymkent/",
+    "city": "almaty",
+    "language": "ru",
+    "session_id": "mx2rpd67-j4u2dazf",
+    "referrer": "http://localhost:8765/"
   }
 ]
