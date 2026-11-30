@@ -132259,5 +132259,14 @@
     "city": "almaty",
     "language": "ru",
     "session_id": "mx3vx4l1-gzbn842d"
+  },
+  {
+    "id": "1796082285527-j7j61o",
+    "ts": 1796082285527,
+    "event": "page_view",
+    "page_path": "/aktau/doctor/erol-joshkun/",
+    "city": "aqtau",
+    "language": "ru",
+    "session_id": "mx3wzq12-8rvqo3r4"
   }
 ]
