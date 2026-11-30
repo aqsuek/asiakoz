@@ -131395,5 +131395,15 @@
     "language": "ru",
     "session_id": "mx2sppnv-caqij8xd",
     "referrer": "http://localhost:8765/"
+  },
+  {
+    "id": "1796014660247-l0ztw4",
+    "ts": 1796014660247,
+    "event": "page_view",
+    "page_path": "/aktau/",
+    "city": "almaty",
+    "language": "ru",
+    "session_id": "mx2sppnv-caqij8xd",
+    "referrer": "https://asiakoz.com/"
   }
 ]
