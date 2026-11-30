@@ -131676,5 +131676,14 @@
     "city": "almaty",
     "language": "kk",
     "session_id": "mx2u9o6v-wbpm6oms"
+  },
+  {
+    "id": "1796017281305-dw170o",
+    "ts": 1796017281305,
+    "event": "page_view",
+    "page_path": "/kk/almaty/",
+    "city": "almaty",
+    "language": "kk",
+    "session_id": "mx2uawq2-lvmrzhvd"
   }
 ]
