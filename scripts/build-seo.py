@@ -1584,6 +1584,12 @@ def main() -> None:
     catalog_script = ROOT / "scripts" / "render-catalog-extras.py"
     if catalog_script.exists():
         subprocess.check_call([sys.executable, str(catalog_script)], cwd=str(ROOT))
+    videos_script = ROOT / "scripts" / "render-review-videos.py"
+    if videos_script.exists():
+        subprocess.check_call([sys.executable, str(videos_script)], cwd=str(ROOT))
+    articles_script = ROOT / "scripts" / "render-articles.py"
+    if articles_script.exists():
+        subprocess.check_call([sys.executable, str(articles_script)], cwd=str(ROOT))
     links_script = ROOT / "scripts" / "render-footer-links.py"
     if links_script.exists():
         subprocess.check_call([sys.executable, str(links_script)], cwd=str(ROOT))

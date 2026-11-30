@@ -60,6 +60,7 @@ export const CITY_SEO = {
       ],
       linksTitle: "Полезно перед лазерной коррекцией",
       links: [
+        L("/stati/smile-lazernaya-korrektsiya-tsena/", "Статья: SMILE — цена и кому подходит"),
         L("/smile-lasik-prk/", "SMILE, LASIK или PRK"),
         L("/prices/", "Цены"),
         L("/diagnostika-almaty/", "Диагностика перед лазером"),
@@ -79,6 +80,7 @@ export const CITY_SEO = {
       ],
       linksTitle: "Лазер алдында пайдалы",
       links: [
+        L("/kk/stati/smile-lazernaya-korrektsiya-tsena/", "Мақала: SMILE бағасы"),
         L("/kk/smile-lasik-prk/", "SMILE, LASIK әлде PRK"),
         L("/kk/prices/", "Бағалар"),
         L("/kk/diagnostika-almaty/", "Диагностика"),
