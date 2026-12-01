@@ -132759,5 +132759,17 @@
     "session_id": "mx4mnpke-s1nhtysg",
     "button_location": "sticky",
     "referrer": "https://l.instagram.com/"
+  },
+  {
+    "id": "1796126224960-83zdu8",
+    "ts": 1796126224960,
+    "event": "page_view",
+    "page_path": "/almaty/",
+    "city": "almaty",
+    "language": "ru",
+    "session_id": "mx4n5lwd-smqwxq95",
+    "utm_source": "ig",
+    "utm_medium": "social",
+    "referrer": "https://l.instagram.com/"
   }
 ]
