@@ -132349,5 +132349,15 @@
     "city": "almaty",
     "language": "ru",
     "session_id": "mx4770t5-pvfgbw58"
+  },
+  {
+    "id": "1796099721708-0vds3f",
+    "ts": 1796099721708,
+    "event": "page_view",
+    "page_path": "/",
+    "city": "almaty",
+    "language": "ru",
+    "session_id": "mx47dlrq-f7iwo0zm",
+    "utm_source": "chatgpt.com"
   }
 ]
