@@ -132716,5 +132716,15 @@
     "language": "ru",
     "session_id": "mx4m81ex-7ftno62c",
     "referrer": "https://www.google.com/"
+  },
+  {
+    "id": "1796124731147-syi7yl",
+    "ts": 1796124731147,
+    "event": "branch_select",
+    "page_path": "/",
+    "city": "aqtau",
+    "language": "ru",
+    "session_id": "mx4m81ex-7ftno62c",
+    "referrer": "https://www.google.com/"
   }
 ]
