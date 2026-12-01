@@ -132567,5 +132567,14 @@
     "utm_source": "ig",
     "utm_medium": "social",
     "referrer": "https://l.instagram.com/"
+  },
+  {
+    "id": "1796112867420-7978kr",
+    "ts": 1796112867420,
+    "event": "page_view",
+    "page_path": "/almaty/doctor/aliya/",
+    "city": "almaty",
+    "language": "ru",
+    "session_id": "mx4f7cc2-4ik8sbsk"
   }
 ]
