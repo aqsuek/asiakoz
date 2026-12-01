@@ -132492,5 +132492,15 @@
     "city": "almaty",
     "language": "ru",
     "session_id": "mx4br6ad-p6zzep41"
+  },
+  {
+    "id": "1796108519194-iywwm6",
+    "ts": 1796108519194,
+    "event": "page_view",
+    "page_path": "/aktau/",
+    "city": "aqtau",
+    "language": "ru",
+    "session_id": "mx4cln2v-sohhjptg",
+    "referrer": "https://yandex.kz/"
   }
 ]
