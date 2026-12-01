@@ -132576,5 +132576,15 @@
     "city": "almaty",
     "language": "ru",
     "session_id": "mx4f7cc2-4ik8sbsk"
+  },
+  {
+    "id": "1796113582868-bmevql",
+    "ts": 1796113582868,
+    "event": "page_view",
+    "page_path": "/aktau/",
+    "city": "aqtau",
+    "language": "ru",
+    "session_id": "mx4ddl97-x30bgrmv",
+    "referrer": "https://link.2gis.ru/"
   }
 ]
