@@ -132726,5 +132726,15 @@
     "language": "ru",
     "session_id": "mx4m81ex-7ftno62c",
     "referrer": "https://www.google.com/"
+  },
+  {
+    "id": "1796125003557-y1gacj",
+    "ts": 1796125003557,
+    "event": "page_view",
+    "page_path": "/",
+    "city": "almaty",
+    "language": "ru",
+    "session_id": "mx4mfigc-pbj5wi8c",
+    "referrer": "https://www.facebook.com/"
   }
 ]
