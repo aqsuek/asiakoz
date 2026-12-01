@@ -132782,5 +132782,15 @@
     "session_id": "mx4njhww-1rp8571p",
     "button_location": "hero",
     "referrer": "https://www.google.com/"
+  },
+  {
+    "id": "1796131433621-x98271",
+    "ts": 1796131433621,
+    "event": "page_view",
+    "page_path": "/",
+    "city": "almaty",
+    "language": "ru",
+    "session_id": "mx4q98g9-lemescsg",
+    "utm_source": "chatgpt.com"
   }
 ]
