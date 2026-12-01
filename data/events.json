@@ -132431,5 +132431,15 @@
     "city": "almaty",
     "language": "ru",
     "session_id": "mx3xkaru-6zv4r03u"
+  },
+  {
+    "id": "1796104139516-tcva6c",
+    "ts": 1796104139516,
+    "event": "page_view",
+    "page_path": "/almaty/",
+    "city": "almaty",
+    "language": "ru",
+    "session_id": "mx4a0a2c-96fqz264",
+    "referrer": "https://l.instagram.com/"
   }
 ]
