@@ -133127,5 +133127,14 @@
     "language": "ru",
     "session_id": "mx5nrue6-aempdcu5",
     "referrer": "https://www.google.com/"
+  },
+  {
+    "id": "1796188101969-mdcb4v",
+    "ts": 1796188101969,
+    "event": "page_view",
+    "page_path": "/",
+    "city": "almaty",
+    "language": "ru",
+    "session_id": "mx5nzox4-z9ictle1"
   }
 ]
