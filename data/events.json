@@ -133200,5 +133200,15 @@
     "city": "aqtau",
     "language": "ru",
     "session_id": "mx5r0dd3-owuvhuj6"
+  },
+  {
+    "id": "1796198983786-xfb86y",
+    "ts": 1796198983786,
+    "event": "page_view",
+    "page_path": "/laser/",
+    "city": "almaty",
+    "language": "ru",
+    "session_id": "mx5uh0d7-8kwvf7mr",
+    "referrer": "https://www.google.com/"
   }
 ]
