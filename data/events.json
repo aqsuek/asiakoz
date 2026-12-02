@@ -133274,5 +133274,17 @@
     "language": "ru",
     "session_id": "mx608fqm-e4robarj",
     "referrer": "https://asiakoz.com/lazer-almaty/"
+  },
+  {
+    "id": "1796211564241-ev83wl",
+    "ts": 1796211564241,
+    "event": "page_view",
+    "page_path": "/shymkent/",
+    "city": "shymkent",
+    "language": "ru",
+    "session_id": "mx61zcw7-7psktghl",
+    "utm_source": "ig",
+    "utm_medium": "social",
+    "referrer": "https://l.instagram.com/"
   }
 ]
