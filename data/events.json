@@ -133433,5 +133433,14 @@
     "language": "ru",
     "session_id": "mx6jq8f6-zwntl5ou",
     "referrer": "https://www.bing.com/"
+  },
+  {
+    "id": "1796244483078-1upooy",
+    "ts": 1796244483078,
+    "event": "page_view",
+    "page_path": "/",
+    "city": "almaty",
+    "language": "ru",
+    "session_id": "mx6lk3in-hjwsa440"
   }
 ]
