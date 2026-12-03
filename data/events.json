@@ -134135,5 +134135,15 @@
     "session_id": "mx7rndth-c3mft18d",
     "button_location": "hero",
     "referrer": "https://l.instagram.com/"
+  },
+  {
+    "id": "1796315865051-h84ykv",
+    "ts": 1796315865051,
+    "event": "page_view",
+    "page_path": "/",
+    "city": "almaty",
+    "language": "ru",
+    "session_id": "mx7s26gp-avay9k15",
+    "referrer": "https://www.google.com/"
   }
 ]
