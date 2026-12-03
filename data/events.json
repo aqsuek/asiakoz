@@ -133828,5 +133828,17 @@
     "city": "almaty",
     "language": "ru",
     "session_id": "mx7dha6j-bw5xpmtq"
+  },
+  {
+    "id": "1796292431031-y881nz",
+    "ts": 1796292431031,
+    "event": "page_view",
+    "page_path": "/shymkent/",
+    "city": "shymkent",
+    "language": "ru",
+    "session_id": "mx7e3z88-5js3bovf",
+    "utm_source": "ig",
+    "utm_medium": "social",
+    "referrer": "https://l.instagram.com/"
   }
 ]
