@@ -133849,5 +133849,14 @@
     "city": "aqtau",
     "language": "ru",
     "session_id": "mx7ek141-z748ov98"
+  },
+  {
+    "id": "1796293297459-5eumee",
+    "ts": 1796293297459,
+    "event": "page_view",
+    "page_path": "/",
+    "city": "aqtau",
+    "language": "ru",
+    "session_id": "mx7emhmy-fj0m6kp3"
   }
 ]
