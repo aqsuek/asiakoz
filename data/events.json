@@ -133840,5 +133840,14 @@
     "utm_source": "ig",
     "utm_medium": "social",
     "referrer": "https://l.instagram.com/"
+  },
+  {
+    "id": "1796293177935-q3uzqt",
+    "ts": 1796293177935,
+    "event": "page_view",
+    "page_path": "/",
+    "city": "aqtau",
+    "language": "ru",
+    "session_id": "mx7ek141-z748ov98"
   }
 ]
