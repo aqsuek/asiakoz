@@ -133506,5 +133506,14 @@
     "language": "ru",
     "session_id": "mx70r0fb-5zsx0qzs",
     "referrer": "https://www.google.com/"
+  },
+  {
+    "id": "1796272632141-3gwmnp",
+    "ts": 1796272632141,
+    "event": "page_view",
+    "page_path": "/",
+    "city": "aqtau",
+    "language": "ru",
+    "session_id": "mx72bkuf-dy0df3r4"
   }
 ]
