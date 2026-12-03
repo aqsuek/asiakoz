@@ -134164,5 +134164,15 @@
     "language": "ru",
     "session_id": "mx7tf7zp-kfzh4l5l",
     "referrer": "https://l.instagram.com/"
+  },
+  {
+    "id": "1796320432251-qbyvw7",
+    "ts": 1796320432251,
+    "event": "page_view",
+    "page_path": "/",
+    "city": "almaty",
+    "language": "ru",
+    "session_id": "mx7us0m5-s1x204dg",
+    "referrer": "https://www.google.com/"
   }
 ]
