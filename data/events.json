@@ -133962,5 +133962,17 @@
     "session_id": "mx7iv9dv-gqv6fptz",
     "button_location": "hero",
     "referrer": "https://www.google.com/"
+  },
+  {
+    "id": "1796301295233-hth2j7",
+    "ts": 1796301295233,
+    "event": "page_view",
+    "page_path": "/laser/",
+    "city": "almaty",
+    "language": "ru",
+    "session_id": "mx7je0i1-0g89d5u9",
+    "utm_source": "ig",
+    "utm_medium": "social",
+    "referrer": "https://l.instagram.com/"
   }
 ]
