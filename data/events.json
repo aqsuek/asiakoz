@@ -133536,5 +133536,15 @@
     "city": "aqtau",
     "language": "ru",
     "session_id": "mx738x3n-q7trkhxk"
+  },
+  {
+    "id": "1796275541343-j5mgxu",
+    "ts": 1796275541343,
+    "event": "branch_select",
+    "page_path": "/",
+    "city": "almaty",
+    "language": "ru",
+    "session_id": "mx72bkuf-dy0df3r4",
+    "referrer": "http://localhost:8765/uslugi/"
   }
 ]
