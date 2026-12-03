@@ -133951,5 +133951,16 @@
     "language": "ru",
     "session_id": "mx7i6zbb-kk0tj82t",
     "referrer": "https://www.google.com/"
+  },
+  {
+    "id": "1796300425111-pby38r",
+    "ts": 1796300425111,
+    "event": "whatsapp_click",
+    "page_path": "/kk/shymkent/",
+    "city": "shymkent",
+    "language": "kk",
+    "session_id": "mx7iv9dv-gqv6fptz",
+    "button_location": "hero",
+    "referrer": "https://www.google.com/"
   }
 ]
