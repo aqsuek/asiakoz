@@ -133931,5 +133931,15 @@
     "session_id": "mx7huvnj-np27txa8",
     "button_location": "hero",
     "referrer": "https://www.google.com/"
+  },
+  {
+    "id": "1796299034055-luq4y3",
+    "ts": 1796299034055,
+    "event": "page_view",
+    "page_path": "/",
+    "city": "almaty",
+    "language": "ru",
+    "session_id": "mx7i1ico-i7qsi7qq",
+    "referrer": "https://www.google.com/"
   }
 ]
