@@ -134046,5 +134046,15 @@
     "city": "almaty",
     "language": "kk",
     "session_id": "mx7lhqfv-j6humrbd"
+  },
+  {
+    "id": "1796307050142-tj7p2x",
+    "ts": 1796307050142,
+    "event": "page_view",
+    "page_path": "/kk/laser/",
+    "city": "almaty",
+    "language": "kk",
+    "session_id": "mx7mt9zn-xyhifb8d",
+    "referrer": "https://asiakoz.com/kk/lazer-almaty/"
   }
 ]
