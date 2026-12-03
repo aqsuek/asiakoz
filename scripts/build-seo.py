@@ -1614,6 +1614,9 @@ def main() -> None:
     articles_script = ROOT / "scripts" / "render-articles.py"
     if articles_script.exists():
         subprocess.check_call([sys.executable, str(articles_script)], cwd=str(ROOT))
+    topic_faq_script = ROOT / "scripts" / "render-topic-faq.py"
+    if topic_faq_script.exists():
+        subprocess.check_call([sys.executable, str(topic_faq_script)], cwd=str(ROOT))
     about_script = ROOT / "scripts" / "render-about.py"
     if about_script.exists():
         subprocess.check_call([sys.executable, str(about_script)], cwd=str(ROOT))
