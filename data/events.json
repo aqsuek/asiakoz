@@ -133681,5 +133681,14 @@
     "city": "aqtau",
     "language": "ru",
     "session_id": "mx76gmlv-2cuucgy2"
+  },
+  {
+    "id": "1796279897903-vkobwm",
+    "ts": 1796279897903,
+    "event": "page_view",
+    "page_path": "/",
+    "city": "aqtau",
+    "language": "ru",
+    "session_id": "mx76nego-g4vmm2mt"
   }
 ]
