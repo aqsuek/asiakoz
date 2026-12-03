@@ -133587,5 +133587,17 @@
     "language": "ru",
     "session_id": "mx7463so-9bsah5yt",
     "referrer": "https://asiakoz.com/stati/"
+  },
+  {
+    "id": "1796276584359-pmwfkr",
+    "ts": 1796276584359,
+    "event": "page_view",
+    "page_path": "/almaty/",
+    "city": "almaty",
+    "language": "ru",
+    "session_id": "mx74oc51-aemzvsxz",
+    "utm_source": "ig",
+    "utm_medium": "social",
+    "referrer": "https://l.instagram.com/"
   }
 ]
