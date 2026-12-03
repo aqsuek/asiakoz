@@ -133546,5 +133546,14 @@
     "language": "ru",
     "session_id": "mx72bkuf-dy0df3r4",
     "referrer": "http://localhost:8765/uslugi/"
+  },
+  {
+    "id": "1796275732048-fokhja",
+    "ts": 1796275732048,
+    "event": "page_view",
+    "page_path": "/",
+    "city": "almaty",
+    "language": "ru",
+    "session_id": "mx7463so-9bsah5yt"
   }
 ]
