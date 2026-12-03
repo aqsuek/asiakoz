@@ -133867,5 +133867,15 @@
     "city": "aqtau",
     "language": "ru",
     "session_id": "mx7f7itv-68avbp36"
+  },
+  {
+    "id": "1796294474118-1p3vkg",
+    "ts": 1796294474118,
+    "event": "page_view",
+    "page_path": "/",
+    "city": "shymkent",
+    "language": "ru",
+    "session_id": "mx7f7itv-68avbp36",
+    "referrer": "https://asiakoz.com/doctors/"
   }
 ]
