@@ -133567,5 +133567,15 @@
     "utm_source": "ig",
     "utm_medium": "social",
     "referrer": "https://l.instagram.com/"
+  },
+  {
+    "id": "1796276411821-ti6t4m",
+    "ts": 1796276411821,
+    "event": "page_view",
+    "page_path": "/",
+    "city": "almaty",
+    "language": "ru",
+    "session_id": "mx7463so-9bsah5yt",
+    "referrer": "https://asiakoz.com/stati/"
   }
 ]
