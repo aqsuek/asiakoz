@@ -1057,6 +1057,10 @@ def _render_page(dx_id: str, city: str, lang: str) -> str:
     corp_header_nav = header_nav_html(lang)
     corp_footer_nav = footer_nav_html(lang)
     enriched = enrich_copy(copy, dx_id, lang)
+    if dx_id == "vitrektomiya" and city == "shymkent":
+        for pr in enriched.get("prices", []):
+            if "1 000 000" in pr.get("value", ""):
+                pr["value"] = "600 000 ₸-дан" if lang == "kk" else "от 600 000 ₸"
     premium = build_premium(dx_id, lang, copy, city_name, address)
     doc_ids = resolve_doc_ids(dx, city)
     lead_doc = DOCTORS[doc_ids[0]]

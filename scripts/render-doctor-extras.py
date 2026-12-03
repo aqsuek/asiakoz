@@ -92,6 +92,11 @@ CITY_LINK = {
     ("glaucoma", "shymkent"): ("/glaukoma-shymkent/", "/kk/glaukoma-shymkent/"),
 }
 
+# Branch-specific prices (Shymkent vitrectomy confirmed by the director 03.12.2026).
+CITY_PRICE = {
+    ("vitrectomy", "shymkent"): ("от 600 000 ₸", "600 000 ₸-дан"),
+}
+
 # Kazakhstani doctors: consultation 10 000–15 000 ₸ (Turkish doctors: 20 000 ₸ with diagnostics and interpreter).
 LOCAL_DOCTORS = {"aliya", "musay", "nazgul-sagyndykova"}
 
@@ -176,6 +181,9 @@ def block(ui: dict, lang: str, reviews: dict) -> str:
         title, text, price = (o[2], o[3], o[5]) if lang == "kk" else (o[0], o[1], o[4])
         if did in LOCAL_DOCTORS and key in ("diagnostics", "followup", "kids"):
             price = "10 000–15 000 ₸"
+        cp = CITY_PRICE.get((key, main_city))
+        if cp:
+            price = cp[1] if lang == "kk" else cp[0]
         href = o[7] if lang == "kk" else o[6]
         city_href = CITY_LINK.get((key, main_city))
         if city_href:
