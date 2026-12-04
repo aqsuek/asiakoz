@@ -134707,5 +134707,16 @@
     "language": "ru",
     "session_id": "mx94dglk-s378dk1a",
     "referrer": "https://l.instagram.com/"
+  },
+  {
+    "id": "1796397045889-3l4kta",
+    "ts": 1796397045889,
+    "event": "whatsapp_click",
+    "page_path": "/almaty/",
+    "city": "almaty",
+    "language": "ru",
+    "session_id": "mx94dglk-s378dk1a",
+    "button_location": "hero",
+    "referrer": "https://l.instagram.com/"
   }
 ]
