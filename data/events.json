@@ -134857,5 +134857,15 @@
     "city": "almaty",
     "language": "ru",
     "session_id": "mx9aj9um-w3mqamut"
+  },
+  {
+    "id": "1796408165444-gentil",
+    "ts": 1796408165444,
+    "event": "page_view",
+    "page_path": "/laser/",
+    "city": "almaty",
+    "language": "ru",
+    "session_id": "mx9b0ksq-t2xjqfk1",
+    "referrer": "https://m.facebook.com/"
   }
 ]
