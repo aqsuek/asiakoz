@@ -134635,5 +134635,15 @@
     "city": "almaty",
     "language": "ru",
     "session_id": "mx8yetcl-8ndz88iw"
+  },
+  {
+    "id": "1796387926359-bdqdm9",
+    "ts": 1796387926359,
+    "event": "page_view",
+    "page_path": "/almaty/",
+    "city": "almaty",
+    "language": "ru",
+    "session_id": "mx8yyu25-jismv1y3",
+    "referrer": "https://link.2gis.ru/"
   }
 ]
