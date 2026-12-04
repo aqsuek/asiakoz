@@ -134580,5 +134580,17 @@
     "language": "ru",
     "session_id": "mx8wv7ax-pb4xuvwf",
     "referrer": "android-app://com.google.android.googlequicksearchbox/"
+  },
+  {
+    "id": "1796384509458-xmhvzj",
+    "ts": 1796384509458,
+    "event": "page_view",
+    "page_path": "/almaty/",
+    "city": "almaty",
+    "language": "ru",
+    "session_id": "mx8wxayw-jhlvpc3i",
+    "utm_source": "ig",
+    "utm_medium": "social",
+    "referrer": "https://l.instagram.com/"
   }
 ]
