@@ -134397,5 +134397,15 @@
     "language": "ru",
     "session_id": "mx8o6ya3-tr3mrwa4",
     "referrer": "https://yandex.kz/"
+  },
+  {
+    "id": "1796370144563-8x7hmg",
+    "ts": 1796370144563,
+    "event": "page_view",
+    "page_path": "/almaty/",
+    "city": "almaty",
+    "language": "ru",
+    "session_id": "mx8odm7l-60to17xe",
+    "referrer": "https://www.google.com/"
   }
 ]
