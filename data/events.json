@@ -134570,5 +134570,15 @@
     "city": "almaty",
     "language": "ru",
     "session_id": "mx8wmdk8-6mo6v8p6"
+  },
+  {
+    "id": "1796384404970-jdvj3g",
+    "ts": 1796384404970,
+    "event": "page_view",
+    "page_path": "/",
+    "city": "almaty",
+    "language": "ru",
+    "session_id": "mx8wv7ax-pb4xuvwf",
+    "referrer": "android-app://com.google.android.googlequicksearchbox/"
   }
 ]
