@@ -134387,5 +134387,15 @@
     "utm_source": "ig",
     "utm_medium": "social",
     "referrer": "https://l.instagram.com/"
+  },
+  {
+    "id": "1796369835186-hdxelu",
+    "ts": 1796369835186,
+    "event": "page_view",
+    "page_path": "/",
+    "city": "almaty",
+    "language": "ru",
+    "session_id": "mx8o6ya3-tr3mrwa4",
+    "referrer": "https://yandex.kz/"
   }
 ]
