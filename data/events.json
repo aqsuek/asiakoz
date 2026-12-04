@@ -134494,5 +134494,15 @@
     "city": "almaty",
     "language": "ru",
     "session_id": "mx8u3xi9-cde7ox6u"
+  },
+  {
+    "id": "1796379817022-3cs7ak",
+    "ts": 1796379817022,
+    "event": "whatsapp_click",
+    "page_path": "/almaty/",
+    "city": "almaty",
+    "language": "ru",
+    "session_id": "mx8u3xi9-cde7ox6u",
+    "button_location": "contacts"
   }
 ]
