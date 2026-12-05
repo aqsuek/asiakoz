@@ -135054,5 +135054,14 @@
     "utm_source": "ig",
     "utm_medium": "social",
     "referrer": "https://l.instagram.com/"
+  },
+  {
+    "id": "1796448315687-5ullxb",
+    "ts": 1796448315687,
+    "event": "page_view",
+    "page_path": "/kk/",
+    "city": "almaty",
+    "language": "kk",
+    "session_id": "mx9nbpg0-voml20rm"
   }
 ]
