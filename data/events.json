@@ -135205,5 +135205,14 @@
     "city": "aqtau",
     "language": "ru",
     "session_id": "mxa6ti7a-e327rex8"
+  },
+  {
+    "id": "1796462576449-0bn15i",
+    "ts": 1796462576449,
+    "event": "page_view",
+    "page_path": "/laser/doctor/orel-talip/",
+    "city": "almaty",
+    "language": "kk",
+    "session_id": "mxa7ekxu-w44fl1gf"
   }
 ]
