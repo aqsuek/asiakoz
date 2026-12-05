@@ -135214,5 +135214,14 @@
     "city": "almaty",
     "language": "kk",
     "session_id": "mxa7ekxu-w44fl1gf"
+  },
+  {
+    "id": "1796463378973-lx0t1n",
+    "ts": 1796463378973,
+    "event": "page_view",
+    "page_path": "/laser/doctor/mehmet-esat-teker/",
+    "city": "almaty",
+    "language": "kk",
+    "session_id": "mxa7w5mf-3zg1v80n"
   }
 ]
