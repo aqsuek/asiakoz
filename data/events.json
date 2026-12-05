@@ -135307,5 +135307,14 @@
     "city": "shymkent",
     "language": "ru",
     "session_id": "mxa9g944-semaqu4s"
+  },
+  {
+    "id": "1796466078772-zz5p5s",
+    "ts": 1796466078772,
+    "event": "page_view",
+    "page_path": "/laser/doctor/orel-talip/",
+    "city": "almaty",
+    "language": "kk",
+    "session_id": "mxa9i0q5-bxb6sald"
   }
 ]
