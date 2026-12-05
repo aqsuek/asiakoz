@@ -135009,5 +135009,15 @@
     "city": "almaty",
     "language": "ru",
     "session_id": "mx9wszn9-o5r1ie18"
+  },
+  {
+    "id": "1796446481525-z4ep1i",
+    "ts": 1796446481525,
+    "event": "page_view",
+    "page_path": "/laser/",
+    "city": "almaty",
+    "language": "ru",
+    "session_id": "mx9xtmk9-o2i0x95h",
+    "referrer": "https://asiakoz.com/smile-almaty/"
   }
 ]
