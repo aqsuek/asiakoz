@@ -135030,5 +135030,17 @@
     "session_id": "mx9y6dx1-cksrai45",
     "button_location": "sticky",
     "referrer": "https://www.google.com/"
+  },
+  {
+    "id": "1796447117303-sbs0e9",
+    "ts": 1796447117303,
+    "event": "page_view",
+    "page_path": "/shymkent/",
+    "city": "shymkent",
+    "language": "ru",
+    "session_id": "mx9y7kwd-33onfqcm",
+    "utm_source": "ig",
+    "utm_medium": "social",
+    "referrer": "https://l.instagram.com/"
   }
 ]
