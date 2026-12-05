@@ -135250,5 +135250,14 @@
     "city": "aqtau",
     "language": "ru",
     "session_id": "mxa8japh-1jil4605"
+  },
+  {
+    "id": "1796464822304-cla1ya",
+    "ts": 1796464822304,
+    "event": "page_view",
+    "page_path": "/aktau/doctor/ali-keskin/",
+    "city": "aqtau",
+    "language": "ru",
+    "session_id": "mxa8r12g-88o8ubeo"
   }
 ]
