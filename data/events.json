@@ -135241,5 +135241,14 @@
     "city": "shymkent",
     "language": "ru",
     "session_id": "mxa8gz48-8xv4ki1y"
+  },
+  {
+    "id": "1796464465142-52azib",
+    "ts": 1796464465142,
+    "event": "page_view",
+    "page_path": "/aktau/doctor/erol-joshkun/",
+    "city": "aqtau",
+    "language": "ru",
+    "session_id": "mxa8japh-1jil4605"
   }
 ]
