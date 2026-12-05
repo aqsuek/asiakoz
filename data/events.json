@@ -135019,5 +135019,16 @@
     "language": "ru",
     "session_id": "mx9xtmk9-o2i0x95h",
     "referrer": "https://asiakoz.com/smile-almaty/"
+  },
+  {
+    "id": "1796447062819-v95ok0",
+    "ts": 1796447062819,
+    "event": "whatsapp_click",
+    "page_path": "/almaty/",
+    "city": "almaty",
+    "language": "ru",
+    "session_id": "mx9y6dx1-cksrai45",
+    "button_location": "sticky",
+    "referrer": "https://www.google.com/"
   }
 ]
