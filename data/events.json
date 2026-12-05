@@ -135073,5 +135073,17 @@
     "language": "ru",
     "session_id": "mx9z9rg0-sc2lqktq",
     "referrer": "https://www.google.com/"
+  },
+  {
+    "id": "1796449201032-koqoff",
+    "ts": 1796449201032,
+    "event": "page_view",
+    "page_path": "/almaty/",
+    "city": "almaty",
+    "language": "ru",
+    "session_id": "mx9zg7wu-fynyni26",
+    "utm_source": "ig",
+    "utm_medium": "social",
+    "referrer": "https://l.instagram.com/"
   }
 ]
