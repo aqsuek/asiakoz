@@ -135232,5 +135232,14 @@
     "city": "almaty",
     "language": "ru",
     "session_id": "mxa84330-1m6ba579"
+  },
+  {
+    "id": "1796464355130-mk4cuz",
+    "ts": 1796464355130,
+    "event": "page_view",
+    "page_path": "/shymkent/",
+    "city": "shymkent",
+    "language": "ru",
+    "session_id": "mxa8gz48-8xv4ki1y"
   }
 ]
