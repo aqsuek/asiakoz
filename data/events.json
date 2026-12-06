@@ -135726,5 +135726,14 @@
     "city": "shymkent",
     "language": "ru",
     "session_id": "mxbq3x72-8gfjstjk"
+  },
+  {
+    "id": "1796556392738-dgrmms",
+    "ts": 1796556392738,
+    "event": "page_view",
+    "page_path": "/shymkent/",
+    "city": "shymkent",
+    "language": "ru",
+    "session_id": "mxbr9mji-hot1h7eo"
   }
 ]
