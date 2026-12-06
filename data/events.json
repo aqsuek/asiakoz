@@ -135627,5 +135627,17 @@
     "language": "kk",
     "session_id": "mxbjtc3k-zvnqsbkv",
     "referrer": "https://asiakoz.com/kk/lazer-almaty/"
+  },
+  {
+    "id": "1796547288846-c1icrg",
+    "ts": 1796547288846,
+    "event": "page_view",
+    "page_path": "/almaty/",
+    "city": "almaty",
+    "language": "ru",
+    "session_id": "mxbluhiz-kb2gvu10",
+    "utm_source": "ig",
+    "utm_medium": "social",
+    "referrer": "https://l.instagram.com/"
   }
 ]
