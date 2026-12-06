@@ -135744,5 +135744,15 @@
     "city": "almaty",
     "language": "ru",
     "session_id": "mxbs5l30-qu0nixd9"
+  },
+  {
+    "id": "1796559545553-3kpp37",
+    "ts": 1796559545553,
+    "event": "page_view",
+    "page_path": "/",
+    "city": "almaty",
+    "language": "ru",
+    "session_id": "mxbt4y3k-opywj77x",
+    "referrer": "https://www.bing.com/"
   }
 ]
