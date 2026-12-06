@@ -135911,5 +135911,14 @@
     "city": "almaty",
     "language": "ru",
     "session_id": "mxcc3ad9-ymun4q1w"
+  },
+  {
+    "id": "1796594240848-b8jaqu",
+    "ts": 1796594240848,
+    "event": "page_view",
+    "page_path": "/aktau/doctor/nazgul-sagyndykova/",
+    "city": "aqtau",
+    "language": "ru",
+    "session_id": "mxcdsvqz-13lfgg7c"
   }
 ]
