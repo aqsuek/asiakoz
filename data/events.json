@@ -135754,5 +135754,15 @@
     "language": "ru",
     "session_id": "mxbt4y3k-opywj77x",
     "referrer": "https://www.bing.com/"
+  },
+  {
+    "id": "1796559899708-uo59kq",
+    "ts": 1796559899708,
+    "event": "page_view",
+    "page_path": "/aktau/",
+    "city": "aqtau",
+    "language": "ru",
+    "session_id": "mxbtbz01-6wk1o9b1",
+    "referrer": "https://link.2gis.ru/"
   }
 ]
