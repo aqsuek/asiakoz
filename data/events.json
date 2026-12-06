@@ -135892,5 +135892,15 @@
     "city": "almaty",
     "language": "kk",
     "session_id": "mxc9myg0-fl8k2wxg"
+  },
+  {
+    "id": "1796589162339-l4qn3r",
+    "ts": 1796589162339,
+    "event": "page_view",
+    "page_path": "/laser/",
+    "city": "almaty",
+    "language": "ru",
+    "session_id": "mxcarhz2-9nf07c0i",
+    "referrer": "https://www.google.com/"
   }
 ]
