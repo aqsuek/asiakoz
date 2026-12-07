@@ -136520,5 +136520,17 @@
     "language": "kk",
     "session_id": "mxczty20-f20hyvid",
     "referrer": "android-app://com.google.android.googlequicksearchbox/"
+  },
+  {
+    "id": "1796631863931-tx5m9c",
+    "ts": 1796631863931,
+    "event": "page_view",
+    "page_path": "/almaty/",
+    "city": "almaty",
+    "language": "ru",
+    "session_id": "mxd077sm-nm0zmyl3",
+    "utm_source": "ig",
+    "utm_medium": "social",
+    "referrer": "https://l.instagram.com/"
   }
 ]
