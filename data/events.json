@@ -136388,5 +136388,15 @@
     "city": "almaty",
     "language": "ru",
     "session_id": "mxctdsip-ot5903kt"
+  },
+  {
+    "id": "1796623180862-cw91kz",
+    "ts": 1796623180862,
+    "event": "page_view",
+    "page_path": "/laser/",
+    "city": "almaty",
+    "language": "ru",
+    "session_id": "mxctdsip-ot5903kt",
+    "referrer": "https://asiakoz.com/uslugi/"
   }
 ]
