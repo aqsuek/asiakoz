@@ -453,12 +453,18 @@ def premium_body_html(
             deep_section_html(premium.get("deep")),
             indications_grid_html(premium.get("indications", []), lang),
             how_steps_html(premium.get("how_steps", []), lang),
-            preparation_html(premium.get("preparation", []), lang),
-            recovery_html(premium.get("recovery", []), lang),
-            risks_html(premium.get("risks", []), lang),
+            preparation_html(premium.get("preparation", []), lang) if premium.get("preparation") else "",
+            recovery_html(premium.get("recovery", []), lang) if premium.get("recovery") else "",
+            risks_html(premium.get("risks", []), lang) if premium.get("risks") else "",
             hubs_html_fn(enriched.get("hubs", []), lang),
             related_services_grid_html(premium.get("related_services", []), lang),
             med_trust_html_fn(lang),
         ]
     )
-    return "\n".join(p for p in parts if p)
+    out = "\n".join(p for p in parts if p)
+    # topic pages that are not a treatment (second opinion, clinic) rename generic headings
+    for old, new in (premium.get("headings") or {}).items():
+        out = out.replace(f'<h2 class="section-title">{old}</h2>', f'<h2 class="section-title">{new}</h2>')
+    for old, new in (premium.get("subs") or {}).items():
+        out = out.replace(old, new)
+    return out

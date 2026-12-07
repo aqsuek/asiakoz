@@ -202,13 +202,13 @@ def render_page(ui: dict, meta: dict | None) -> str:
     </div>
     <footer class="site-footer">
       <div class="footer-inner">
-        <div class="footer-col"><div class="footer-logo"><img src="/images/logo-asiakoz.png" alt="Азиякөз" class="logo-img" style="height:36px;" /></div><p class="footer-desc">Офтальмологиялық клиника. Алматы және Ақтау.</p></div>
+        <div class="footer-col"><div class="footer-logo"><img src="/images/logo-asiakoz.png" alt="Азиякөз" class="logo-img" style="height:36px;" /></div><p class="footer-desc">Офтальмологиялық клиника. Алматы, Ақтау және Шымкент.</p></div>
         <div class="footer-col"><div class="footer-title">Навигация</div>
 {FOOTER_NAV_KK}
         </div>
         <div class="footer-col"><div class="footer-title">Байланыс</div><p>Алматы: +7 777 888 01 80</p><a href="https://wa.me/{wa_num}" target="_blank" rel="noopener" class="link">WhatsApp</a></div>
       </div>
-      <div class="footer-bottom"><p class="footer-disclaimer">Қарсы көрсеткіштер бар. Маман кеңесі қажет.</p><p class="footer-copy">© Азиякөз. Алматы, Ақтау.</p></div>
+      <div class="footer-bottom"><p class="footer-disclaimer">Қарсы көрсеткіштер бар. Маман кеңесі қажет.</p><p class="footer-copy">© Азиякөз. Алматы, Ақтау, Шымкент.</p></div>
     </footer>
   </div>
   <script src="/js/conversion.js?v=2"></script>

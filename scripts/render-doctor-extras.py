@@ -234,6 +234,8 @@ def inject(path: Path, content: str) -> bool:
         return False
     t = path.read_text(encoding="utf-8")
     t = re.sub(re.escape(START) + r".*?" + re.escape(END), "", t, flags=re.S)
+    if 'class="stats-row"' in t:  # page hero already shows the stats; do not repeat them
+        content = re.sub(r'<h2 class="section-title">[^<]*</h2><div class="dx-stats">.*?</div></div>', "", content, count=1, flags=re.S)
     anchor = re.search(r'<div class="cta-block"|<section class="cta|<footer', t)
     if not anchor:
         return False
