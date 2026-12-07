@@ -1186,6 +1186,7 @@ a { color: inherit; text-decoration: none; }
   background: #fff;
   border-radius: 1.5rem;
   overflow: hidden;
+  isolation: isolate;
   border: 1px solid rgba(12, 18, 34, 0.06);
   box-shadow: var(--shadow);
   transition: transform .2s ease, box-shadow .2s ease;
@@ -1199,6 +1200,15 @@ a { color: inherit; text-decoration: none; }
   aspect-ratio: 4/5;
   background: linear-gradient(180deg, var(--accent-light), var(--surface-muted));
   overflow: hidden;
+}
+/* Doctor list cards: photo fills the whole top of the card, no side bands */
+.doctor-card .doctor-photo-wrap {
+  aspect-ratio: 3/4;
+}
+.doctor-card .doctor-photo-wrap img {
+  display: block;
+  object-fit: cover !important;
+  object-position: center top !important;
 }
 .doctor-photo-wrap img {
   width: 100%;
