@@ -761,6 +761,26 @@ def page_url(dx_id: str, city: str, lang: str) -> str:
     return f"{SITE}/{folder}/"
 
 
+# Topic neighbours shown in the "related" block, so small topic pages get internal links.
+SEE_ALSO = {
+    "sukhoy-glaz": ["pokrasnenie-glaza", "bol-v-glazu"],
+    "pokrasnenie-glaza": ["sukhoy-glaz", "bol-v-glazu", "srochnye-simptomy"],
+    "bol-v-glazu": ["pokrasnenie-glaza", "sukhoy-glaz", "glaukoma", "srochnye-simptomy"],
+    "srochnye-simptomy": ["bol-v-glazu", "pokrasnenie-glaza"],
+    "diagnostika": ["sukhoy-glaz", "pokrasnenie-glaza", "vtoroe-mnenie"],
+    "glaukoma": ["bol-v-glazu", "vtoroe-mnenie"],
+    "katarakta": ["vtoroe-mnenie"],
+    "makula": ["vmd", "diabeticheskiy-otek-makuly", "makulyarnyy-razryv"],
+    "vmd": ["makula", "intravitrealnye-inektsii"],
+    "diabeticheskiy-otek-makuly": ["makula", "diabeticheskaya-retinopatiya"],
+    "makulyarnyy-razryv": ["makula", "epiretinalnaya-membrana"],
+    "epiretinalnaya-membrana": ["makula"],
+    "setchatka": ["makula", "vmd"],
+    "vitrektomiya": ["makula", "vtoroe-mnenie"],
+    "glaznaya-klinika": ["vtoroe-mnenie", "bol-v-glazu", "pokrasnenie-glaza"],
+}
+
+
 def rel_url(dx_id: str, city: str, lang: str) -> str:
     if dx_id == "lazer" and city == "almaty":
         # Almaty laser (ReLEx SMILE) lives on the /laser/ SPA landing.
@@ -1029,6 +1049,13 @@ def _render_page(dx_id: str, city: str, lang: str) -> str:
             f'<a class="link" href="{rel_url("peresadka-rogovitsy", "almaty", lang)}">'
             + ("Мөлдір қабық трансплантациясы" if lang == "kk" else "Пересадка роговицы")
             + "</a>"
+        )
+    for other_id in SEE_ALSO.get(dx_id, []):
+        if other_id not in DIAGNOSES:
+            continue
+        other_city = city if city in DIAGNOSES[other_id]["cities"] else "almaty"
+        related.append(
+            f'<a class="link" href="{rel_url(other_id, other_city, lang)}">{DIAGNOSES[other_id][lang]["name"]}</a>'
         )
     related.append(f'<a class="link" href="{c["kk_href"] if lang == "kk" else c["href"]}">{city_name}</a>')
     kaz_label, rus_label = "ҚАЗ", "РУС"

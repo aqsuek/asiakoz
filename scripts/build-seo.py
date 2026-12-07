@@ -906,6 +906,19 @@ def write_llms() -> None:
         kk_href = d.get("kkHref") or f"/kk/{d['slug']}/"
         lines.append(f"- {d['nameRu']} ({cities}): {SITE}{d['href']}")
         lines.append(f"  - KK: {SITE}{kk_href}")
+    lines.extend(["", "## Статьи (проверены врачом AsiaKoz)", "", f"- Все статьи: {SITE}/stati/"])
+    for art in sorted((ROOT / "stati").glob("*/index.html")):
+        ahtml = art.read_text(encoding="utf-8")
+        if is_redirect(ahtml) or "noindex" in ahtml.lower():
+            continue
+        at = re.search(r"<title>([^<]*)</title>", ahtml)
+        ad = re.search(r'name="description"\s+content="([^"]*)"', ahtml)
+        if not at:
+            continue
+        title_txt = html_lib.unescape(at.group(1)).replace(" | AsiaKoz", "").strip()
+        desc_txt = html_lib.unescape(ad.group(1)).strip() if ad else ""
+        line = f"- [{title_txt}]({SITE}/stati/{art.parent.name}/)"
+        lines.append(f"{line}: {desc_txt}" if desc_txt else line)
     lines.extend(
         [
             "",
@@ -916,7 +929,7 @@ def write_llms() -> None:
     for b in active:
         lines.append(f"- {b['cityRu']}: {b['phone']} / {b['whatsapp']}")
         if b.get("mapProfiles"):
-            lines.append(f"  - Карты: {' · '.join(b['mapProfiles'])}")
+            lines.append(f"  - Карты и справочники: {' · '.join(b['mapProfiles'])}")
     lines.append(f"- Instagram: {ORG['sameAs'][0]}")
     lines.append("- Актау Instagram: https://www.instagram.com/asiakoz.aqtau/")
     lines.append(f"- Шымкент Instagram: {shy['instagram']['url']}")

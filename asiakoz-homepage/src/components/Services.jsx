@@ -8,12 +8,10 @@ import { useCity } from "../context/CityContext";
 import { trackEvent } from "../lib/analytics";
 
 const HOME_PREVIEW = 6;
-/** Vision-correction laser is not offered in Aktau. */
-const LASER_CORRECTION_ID = "laser";
 
 /** Only paths that exist on asiakoz.com — missing city pages open the in-app modal. */
 const SERVICE_PAGES = {
-  laser: { almaty: "/laser/", shymkent: "/lazer-shymkent/" },
+  laser: { almaty: "/laser/", aqtau: "/lazer-aktau/", shymkent: "/lazer-shymkent/" },
   cataract: {
     almaty: "/katarakta-almaty/",
     aqtau: "/katarakta-aktau/",
@@ -51,10 +49,15 @@ function serviceHref(id, city) {
   return SERVICE_PAGES[id]?.[city] || null;
 }
 
-function filterBranchServices(items, cityId) {
-  const hideLaser = cityId === "aqtau";
-  if (!hideLaser) return items;
-  return items.filter((item) => item.id !== LASER_CORRECTION_ID);
+/** Laser method differs by branch, so the laser card links every branch page. */
+const LASER_CITY_LINKS = [
+  { href: "/laser/", kkHref: "/kk/laser/", ru: "Алматы", kk: "Алматы" },
+  { href: "/lazer-aktau/", kkHref: "/kk/lazer-aktau/", ru: "Актау", kk: "Ақтау" },
+  { href: "/lazer-shymkent/", kkHref: "/kk/lazer-shymkent/", ru: "Шымкент", kk: "Шымкент" },
+];
+
+function filterBranchServices(items) {
+  return items;
 }
 
 export default function Services() {
@@ -122,6 +125,15 @@ export default function Services() {
                 <p className="mt-0.5 text-xs leading-snug text-ink-muted sm:mt-1.5 sm:flex-1 sm:text-sm">
                   {item.short}
                 </p>
+                {item.id === "laser" ? (
+                  <p className="mt-1 flex flex-wrap gap-x-3 text-xs font-semibold sm:text-sm">
+                    {LASER_CITY_LINKS.map((l) => (
+                      <a key={l.href} href={lang === "kz" ? l.kkHref : l.href} className="text-brand hover:underline">
+                        {lang === "kz" ? l.kk : l.ru}
+                      </a>
+                    ))}
+                  </p>
+                ) : null}
                 {serviceHref(item.id, city) ? (
                   <a
                     href={serviceHref(item.id, city)}

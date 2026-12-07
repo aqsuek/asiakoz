@@ -94,7 +94,10 @@ for (const p of pages) {
     const words = html.replace(/<[^>]+>/g, " ").split(/\s+/).filter(Boolean).length;
     if (words < 100) throw new Error(`only ${words} words rendered`);
 
-    const out = src.replace(ROOT_RE, () => `<div id="root"><!--prerender:start-->${html}<!--prerender:end--></div>`);
+    // The rendered page has its own H1; drop the build-seo <noscript> fallback so the page keeps one H1.
+    const out = src
+      .replace(ROOT_RE, () => `<div id="root"><!--prerender:start-->${html}<!--prerender:end--></div>`)
+      .replace(/\s*<noscript>\s*<section class="seo-static"[^>]*>[\s\S]*?<\/section>\s*<\/noscript>/, "");
     fs.writeFileSync(file, out);
     console.log(`ok   ${p}  ${words} words, h1=${h1}`);
   } catch (e) {
