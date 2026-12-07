@@ -135997,5 +135997,15 @@
     "language": "ru",
     "session_id": "mxcq9q3b-qejvalm2",
     "referrer": "https://asiakoz.com/stati/"
+  },
+  {
+    "id": "1796615326271-91beul",
+    "ts": 1796615326271,
+    "event": "branch_select",
+    "page_path": "/laser/",
+    "city": "shymkent",
+    "language": "ru",
+    "session_id": "mxcq9q3b-qejvalm2",
+    "referrer": "https://asiakoz.com/"
   }
 ]
