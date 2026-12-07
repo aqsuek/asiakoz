@@ -136583,5 +136583,15 @@
     "utm_source": "ig",
     "utm_medium": "social",
     "referrer": "https://l.instagram.com/"
+  },
+  {
+    "id": "1796637649887-66n68k",
+    "ts": 1796637649887,
+    "event": "page_view",
+    "page_path": "/",
+    "city": "almaty",
+    "language": "ru",
+    "session_id": "mxd3mutb-k8k1u1zz",
+    "referrer": "https://asiakoz.com/katarakta-almaty/"
   }
 ]
