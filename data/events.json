@@ -136295,5 +136295,14 @@
     "utm_source": "ig",
     "utm_medium": "social",
     "referrer": "https://l.instagram.com/"
+  },
+  {
+    "id": "1796619033425-edoi0s",
+    "ts": 1796619033425,
+    "event": "page_view",
+    "page_path": "/",
+    "city": "almaty",
+    "language": "ru",
+    "session_id": "mxcsk802-e89vyk2d"
   }
 ]
