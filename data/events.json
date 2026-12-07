@@ -136986,5 +136986,14 @@
     "utm_source": "ig",
     "utm_medium": "social",
     "referrer": "https://l.instagram.com/"
+  },
+  {
+    "id": "1796651092842-ehylme",
+    "ts": 1796651092842,
+    "event": "page_view",
+    "page_path": "/",
+    "city": "almaty",
+    "language": "ru",
+    "session_id": "mxdbngij-tfy96eu6"
   }
 ]
