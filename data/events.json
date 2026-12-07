@@ -135959,5 +135959,14 @@
     "session_id": "mxcp2qr3-5t614vnb",
     "button_location": "funnel_cta",
     "referrer": "https://www.google.com/"
+  },
+  {
+    "id": "1796614667830-g226dk",
+    "ts": 1796614667830,
+    "event": "page_view",
+    "page_path": "/almaty/doctor/aliya/",
+    "city": "almaty",
+    "language": "ru",
+    "session_id": "mxcpy1sy-v2nt9c66"
   }
 ]
