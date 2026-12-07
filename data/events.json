@@ -136571,5 +136571,17 @@
     "language": "ru",
     "session_id": "mxd30rdz-4utgs6t5",
     "referrer": "https://asiakoz.com/uslugi/"
+  },
+  {
+    "id": "1796637544727-qn6sed",
+    "ts": 1796637544727,
+    "event": "page_view",
+    "page_path": "/shymkent/",
+    "city": "shymkent",
+    "language": "ru",
+    "session_id": "mxd3l01b-w17wtldd",
+    "utm_source": "ig",
+    "utm_medium": "social",
+    "referrer": "https://l.instagram.com/"
   }
 ]
