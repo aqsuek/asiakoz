@@ -97,6 +97,19 @@ def kk_path(p: str) -> str:
     return cand if (ROOT / cand.strip("/") / "index.html").exists() else p
 
 
+def resolve_redirect(p: str) -> str:
+    """Follow a soft-redirect stub (meta refresh) so links and labels use the real page."""
+    for _ in range(3):
+        f = ROOT / p.strip("/") / "index.html"
+        if not f.exists():
+            return p
+        m = re.search(r'http-equiv="refresh" content="0;\s*url=([^"]+)"', f.read_text(encoding="utf-8"))
+        if not m:
+            return p
+        p = m.group(1).replace("https://asiakoz.com", "")
+    return p
+
+
 def service_label(p: str, lang: str) -> str:
     f = ROOT / (("kk" + p) if lang == "kk" and (ROOT / ("kk" + p)).exists() else p.strip("/")) / "index.html"
     if not f.exists():
@@ -191,7 +204,12 @@ def render(art: dict, lang: str) -> str:
     title = art["titleKz"] if kk else art["titleRu"]
     desc = art["descKz"] if kk else art["descRu"]
     cover = art["cover"]
-    services = [kk_path(p) if kk else p for p in art["service"]]
+    services = []
+    for p in art["service"]:
+        p = resolve_redirect(p)
+        p = kk_path(p) if kk else p
+        if p not in services:
+            services.append(p)
     links = "".join(f'<li><a class="link" href="{p}">{html.escape(nb(service_label(p, lang)))}</a></li>' for p in services)
     doc = art.get("doctor")
     doc_line = ""

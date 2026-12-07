@@ -182,10 +182,14 @@
   }
 
   function enrichFooter() {
-    var legalHtml =
-      '<a href="/politika-konfidentsialnosti/">Политика конфиденциальности</a> · ' +
-      '<a href="/polzovatelskoe-soglashenie/">Пользовательское соглашение</a> · ' +
-      '<a href="/glaznaya-klinika-almaty/#rekvizity">Лицензия и реквизиты</a>';
+    var kkLang = (document.documentElement.lang || "").toLowerCase().indexOf("kk") === 0;
+    var legalHtml = kkLang
+      ? '<a href="/kk/politika-konfidentsialnosti/">Құпиялық саясаты</a> · ' +
+        '<a href="/kk/polzovatelskoe-soglashenie/">Пайдаланушы келісімі</a> · ' +
+        '<a href="/glaznaya-klinika-almaty/#rekvizity">Лицензия және реквизиттер</a>'
+      : '<a href="/politika-konfidentsialnosti/">Политика конфиденциальности</a> · ' +
+        '<a href="/polzovatelskoe-soglashenie/">Пользовательское соглашение</a> · ' +
+        '<a href="/glaznaya-klinika-almaty/#rekvizity">Лицензия и реквизиты</a>';
     document.querySelectorAll(".site-footer").forEach(function (footer) {
       var bottom = footer.querySelector(".footer-bottom");
       if (!bottom) return;
@@ -228,16 +232,84 @@
     return Boolean(document.getElementById("root"));
   }
 
+
+  /* Remove a phone link, then tidy its paragraph so no label is left pointing at nothing:
+     "Алматы: <tel> · WhatsApp" -> "Алматы: WhatsApp", "<b>Телефон:</b> <tel>" -> removed,
+     "адрес — <tel>" -> "адрес", "Алматы: <tel> · Актау: <tel>" -> removed. */
+  var SEP_ONLY = /^[\s·,|—–]*$/;
+  var LABEL_END = /(?:^|[\s·,|—–.(])((?:Call-центр|Call-орталық|Колл-центр|Телефон|Тел\.?|Запись|Жазылу|Алматы|Актау|Ақтау|Шымкент)\s*:)\s*$/i;
+  function isLabelEl(n) {
+    return n && n.nodeType === 1 && /^(STRONG|B)$/.test(n.nodeName) && /:\s*$/.test(n.textContent);
+  }
+  function nextMeaningful(n) {
+    n = n.nextSibling;
+    while (n && n.nodeType === 3 && SEP_ONLY.test(n.nodeValue.replace(/^\s*\.\s*/, ""))) n = n.nextSibling;
+    return n;
+  }
+  function dangles(n) {
+    var m = nextMeaningful(n);
+    if (!m || m.nodeName === "BR" || isLabelEl(m)) return true;
+    if (m.nodeType === 3) {
+      var t = m.nodeValue.replace(/^[\s·,|—–.]*/, "");
+      return /^(?:Call-центр|Call-орталық|Колл-центр|Телефон|Тел\.?|Запись|Жазылу|Алматы|Актау|Ақтау|Шымкент)\s*:\s*$/i.test(t) ||
+        /^(?:График|Кесте|Режим)/.test(t);
+    }
+    return false;
+  }
+  function tidyContacts(el) {
+    if (!el || !el.parentNode) return;
+    for (var pass = 0; pass < 3; pass++) {
+      el.normalize();
+      var kids = Array.prototype.slice.call(el.childNodes);
+      for (var k = kids.length - 1; k >= 0; k--) {
+        var n = kids[k];
+        if (!n.parentNode) continue;
+        if (isLabelEl(n) && dangles(n)) {
+          var sib = n.nextSibling;
+          n.remove();
+          if (sib && sib.nodeType === 3) sib.nodeValue = sib.nodeValue.replace(/^\s*[·,|—–.]?\s*/, " ");
+        } else if (n.nodeType === 3 && LABEL_END.test(n.nodeValue) && dangles(n)) {
+          n.nodeValue = n.nodeValue.replace(LABEL_END, function (all) { return all.charAt(0) === all.trim().charAt(0) ? "" : all.charAt(0); });
+        }
+      }
+      el.normalize();
+      kids = Array.prototype.slice.call(el.childNodes);
+      kids.forEach(function (n, idx) {
+        if (n.nodeType !== 3 || !n.parentNode) return;
+        var v = n.nodeValue;
+        v = v.replace(/:\s*[·,|]\s*/g, ": ").replace(/([·|])\s*[·|]/g, "$1").replace(/\s*[—–]\s*$/, function (x) { return dangles(n) ? "" : x; });
+        var pv = n.previousSibling;
+        if (!pv || pv.nodeName === "BR" || isLabelEl(pv) || (pv.nodeType === 3 && /:\s*$/.test(pv.nodeValue))) v = v.replace(/^\s*[·,|]\s*/, " ");
+        if (!n.nextSibling || n.nextSibling.nodeName === "BR") v = v.replace(/\s*[·,|]\s*$/, "");
+        v = v.replace(/^\s*\.\s*/, function (x) { return n.previousSibling && n.previousSibling.nodeType === 1 ? x : " "; });
+        n.nodeValue = v;
+      });
+    }
+    Array.prototype.slice.call(el.querySelectorAll("br")).forEach(function (br) {
+      var a = br.previousSibling, b = br.nextSibling;
+      while (a && a.nodeType === 3 && !a.nodeValue.trim()) a = a.previousSibling;
+      while (b && b.nodeType === 3 && !b.nodeValue.trim()) b = b.nextSibling;
+      if (!a || !b || a.nodeName === "BR") br.remove();
+    });
+    if (!el.textContent.trim() && !el.querySelector("img,a,button")) el.remove();
+  }
+  function removeTelLink(link) {
+    var parent = link.parentNode;
+    link.remove();
+    tidyContacts(parent);
+  }
+
   /** Static HTML only — React SPA hides phone CTAs via contactPolicy. */
   function enforceWhatsAppOnly() {
     if (isSpaPage() || /^(?:\/kk)?\/(?:katarakta-almaty|kosoglazie|(?:vitrektomiya|setchatka|otsloyka-setchatki|razryv-setchatki|makulyarnyy-razryv|epiretinalnaya-membrana|diabeticheskaya-retinopatiya|diabeticheskiy-otek-makuly|gemoftalm|vitreomakulyarnaya-traktsiya|vozrastnaya-katarakta|zrelaya-katarakta|diabeticheskaya-katarakta|travmaticheskaya-katarakta|vrozhdennaya-katarakta|vtorichnaya-katarakta|zamena-hrustalika)-almaty)\/?$/.test(location.pathname)) return;
-    document.querySelectorAll('a[href^="tel:"]').forEach(function (link) {
-      link.remove();
-    });
+    document.querySelectorAll('a[href^="tel:"]').forEach(removeTelLink);
     document.querySelectorAll('body *').forEach(function (node) {
       if (node.childElementCount === 0 && node.textContent.trim() === '+7 777 888 01 80') {
         node.remove();
       }
+    });
+    document.querySelectorAll('.header-phone').forEach(function (el) {
+      if (!el.textContent.trim()) el.remove();
     });
   }
 

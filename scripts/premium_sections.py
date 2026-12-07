@@ -303,7 +303,7 @@ def surgeon_grid_html(
     for did in doc_ids:
         d = doctors_db[did]
         spec = d["spec_kk"] if lang == "kk" else d["spec_ru"]
-        bio = bios.get(did, {}).get(lang, spec)
+        bio = bios.get(did, {}).get(lang, "")
         branch = f"AsiaKoz · {city_name}"
         href = d.get("href_kk", f"/kk{d['href']}") if lang == "kk" else d["href"]
         cards.append(

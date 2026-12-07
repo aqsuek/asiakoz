@@ -251,7 +251,7 @@ def enrich_copy(copy: dict[str, Any], dx_id: str, lang: str) -> dict[str, Any]:
                 {
                     "label": "Операция",
                     "title": "Операция катаракты (ФЭК + ИОЛ)" if lang == "ru" else "Катаракта операциясы (ФЭК + ИОЛ)",
-                    "value": "от 450 000 ₸" if lang == "ru" else "от 450 000 ₸",
+                    "value": "от 450 000 ₸" if lang == "ru" else "450 000 ₸-ден",
                     "text": (
                         "Зависит от типа ИОЛ и клинической ситуации."
                         if lang == "ru"

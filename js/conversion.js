@@ -87,6 +87,7 @@
             : "Здравствуйте! Хочу записаться в AsiaKoz.";
       }
       if (base.indexOf("Реклама:") !== -1 || base.indexOf("Жарнама:") !== -1) return;
+      if (base.indexOf("\nСтраница: ") !== -1 || base.indexOf("\nБет: ") !== -1) return;
       var text = encodeURIComponent(appendAttrToText(base, lang));
       var phone = href.match(/wa\.me\/(\d+)/);
       if (!phone) return;

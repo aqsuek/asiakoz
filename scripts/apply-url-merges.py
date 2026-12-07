@@ -256,6 +256,16 @@ def patch_deti() -> None:
     print("patched: /deti-almaty/ anchors")
 
 
+
+def add_std_footer(html: str, lang: str, cities) -> str:
+    """Insert the standard site footer before the container closes (pages had none)."""
+    from site_chrome import std_footer
+    if "<footer" in html:
+        return html
+    k = html.rfind("</div>", 0, html.rfind("<script"))
+    return html[:k] + std_footer(lang, cities) + "\n  " + html[k:]
+
+
 def write_emergency_hub() -> None:
     path = ROOT / "srochnye-simptomy-glaz-almaty" / "index.html"
     path.parent.mkdir(parents=True, exist_ok=True)
@@ -409,6 +419,7 @@ def write_emergency_hub() -> None:
 </body>
 </html>
 """
+    html = add_std_footer(html, "ru", ("almaty",))
     path.write_text(html, encoding="utf-8")
     print("wrote: /srochnye-simptomy-glaz-almaty/")
 
@@ -533,15 +544,17 @@ def write_uslugi_catalog() -> None:
 
     <div class="cta-block" style="margin-top:28px;">
       <h2>Запись на консультацию</h2>
-      <p>Алматы: <a href="tel:+77778880180">+7 777 888 01 80</a> · Актау: <a href="tel:+77758630180">+7 775 863 01 80</a></p>
+      <p>Алматы: <a href="tel:+77778880180">+7 777 888 01 80</a> · Актау: <a href="tel:+77758630180">+7 775 863 01 80</a> · Шымкент: <a href="tel:+77080750180">+7 708 075 01 80</a></p>
       <a href="https://wa.me/77003600180" class="btn" target="_blank" rel="noopener">WhatsApp Алматы</a>
       <a href="https://wa.me/77758630180" class="btn btn-outline" target="_blank" rel="noopener" style="margin-left:8px;">WhatsApp Актау</a>
+      <a href="https://wa.me/77080750180" class="btn btn-outline" target="_blank" rel="noopener" style="margin-left:8px;">WhatsApp Шымкент</a>
     </div>
   </div>
   <script src="/js/compliance.js?v=14"></script>
 </body>
 </html>
 """
+    html = add_std_footer(html, "ru", ("almaty", "aqtau", "shymkent"))
     path.write_text(html, encoding="utf-8")
     print("rewrote: /uslugi/ short catalog")
 
