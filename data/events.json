@@ -136804,5 +136804,17 @@
     "city": "aqtau",
     "language": "ru",
     "session_id": "mxd66yy4-xo9h86di"
+  },
+  {
+    "id": "1796641980988-isx1vx",
+    "ts": 1796641980988,
+    "event": "page_view",
+    "page_path": "/shymkent/",
+    "city": "shymkent",
+    "language": "ru",
+    "session_id": "mxd67yt0-45syj0jl",
+    "utm_source": "ig",
+    "utm_medium": "social",
+    "referrer": "https://l.instagram.com/"
   }
 ]
