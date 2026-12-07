@@ -288,18 +288,29 @@ def set_og_locale(html: str, locale: str) -> str:
 
 
 def doctor_profile_meta(d: dict, lang: str) -> tuple[str, str]:
+    cities_ru = {"almaty": "Алматы", "aqtau": "Актау", "shymkent": "Шымкент"}
+    cities_kk = {"almaty": "Алматы", "aqtau": "Ақтау", "shymkent": "Шымкент"}
     if lang == "kk":
         title = f"{d['nameKz']} — офтальмолог-дәрігер | AsiaKoz"
-        desc = (
-            f"{d['nameKz']} — {d['roleKz']}. "
-            "AsiaKoz клиникасында қабылдау. Байланыс және жазылу."
-        )
+        where = ", ".join(cities_kk.get(c, c) for c in d.get("cities", []))
+        role = d['roleKz'][:1].lower() + d['roleKz'][1:]
+        head = f"{d['nameKz']} — {role}, AsiaKoz ({where}). Бағыттары: "
+        tail = ". WhatsApp арқылы жазылу."
+        tags = d.get("tagsKz", [])
     else:
         title = f"{d['nameRu']} — врач офтальмолог | AsiaKoz"
-        desc = (
-            f"{d['nameRu']} — {d['roleRu']}. "
-            "Приём в клинике AsiaKoz. Контакты и запись на странице врача."
-        )
+        where = ", ".join(cities_ru.get(c, c) for c in d.get("cities", []))
+        role = d['roleRu'][:1].lower() + d['roleRu'][1:]
+        head = f"{d['nameRu']} — {role}, AsiaKoz ({where}). Направления: "
+        tail = ". Запись в WhatsApp."
+        tags = d.get("tagsRu", [])
+    picked: list[str] = []
+    for t in tags:
+        if len(head + ", ".join(picked + [t]).lower() + tail) > 158:
+            break
+        picked.append(t)
+    body = ", ".join(picked).lower() if picked else ""
+    desc = (head + body + tail) if body else (head.rstrip(": ").rstrip(". Направления").rstrip(". Бағыттары") + tail)
     return title, desc
 
 
@@ -435,12 +446,17 @@ def schema_clinic(branch: dict, lang: str) -> dict:
             "addressCountry": "KZ",
         },
         "medicalSpecialty": "https://schema.org/Ophthalmology",
-        "sameAs": [branch["instagram"]["url"]]
-        + [
-            u
-            for u in [(branch.get("gis") or {}).get("searchUrl", "")]
-            if "/firm/" in u
-        ],
+        "sameAs": list(
+            dict.fromkeys(
+                [branch["instagram"]["url"]]
+                + [
+                    u
+                    for u in [(branch.get("gis") or {}).get("searchUrl", "")]
+                    if "/firm/" in u
+                ]
+                + branch.get("mapProfiles", [])
+            )
+        ),
     }
     if branch.get("geo"):
         node["geo"] = {
@@ -468,6 +484,11 @@ def schema_clinic(branch: dict, lang: str) -> dict:
 
 
 def schema_shymkent(lang: str) -> dict:
+    """Shymkent is an active branch now: same MedicalClinic schema as Almaty/Aktau."""
+    return schema_clinic(branch_by_id("shymkent"), lang)
+
+
+def _schema_shymkent_placeholder(lang: str) -> dict:
     b = branch_by_id("shymkent")
     name = b["nameRu"] if lang == "ru" else b["nameKz"]
     url = f"{SITE}{b['pageHref']}" if lang == "ru" else f"{SITE}{b['kkHref']}"
@@ -585,6 +606,7 @@ def inject_seo_static(html: str, block: str) -> str:
         html,
         flags=re.I,
     )
+    html = re.sub(r"\s*<noscript>\s*</noscript>", "", html, flags=re.I)
     # Prefer visible crawlable section before #root for non-JS crawlers that skip noscript quirks
     if 'id="root"' in html:
         return html.replace(
@@ -831,6 +853,8 @@ def write_llms() -> None:
         f"Сайт: {SITE}/",
         f"Sitemap: {SITE}/sitemap.xml",
         f"HTML sitemap: {SITE}/sitemap.html",
+        f"Цены: {SITE}/prices/",
+        f"Подробная справка для ИИ-ассистентов (цены, врачи, филиалы): {SITE}/ai/clinic-knowledge.md",
         f"Политика конфиденциальности: {SITE}/politika-konfidentsialnosti/",
         "",
         "## Статус филиалов",
@@ -891,6 +915,8 @@ def write_llms() -> None:
     )
     for b in active:
         lines.append(f"- {b['cityRu']}: {b['phone']} / {b['whatsapp']}")
+        if b.get("mapProfiles"):
+            lines.append(f"  - Карты: {' · '.join(b['mapProfiles'])}")
     lines.append(f"- Instagram: {ORG['sameAs'][0]}")
     lines.append("- Актау Instagram: https://www.instagram.com/asiakoz.aqtau/")
     lines.append(f"- Шымкент Instagram: {shy['instagram']['url']}")
@@ -1164,7 +1190,7 @@ def write_kk_catalogs() -> None:
 
 
 def patch_doctor_profile_pages() -> None:
-    """Ensure canonical indexable doctor pages with ProfilePage + Person schema."""
+    """Ensure canonical indexable doctor pages with ProfilePage + Person/IndividualPhysician schema."""
     city_names = {
         "almaty": "Алматы",
         "aqtau": "Актау",
@@ -1172,15 +1198,14 @@ def patch_doctor_profile_pages() -> None:
     }
     service_map = {
         "orel-talip": ["https://asiakoz.com/vitrektomiya-almaty/", "https://asiakoz.com/kosoglazie/"],
-        "mehmet-esat-teker": ["https://asiakoz.com/laser/", "https://asiakoz.com/katarakta-almaty/"],
+        "mehmet-esat-teker": ["https://asiakoz.com/laser/", "https://asiakoz.com/katarakta-almaty/", "https://asiakoz.com/lazer-shymkent/"],
         "aliya": ["https://asiakoz.com/laser/", "https://asiakoz.com/katarakta-almaty/"],
-        "musay": ["https://asiakoz.com/uslugi/"],
-        "ali-keskin": ["https://asiakoz.com/kosoglazie-aktau/", "https://asiakoz.com/katarakta-almaty/"],
-        "erol-joshkun": ["https://asiakoz.com/kosoglazie-aktau/", "https://asiakoz.com/katarakta-almaty/"],
-        "nazgul-sagyndykova": ["https://asiakoz.com/kosoglazie-aktau/", "https://asiakoz.com/diagnostika-almaty/"],
-        "kadyr-kyrboga": ["https://asiakoz.com/vitrektomiya-almaty/", "https://asiakoz.com/kosoglazie/"],
+        "musay": ["https://asiakoz.com/diagnostika-almaty/", "https://asiakoz.com/uslugi/"],
+        "ali-keskin": ["https://asiakoz.com/kosoglazie-aktau/", "https://asiakoz.com/katarakta-aktau/", "https://asiakoz.com/vitrektomiya-aktau/"],
+        "erol-joshkun": ["https://asiakoz.com/kosoglazie-aktau/", "https://asiakoz.com/katarakta-aktau/", "https://asiakoz.com/glaukoma-aktau/"],
+        "nazgul-sagyndykova": ["https://asiakoz.com/diagnostika-aktau/", "https://asiakoz.com/deti-aktau/"],
+        "kadyr-kyrboga": ["https://asiakoz.com/diagnostika-shymkent/", "https://asiakoz.com/katarakta-shymkent/", "https://asiakoz.com/lazer-shymkent/"],
     }
-
     for d in DOCTORS:
         path = ROOT / d["slug"] / "index.html"
         if not path.exists():
@@ -1213,14 +1238,26 @@ def patch_doctor_profile_pages() -> None:
                     "isPartOf": {"@id": f"{SITE}/#website"},
                 },
                 {
-                    "@type": "Person",
+                    "@type": ["Person", "IndividualPhysician"],
                     "@id": f"{ru_url}#person",
                     "name": d["nameRu"],
                     "jobTitle": d["roleRu"],
+                    "description": desc,
                     "image": f"{SITE}{d['image'] if d['image'].startswith('/') else '/' + d['image']}",
-                    "worksFor": {"@id": f"{SITE}/{city if city!='aqtau' else 'aktau'}/#clinic"},
+                    "url": ru_url,
+                    "medicalSpecialty": "https://schema.org/Ophthalmology",
+                    "hasOccupation": {
+                        "@type": "Occupation",
+                        "name": "Офтальмолог",
+                        "occupationalCategory": "2212 Medical doctors",
+                    },
+                    "worksFor": [
+                        {"@id": f"{SITE}/{c if c != 'aqtau' else 'aktau'}/#clinic"}
+                        for c in d.get("cities", [city])
+                    ],
                     "affiliation": {"@id": f"{SITE}/#organization"},
-                    "knowsAbout": d.get("knowsAbout", []),
+                    "knowsAbout": list(dict.fromkeys(d.get("knowsAbout", []) + d.get("tagsRu", []))),
+                    "knowsLanguage": ["tr", "ru"] if d.get("fromTurkey") else ["ru", "kk"],
                 },
                 {
                     "@type": "BreadcrumbList",
@@ -1638,6 +1675,9 @@ def main() -> None:
     links_script = ROOT / "scripts" / "render-footer-links.py"
     if links_script.exists():
         subprocess.check_call([sys.executable, str(links_script)], cwd=str(ROOT))
+    overrides_script = ROOT / "scripts" / "render-seo-overrides.py"
+    if overrides_script.exists():
+        subprocess.check_call([sys.executable, str(overrides_script)], cwd=str(ROOT))
     trim_long_titles()
     ensure_basic_schema()
     write_llms()

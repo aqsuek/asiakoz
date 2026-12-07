@@ -72,6 +72,19 @@ def render_page(ui: dict, meta: dict | None) -> str:
     role = ui["roleKz"]
     title = f"{name} — офтальмолог-дәрігер | AsiaKoz"
     desc = f"{name} — {role}. AsiaKoz клиникасында қабылдау. Байланыс және жазылу."
+    if meta:
+        cities_kk = {"almaty": "Алматы", "aqtau": "Ақтау", "shymkent": "Шымкент"}
+        where = ", ".join(cities_kk.get(c, c) for c in meta.get("cities", []))
+        role_lc = role[:1].lower() + role[1:]
+        head = f"{name} — {role_lc}, AsiaKoz ({where}). Бағыттары: "
+        tail = ". WhatsApp арқылы жазылу."
+        picked: list[str] = []
+        for t in meta.get("tagsKz", []):
+            if len(head + ", ".join(picked + [t]).lower() + tail) > 158:
+                break
+            picked.append(t)
+        if picked:
+            desc = head + ", ".join(picked).lower() + tail
     img = ui.get("image", "images/doctors/placeholder.png")
     if not img.startswith("/"):
         img = "/" + img
@@ -103,8 +116,8 @@ def render_page(ui: dict, meta: dict | None) -> str:
         "name": title,
         "inLanguage": "kk-KZ",
         "mainEntity": {
-            "@type": "Physician",
-            "@id": f"{ru_url}#physician",
+            "@type": ["Person", "IndividualPhysician"],
+            "@id": f"{ru_url}#person",
             "name": name,
             "description": role,
             "image": f"{SITE}{img}",

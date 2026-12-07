@@ -5,6 +5,8 @@
 Сайт: https://asiakoz.com/
 Sitemap: https://asiakoz.com/sitemap.xml
 HTML sitemap: https://asiakoz.com/sitemap.html
+Цены: https://asiakoz.com/prices/
+Подробная справка для ИИ-ассистентов (цены, врачи, филиалы): https://asiakoz.com/ai/clinic-knowledge.md
 Политика конфиденциальности: https://asiakoz.com/politika-konfidentsialnosti/
 
 ## Статус филиалов
@@ -71,8 +73,11 @@ HTML sitemap: https://asiakoz.com/sitemap.html
 ## Контакты
 
 - Алматы: +7 777 888 01 80 / https://wa.me/77003600180
+  - Карты: https://2gis.kz/kk/almaty/firm/70000001081905733 · https://yandex.kz/maps/org/98562283977/ · https://g.page/r/CQ80V8GFMFo8EBM
 - Актау: +7 775 863 01 80 / https://wa.me/77758630180
+  - Карты: https://2gis.kz/aktau/firm/70000001104276081 · https://yandex.kz/maps/org/100488825540/
 - Шымкент: +7 708 075 01 80 / https://wa.me/77080750180
+  - Карты: https://2gis.kz/shymkent/firm/70000001116492847 · https://yandex.kz/maps/org/235471742325/
 - Instagram: https://www.instagram.com/asiakoz.clinic/
 - Актау Instagram: https://www.instagram.com/asiakoz.aqtau/
 - Шымкент Instagram: https://www.instagram.com/asiakoz.shymkent/

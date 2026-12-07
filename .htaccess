@@ -207,6 +207,9 @@ RewriteRule ^doctor-madina\.html$ /doctors/ [L,R=301]
 
 
 
+
+
+
 # Thin page merges → hub pages
 RewriteRule ^smile\-almaty/?$ /laser/ [L,R=301]
 RewriteRule ^femto\-lasik\-almaty/?$ /lazer-shymkent/ [L,R=301]
@@ -222,14 +225,14 @@ RewriteRule ^operatsiya\-kosoglazie\-almaty/?$ /kosoglazie/ [L,R=301]
 RewriteRule ^proverka\-zreniya\-almaty/?$ /diagnostika-almaty/ [L,R=301]
 RewriteRule ^chekap\-zreniya\-almaty/?$ /diagnostika-almaty/ [L,R=301]
 RewriteRule ^osmotr\-glaznogo\-dna\-almaty/?$ /diagnostika-almaty/ [L,R=301]
-RewriteRule ^konsultatsiya\-oftalmologa\-almaty/?$ /diagnostika-almaty/ [L,R=301]
+RewriteRule ^konsultatsiya\-oftalmologa\-almaty/?$ /glaznaya-klinika-almaty/ [L,R=301]
 RewriteRule ^okt\-glaz\-almaty/?$ /diagnostika-almaty/ [L,R=301]
 RewriteRule ^okt\-zritelnogo\-nerva\-almaty/?$ /diagnostika-almaty/ [L,R=301]
 RewriteRule ^perimetriya\-almaty/?$ /diagnostika-almaty/ [L,R=301]
 RewriteRule ^tonometriya\-almaty/?$ /diagnostika-almaty/ [L,R=301]
 RewriteRule ^gonioskopiya\-almaty/?$ /diagnostika-almaty/ [L,R=301]
-RewriteRule ^oftalmolog\-almaty/?$ /diagnostika-almaty/ [L,R=301]
-RewriteRule ^oftalmohirurg\-almaty/?$ /diagnostika-almaty/ [L,R=301]
+RewriteRule ^oftalmolog\-almaty/?$ /glaznaya-klinika-almaty/ [L,R=301]
+RewriteRule ^oftalmohirurg\-almaty/?$ /glaznaya-klinika-almaty/ [L,R=301]
 RewriteRule ^podbor\-ochkov\-almaty/?$ /diagnostika-almaty/ [L,R=301]
 RewriteRule ^podbor\-linz\-almaty/?$ /diagnostika-almaty/ [L,R=301]
 RewriteRule ^vspyshki\-v\-glazah\-almaty/?$ /srochnye-simptomy-glaz-almaty/ [L,R=301]
