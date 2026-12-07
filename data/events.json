@@ -135948,5 +135948,16 @@
     "language": "ru",
     "session_id": "mxcp2qr3-5t614vnb",
     "referrer": "https://www.google.com/"
+  },
+  {
+    "id": "1796613259895-iwzf91",
+    "ts": 1796613259895,
+    "event": "whatsapp_click",
+    "page_path": "/",
+    "city": "almaty",
+    "language": "ru",
+    "session_id": "mxcp2qr3-5t614vnb",
+    "button_location": "funnel_cta",
+    "referrer": "https://www.google.com/"
   }
 ]
