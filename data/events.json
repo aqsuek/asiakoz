@@ -136510,5 +136510,15 @@
     "utm_source": "ig",
     "utm_medium": "social",
     "referrer": "https://l.instagram.com/"
+  },
+  {
+    "id": "1796631247202-717zmx",
+    "ts": 1796631247202,
+    "event": "page_view",
+    "page_path": "/kk/",
+    "city": "almaty",
+    "language": "kk",
+    "session_id": "mxczty20-f20hyvid",
+    "referrer": "android-app://com.google.android.googlequicksearchbox/"
   }
 ]
