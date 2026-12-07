@@ -1921,3 +1921,10 @@ a { color: inherit; text-decoration: none; }
   .iol-table tr > :first-child::before { content: none; }
   .breadcrumb { font-size: 13px; }
 }
+
+/* Doctor catalog guide block (table, 2GIS ratings, FAQ): one left edge, room between parts */
+#doctors-guide > h2.section-title:not(:first-child) { margin-top: 36px; }
+#doctors-guide > ul { padding-left: 0; margin: 8px 0 0; list-style-position: inside; }
+#doctors-guide > ul > li { margin: 6px 0; }
+#doctors-guide .rtable th:first-child,
+#doctors-guide .rtable td:first-child { padding-left: 0 !important; }
