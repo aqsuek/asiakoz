@@ -28,7 +28,7 @@ function DoctorCard({ doctor, lang, t, cityId }) {
     <article
       className={`box-border flex shrink-0 flex-col overflow-hidden border border-ink/[0.06] bg-white shadow-soft sm:w-[320px] lg:w-[480px] lg:flex-row lg:snap-start ${
         IS_LASER
-          ? "w-[calc(100vw-3rem)] max-w-[340px] snap-center rounded-[1.35rem] shadow-card"
+          ? "w-[calc(100vw-3rem)] max-w-[340px] snap-center sm:max-w-none rounded-[1.35rem] shadow-card"
           : IS_HOME
             ? "w-[min(300px,86vw)] snap-center rounded-[1.5rem]"
             : "w-[min(340px,88vw)] snap-center rounded-[1.35rem] shadow-card"
