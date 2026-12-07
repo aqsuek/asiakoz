@@ -136080,5 +136080,15 @@
     "city": "almaty",
     "language": "kk",
     "session_id": "mxcqnsnj-wl9zdek6"
+  },
+  {
+    "id": "1796616096470-h4t9oa",
+    "ts": 1796616096470,
+    "event": "page_view",
+    "page_path": "/",
+    "city": "almaty",
+    "language": "ru",
+    "session_id": "mxcq9q3b-qejvalm2",
+    "referrer": "https://asiakoz.com/uslugi/"
   }
 ]
