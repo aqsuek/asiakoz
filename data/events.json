@@ -136025,5 +136025,15 @@
     "city": "almaty",
     "language": "ru",
     "session_id": "mxcqehmn-g0w0ltkq"
+  },
+  {
+    "id": "1796615462248-mf0ihy",
+    "ts": 1796615462248,
+    "event": "page_view",
+    "page_path": "/",
+    "city": "almaty",
+    "language": "ru",
+    "session_id": "mxcq9q3b-qejvalm2",
+    "referrer": "https://asiakoz.com/laser/"
   }
 ]
