@@ -136322,5 +136322,15 @@
     "city": "almaty",
     "language": "ru",
     "session_id": "mxctdsip-ot5903kt"
+  },
+  {
+    "id": "1796620797252-k6473f",
+    "ts": 1796620797252,
+    "event": "page_view",
+    "page_path": "/",
+    "city": "almaty",
+    "language": "ru",
+    "session_id": "mxctdsip-ot5903kt",
+    "referrer": "https://asiakoz.com/o-klinike/"
   }
 ]
