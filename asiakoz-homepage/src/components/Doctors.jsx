@@ -250,7 +250,7 @@ export default function Doctors() {
         <>
           <div
             ref={trackRef}
-            className="scrollbar-hide flex gap-3 overflow-x-auto overscroll-x-contain scroll-px-4 px-4 pb-1 snap-x snap-mandatory [touch-action:pan-x_pan-y] [-webkit-overflow-scrolling:touch] sm:gap-4 sm:scroll-px-5 sm:px-5 lg:px-[max(1.25rem,calc((100vw-1200px)/2+2rem))]"
+            className="scrollbar-hide flex gap-3 overflow-x-auto overscroll-x-contain scroll-px-4 px-4 pb-1 snap-x snap-mandatory [touch-action:pan-x_pan-y] [-webkit-overflow-scrolling:touch] sm:gap-4 sm:scroll-px-5 sm:px-5 lg:scroll-px-[max(1.25rem,calc((100vw-1200px)/2+2rem))] lg:px-[max(1.25rem,calc((100vw-1200px)/2+2rem))]"
           >
             {doctors.map((doctor) => (
               <DoctorCard
