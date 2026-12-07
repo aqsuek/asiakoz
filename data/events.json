@@ -136488,5 +136488,15 @@
     "city": "aqtau",
     "language": "ru",
     "session_id": "mxcxqc1p-zjw01jmm"
+  },
+  {
+    "id": "1796628370776-2tn75a",
+    "ts": 1796628370776,
+    "event": "page_view",
+    "page_path": "/kk/aqtau/",
+    "city": "aqtau",
+    "language": "kk",
+    "session_id": "mxcy6911-q2095gqp",
+    "referrer": "https://www.google.com/"
   }
 ]
