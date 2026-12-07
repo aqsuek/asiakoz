@@ -136200,5 +136200,14 @@
     "city": "almaty",
     "language": "kk",
     "session_id": "mxcruqvm-1uds1e7h"
+  },
+  {
+    "id": "1796617881351-1tnh5n",
+    "ts": 1796617881351,
+    "event": "page_view",
+    "page_path": "/aktau/",
+    "city": "almaty",
+    "language": "ru",
+    "session_id": "mxcrvi5k-jjqapyuy"
   }
 ]
