@@ -4,7 +4,7 @@ import {
   getNetworkBranch,
   isComingSoon as branchIsComingSoon,
 } from "../data/branches";
-import { IS_LASER, branchDefaultCityId } from "../lib/branch";
+import { IS_HOME, IS_LASER, branchDefaultCityId } from "../lib/branch";
 import { readStoredCityId, writeStoredCityId } from "../lib/cityStorage";
 import { trackEvent } from "../lib/analytics";
 
@@ -16,6 +16,9 @@ export function CityProvider({ children }) {
   const [cityId, setCityIdState] = useState(() => {
     const stored = readStoredCityId();
     if (IS_LASER) return stored === "aqtau" ? "aqtau" : "almaty";
+    // A branch page (/almaty/, /aktau/, /shymkent/) always opens on its own city,
+    // even if the visitor picked another city on an earlier page.
+    if (!IS_HOME) return branchDefaultCityId();
     return stored || branchDefaultCityId();
   });
 
@@ -26,6 +29,7 @@ export function CityProvider({ children }) {
   useEffect(() => {
     const onStorage = (e) => {
       if (e.key && e.key !== "asiakoz-home-city") return;
+      if (!IS_HOME && !IS_LASER) return;
       const next = readStoredCityId();
       if (IS_LASER && next === "shymkent") return;
       if (next) setCityIdState(next);
