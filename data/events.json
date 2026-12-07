@@ -137007,5 +137007,15 @@
     "utm_source": "ig",
     "utm_medium": "social",
     "referrer": "https://l.instagram.com/"
+  },
+  {
+    "id": "1796657773699-ret17v",
+    "ts": 1796657773699,
+    "event": "page_view",
+    "page_path": "/",
+    "city": "almaty",
+    "language": "ru",
+    "session_id": "mxdfmhzh-6ai9biyo",
+    "utm_source": "chatgpt.com"
   }
 ]
