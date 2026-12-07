@@ -136342,5 +136342,15 @@
     "language": "ru",
     "session_id": "mxctdsip-ot5903kt",
     "referrer": "https://asiakoz.com/o-klinike/"
+  },
+  {
+    "id": "1796621026141-oxv33a",
+    "ts": 1796621026141,
+    "event": "page_view",
+    "page_path": "/laser/",
+    "city": "almaty",
+    "language": "ru",
+    "session_id": "mxctqsjo-730asdhu",
+    "referrer": "https://asiakoz.com/smile-almaty/"
   }
 ]
