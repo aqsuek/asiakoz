@@ -137097,5 +137097,15 @@
     "utm_source": "ig",
     "utm_medium": "social",
     "referrer": "https://l.instagram.com/"
+  },
+  {
+    "id": "1796666455201-d0rkfg",
+    "ts": 1796666455201,
+    "event": "page_view",
+    "page_path": "/",
+    "city": "shymkent",
+    "language": "ru",
+    "session_id": "mxdkshtm-7jpwujt0",
+    "referrer": "https://asiakoz.com/shymkent/"
   }
 ]
