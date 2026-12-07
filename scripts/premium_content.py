@@ -823,6 +823,11 @@ def build_premium(
         else:
             out[key] = val.format(city=city_name, address=address) if isinstance(val, str) else val
 
+    from topic_overrides import apply_premium
+    out = apply_premium(dx_id, lang, out)
+    if out.get("when_note"):
+        out["when_note"] = out["when_note"].replace("{city}", city_name)
+
     def _fmt(val: str) -> str:
         if isinstance(val, str) and ("{city}" in val or "{address}" in val):
             return val.format(city=city_name, address=address)

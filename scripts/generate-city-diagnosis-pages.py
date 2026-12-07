@@ -16,6 +16,7 @@ from site_nav import footer_nav_html, header_nav_html
 from landing_sections import enrich_copy, hubs_html, med_trust_html, methods_html, prices_html
 from premium_content import DOCTOR_BIOS, build_premium
 from premium_hub_sections import hub_price_html, urgent_alert_html
+from topic_overrides import apply_copy
 from premium_mega_faq import get_mega_faq, is_hub_boost, mega_faq_html
 from premium_sections import (
     other_cities_html,
@@ -963,6 +964,7 @@ def render_page(dx_id: str, city: str, lang: str) -> str:
 def _render_page(dx_id: str, city: str, lang: str) -> str:
     dx = DIAGNOSES[dx_id]
     copy = dx.get("by_city", {}).get(city, {}).get(lang) or dx[lang]
+    copy = apply_copy(dx_id, lang, copy)
     c = CITIES[city]
     city_name = c["kk"] if lang == "kk" else c["ru"]
     address = c["address_kk"] if lang == "kk" else c["address_ru"]

@@ -37,7 +37,9 @@ def hub_price_html(
         diag_p = "Состав обследований определяется индивидуально."
 
     op_card = ""
-    if cat == "retina":
+    from topic_overrides import NO_VITRECTOMY_PRICE
+
+    if cat == "retina" and dx_id not in NO_VITRECTOMY_PRICE:
         if lang == "kk":
             op_t, op_v, op_p = "Витрэктомия (ориентир)", "1 000 000–1 600 000 ₸", "Диагнозға байланысты."
         else:

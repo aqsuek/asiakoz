@@ -131,7 +131,7 @@ def why_city_html(city_name: str, name: str, lang: str, fmt: Callable[[str], str
 
 
 def what_paras_html(paras: list[str], name: str, lang: str) -> str:
-    title = f"{name} деген не" if lang == "kk" else f"Что такое {name.lower()}"
+    title = f"{name} деген не" if lang == "kk" else f"Что такое {name[:1].lower() + name[1:] if not name[:2].isupper() else name}"
     body = _paras_html(paras)
     return f"""    <section class="section" id="what">
       <h2 class="section-title">{title}</h2>

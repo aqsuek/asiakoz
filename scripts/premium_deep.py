@@ -429,8 +429,15 @@ DEEP_CUSTOM: dict[str, dict[str, Any]] = {
 
 def get_deep_section(dx_id: str, lang: str) -> dict[str, Any] | None:
     """Return localized deep section payload for rendering."""
+    from topic_overrides import deep_override
+
+    has, own = deep_override(dx_id)
     key = DEEP_BY_DX.get(dx_id)
-    if key and key in DEEP_CUSTOM:
+    if has:
+        if own is None:
+            return None
+        raw = own
+    elif key and key in DEEP_CUSTOM:
         raw = DEEP_CUSTOM[key]
     else:
         cat = None

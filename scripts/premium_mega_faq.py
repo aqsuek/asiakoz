@@ -401,6 +401,18 @@ def get_mega_faq(
     wa_disp: str = "",
 ) -> list[tuple[str, str]]:
     """Return list of (question, answer_html) for rendering."""
+    from topic_overrides import faq_pool
+
+    own = faq_pool(dx_id, lang)
+    if own is not None:
+        tail_html = []
+        disp0 = wa_disp or f"+{wa[:1]} {wa[1:4]} {wa[4:7]} {wa[7:9]} {wa[9:]}"
+        for item in COMMON_TAIL_RU:
+            q = _p(item["q"][lang], lang, city, name, wa, disp0)
+            body = "".join(f"<p>{_p(x, lang, city, name, wa, disp0)}</p>" for x in item["p"][lang])
+            tail_html.append((q, body))
+        mine = [(_p(q, lang, city, name, wa, disp0), f"<p>{_p(a, lang, city, name, wa, disp0)}</p>") for q, a in own]
+        return (mine + tail_html)[:20]
     cat = get_category(dx_id)
     pool = list(CATEGORY_MEGA.get(cat, RETINA_FAQ_RU if cat == "retina" else []))
     pool.extend(COMMON_TAIL_RU)
