@@ -14,7 +14,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   <meta name="robots" content="index, follow, max-image-preview:large" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>О клинике AsiaKoz — Алматы, Актау, Шымкент</title>
-  <meta name="description" content="AsiaKoz (Азиякөз) — сеть глазных клиник с турецкими офтальмохирургами: 3 филиала, врачи, цены, рейтинг 4,9 в 2ГИС, лицензия." />
+  <meta name="description" content="AsiaKoz (Азиякөз) — сеть глазных клиник с турецкими офтальмохирургами: 3 филиала, врачи, фото клиник, цены, рейтинг 4,9 в 2ГИС, лицензия." />
   <link rel="canonical" href="https://asiakoz.com/o-klinike/" />
   <link rel="alternate" hreflang="ru-KZ" href="https://asiakoz.com/o-klinike/" />
   <link rel="alternate" hreflang="kk-KZ" href="https://asiakoz.com/kk/o-klinike/" />
@@ -22,30 +22,50 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   <meta property="og:type" content="website" />
   <meta property="og:locale" content="ru_KZ" />
   <meta property="og:title" content="О клинике AsiaKoz — Алматы, Актау, Шымкент" />
-  <meta property="og:description" content="AsiaKoz (Азиякөз) — сеть глазных клиник с турецкими офтальмохирургами: 3 филиала, врачи, цены, рейтинг 4,9 в 2ГИС, лицензия." />
+  <meta property="og:description" content="AsiaKoz (Азиякөз) — сеть глазных клиник с турецкими офтальмохирургами: 3 филиала, врачи, фото клиник, цены, рейтинг 4,9 в 2ГИС, лицензия." />
   <meta property="og:url" content="https://asiakoz.com/o-klinike/" />
   <meta property="og:image" content="https://asiakoz.com/images/clinic-building.png" />
   <style>
-  .ab{max-width:900px}.ab p,.ab li{font-size:17px;line-height:1.65}
-  .ab h2.section-title{font-size:24px;margin:34px 0 12px}
-  .ab-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:20px 0}
-  .ab-stat{background:var(--accent-soft);border-radius:14px;padding:14px}
-  .ab-stat b{display:block;font-size:24px;color:var(--accent-hover)}.ab-stat span{font-size:14px;color:var(--text-muted)}
-  .ab-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
-  .ab-card{border:1px solid rgba(12,18,34,.1);border-radius:14px;padding:16px;background:#fff}
-  .ab-card h3{margin:0 0 8px;font-size:19px}.ab-card p{font-size:15px;margin:4px 0}
-  .ab-docs{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;list-style:none;padding:0}
-  .ab-docs li{border:1px solid rgba(12,18,34,.1);border-radius:12px;padding:12px 14px;font-size:15px}
-  .ab-docs a{font-weight:700;color:var(--text);text-decoration:none}.ab-docs a:hover{color:var(--accent)}
+  .ab{max-width:1080px}.ab p,.ab li{font-size:17px;line-height:1.65}
+  .ab h2.section-title{font-size:26px;margin:44px 0 14px}
+  .ab-hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:28px;align-items:center;margin-top:8px}
+  .ab-hero h1.section-title{font-size:38px;line-height:1.15;margin:0 0 14px}
+  .ab-hero figure{margin:0;border-radius:20px;overflow:hidden;aspect-ratio:4/5;box-shadow:0 20px 40px -24px rgba(12,18,34,.45)}
+  .ab-hero figure img,.ab-photo img,.ab-doc img,.ab-gal img{width:100%;height:100%;object-fit:cover;display:block}
+  .ab-cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+  .ab-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:28px 0 0}
+  .ab-stat{background:var(--accent-soft);border-radius:14px;padding:16px}
+  .ab-stat b{display:block;font-size:26px;color:var(--accent-hover)}.ab-stat span{font-size:14px;color:var(--text-muted)}
+  .ab-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+  .ab-card{border:1px solid rgba(12,18,34,.1);border-radius:16px;overflow:hidden;background:#fff}
+  .ab-photo{aspect-ratio:4/3;background:var(--accent-soft)}
+  .ab-card .ab-body{padding:16px}
+  .ab-card h3{margin:0 0 8px;font-size:20px}.ab-card p{font-size:15px;margin:4px 0}
+  .ab-steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;list-style:none;padding:0;counter-reset:st}
+  .ab-steps li{counter-increment:st;border-top:3px solid var(--accent);padding-top:12px;font-size:15px}
+  .ab-steps li::before{content:counter(st);display:block;font-size:28px;font-weight:800;color:var(--accent-hover);line-height:1.1}
+  .ab-steps b{display:block;font-size:16px;margin:4px 0}
+  .ab-docs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;list-style:none;padding:0;margin:0}
+  .ab-doc{border-radius:16px;overflow:hidden;background:#fff;border:1px solid rgba(12,18,34,.1)}
+  .ab-doc .ph{aspect-ratio:3/4;background:linear-gradient(180deg,#e6f5f2,#f6fbfa)}
+  .ab-doc .tx{padding:12px 14px;font-size:14px;line-height:1.45}
+  .ab-doc .tx a{font-weight:800;font-size:16px;color:var(--text);text-decoration:none}
+  .ab-doc .city{display:inline-block;font-size:12px;font-weight:700;color:var(--accent-hover);background:var(--accent-soft);border-radius:99px;padding:2px 8px;margin:6px 0}
+  .ab-gal{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px}
+  .ab-gal figure{flex:0 0 min(260px,70vw);aspect-ratio:3/4;margin:0;border-radius:14px;overflow:hidden;scroll-snap-align:start}
+  .ab-treat{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;list-style:none;padding:0}
+  .ab-treat li{border:1px solid rgba(12,18,34,.1);border-radius:14px;padding:14px 16px;font-size:15px}
+  .ab-treat a{font-weight:800;font-size:16px}
   .ab-price{width:100%;border-collapse:collapse;font-size:15px}.ab-price td{padding:10px 8px;border-bottom:1px solid rgba(12,18,34,.08)}
   .ab-price td:last-child{text-align:right;font-weight:700;white-space:nowrap}
-  .ab .ab-card a,.ab .ab-docs a{display:inline!important;padding:0!important;border:0!important;background:none!important;box-shadow:none!important;border-radius:0!important;font-size:inherit!important}
-  .ab h1.section-title{font-size:34px;line-height:1.2}
+  .ab-lic{background:var(--accent-soft);border-radius:16px;padding:18px 20px}
+  .ab .ab-card a,.ab .ab-doc a,.ab .ab-treat a{display:inline!important;padding:0!important;border:0!important;background:none!important;box-shadow:none!important;border-radius:0!important}
   .ab .ab-card p a{color:var(--accent-hover);font-weight:600}
   .ab .ab-card h3 a{color:var(--text);font-weight:800}
-  @media(max-width:760px){.ab h1.section-title{font-size:26px}.ab-stats{grid-template-columns:repeat(2,1fr)}.ab-grid,.ab-docs{grid-template-columns:1fr}}
+  @media(max-width:900px){.ab-docs{grid-template-columns:repeat(2,minmax(0,1fr))}.ab-steps,.ab-stats{grid-template-columns:repeat(2,minmax(0,1fr))}.ab-treat{grid-template-columns:repeat(2,minmax(0,1fr))}}
+  @media(max-width:700px){.ab-hero{grid-template-columns:minmax(0,1fr)}.ab-hero h1.section-title{font-size:28px}.ab-hero figure{aspect-ratio:4/3}.ab-grid,.ab-treat{grid-template-columns:minmax(0,1fr)}}
   </style>
-  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "AboutPage", "@id": "https://asiakoz.com/o-klinike/#webpage", "url": "https://asiakoz.com/o-klinike/", "name": "О клинике AsiaKoz — Алматы, Актау, Шымкент", "description": "AsiaKoz (Азиякөз) — сеть глазных клиник с турецкими офтальмохирургами: 3 филиала, врачи, цены, рейтинг 4,9 в 2ГИС, лицензия.", "inLanguage": "ru-KZ", "about": {"@id": "https://asiakoz.com/#organization"}}, {"@type": "MedicalOrganization", "@id": "https://asiakoz.com/#organization", "name": "AsiaKoz", "alternateName": "Азиякөз", "legalName": "ТОО «ASIA KOZ»", "url": "https://asiakoz.com/", "logo": "https://asiakoz.com/images/logo.png", "medicalSpecialty": "Ophthalmology", "department": [{"@type": "MedicalClinic", "name": "AsiaKoz Алматы", "telephone": "+77778880180", "address": {"@type": "PostalAddress", "streetAddress": "проспект Райымбека, 176А", "addressLocality": "Алматы", "addressCountry": "KZ"}}, {"@type": "MedicalClinic", "name": "AsiaKoz Актау", "telephone": "+77758630180", "address": {"@type": "PostalAddress", "streetAddress": "7А микрорайон, 11/3, 1 этаж", "addressLocality": "Актау", "addressCountry": "KZ"}}, {"@type": "MedicalClinic", "name": "AsiaKoz Шымкент", "telephone": "+77080750180", "address": {"@type": "PostalAddress", "streetAddress": "улица Байтурсынова, 86/7, мкр. Туран", "addressLocality": "Шымкент", "addressCountry": "KZ"}}]}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "AboutPage", "@id": "https://asiakoz.com/o-klinike/#webpage", "url": "https://asiakoz.com/o-klinike/", "name": "О клинике AsiaKoz — Алматы, Актау, Шымкент", "description": "AsiaKoz (Азиякөз) — сеть глазных клиник с турецкими офтальмохирургами: 3 филиала, врачи, фото клиник, цены, рейтинг 4,9 в 2ГИС, лицензия.", "inLanguage": "ru-KZ", "about": {"@id": "https://asiakoz.com/#organization"}}, {"@type": "MedicalOrganization", "@id": "https://asiakoz.com/#organization", "name": "AsiaKoz", "alternateName": "Азиякөз", "legalName": "ТОО «ASIA KOZ»", "url": "https://asiakoz.com/", "logo": "https://asiakoz.com/images/logo.png", "medicalSpecialty": "Ophthalmology", "department": [{"@type": "MedicalClinic", "name": "AsiaKoz Алматы", "telephone": "+77778880180", "address": {"@type": "PostalAddress", "streetAddress": "проспект Райымбека, 176А", "addressLocality": "Алматы", "addressCountry": "KZ"}}, {"@type": "MedicalClinic", "name": "AsiaKoz Актау", "telephone": "+77758630180", "address": {"@type": "PostalAddress", "streetAddress": "7А микрорайон, 11/3, 1 этаж", "addressLocality": "Актау", "addressCountry": "KZ"}}, {"@type": "MedicalClinic", "name": "AsiaKoz Шымкент", "telephone": "+77080750180", "address": {"@type": "PostalAddress", "streetAddress": "улица Байтурсынова, 86/7, мкр. Туран", "addressLocality": "Шымкент", "addressCountry": "KZ"}}]}]}</script>
   <link rel="icon" href="/favicon.ico" />
   <link rel="stylesheet" href="/css/style.css?v=20261130b" />
 </head>
@@ -76,38 +96,43 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     </header>
     <nav class="breadcrumb"><a href="/">Главная</a> / О клинике AsiaKoz</nav>
         <article class="section ab">
-      <h1 class="section-title">О клинике AsiaKoz</h1>
-      <p>AsiaKoz (Азиякөз) — сеть офтальмологических клиник в Казахстане, где принимают и оперируют турецкие офтальмохирурги вместе с казахстанскими врачами. Мы делаем полный путь в одной клинике: диагностику, консультацию, лазерную коррекцию зрения, операции на хрусталике, сетчатке, роговице и глазных мышцах, наблюдение после лечения.</p>
-      <p>Приём турецкого врача идёт с переводчиком, поэтому пациенту не нужно знать турецкий язык. План лечения и точную цену врач называет только после полной диагностики.</p>
-      <div class="ab-stats"><div class="ab-stat"><b>3</b><span>филиала: Алматы, Актау, Шымкент</span></div><div class="ab-stat"><b>8</b><span>врачей, из них 5 хирургов из Турции</span></div><div class="ab-stat"><b>4,9</b><span>рейтинг в 2ГИС, 1 443 оценки в Алматы</span></div><div class="ab-stat"><b>8 000+</b><span>лазерных коррекций у Орел Талипа</span></div></div>
+      <div class="ab-hero">
+        <div>
+          <h1 class="section-title">О клинике AsiaKoz</h1>
+          <p>AsiaKoz (Азиякөз) — сеть офтальмологических клиник в Казахстане, где принимают и оперируют турецкие офтальмохирурги вместе с казахстанскими врачами. Весь путь — в одной клинике: диагностика, консультация, лазерная коррекция зрения, операции на хрусталике, сетчатке, роговице и глазных мышцах, наблюдение после лечения.</p>
+          <p>Приём турецкого врача идёт с переводчиком, поэтому знать турецкий язык не нужно. План лечения и точную цену врач называет после полной диагностики.</p>
+          <div class="ab-cta"><a class="btn" href="https://wa.me/77003600180" target="_blank" rel="noopener">Записаться в WhatsApp</a></div>
+        </div>
+        <figure><img src="/images/clinic-building.webp" alt="Здание клиники AsiaKoz в Алматы" width="800" height="927" fetchpriority="high"></figure>
+      </div>
+      <div class="ab-stats"><div class="ab-stat"><b>3</b><span>филиала: Алматы, Актау, Шымкент</span></div><div class="ab-stat"><b>8</b><span>врачей: турецкие и казахстанские офтальмологи</span></div><div class="ab-stat"><b>4,9</b><span>рейтинг в 2ГИС, 1 443 оценки в Алматы</span></div><div class="ab-stat"><b>20 000 ₸</b><span>приём турецкого врача с диагностикой и переводчиком</span></div></div>
+
+      <h2 class="section-title">Как проходит лечение</h2>
+      <ol class="ab-steps"><li><b>Запись</b>Пишете в WhatsApp филиала — администратор подберёт день и врача.</li><li><b>Диагностика</b>Полное обследование и приём турецкого врача с переводчиком — 20 000 ₸.</li><li><b>План и цена</b>Врач объясняет диагноз, варианты лечения и называет точную стоимость.</li><li><b>Лечение и контроль</b>Операция или лечение в клинике, затем осмотры после лечения.</li></ol>
 
       <h2 class="section-title">Филиалы</h2>
-      <div class="ab-grid"><div class="ab-card"><h3><a class="link" href="/almaty/">Алматы</a></h3><p>проспект Райымбека, 176А</p><p>WhatsApp: <a href="https://wa.me/77003600180" target="_blank" rel="noopener" data-fixed-contact>+7 700 360 01 80</a></p><p>Пн–Пт 09:00–17:00, Сб до 14:00</p><p><a href="https://2gis.kz/almaty/firm/70000001081905733/tab/reviews" target="_blank" rel="noopener">2ГИС: ★ 4,9 · 1 443 оценок</a></p><p style="color:var(--text-muted)">ReLEx SMILE, катаракта, витрэктомия, косоглазие, пересадка роговицы, глаукома, детский приём</p></div><div class="ab-card"><h3><a class="link" href="/aktau/">Актау</a></h3><p>7А микрорайон, 11/3, 1 этаж</p><p>WhatsApp: <a href="https://wa.me/77758630180" target="_blank" rel="noopener" data-fixed-contact>+7 775 863 01 80</a></p><p>Пн–Пт 09:00–17:00, Сб до 14:00</p><p><a href="https://2gis.kz/aktau/firm/70000001104276081/tab/reviews" target="_blank" rel="noopener">2ГИС: ★ 4,8 · 521 оценок</a></p><p style="color:var(--text-muted)">ReLEx SMILE, косоглазие, катаракта, приём взрослых и детей</p></div><div class="ab-card"><h3><a class="link" href="/shymkent/">Шымкент</a></h3><p>улица Байтурсынова, 86/7, мкр. Туран</p><p>WhatsApp: <a href="https://wa.me/77080750180" target="_blank" rel="noopener" data-fixed-contact>+7 708 075 01 80</a></p><p>Пн–Пт 09:00–17:00, Сб до 14:00</p><p><a href="https://2gis.kz/shymkent/firm/70000001116492847/tab/reviews" target="_blank" rel="noopener">2ГИС: ★ 4,9 · 116 оценок</a></p><p style="color:var(--text-muted)">LASIK и PRK, катаракта, диагностика, хирургия</p></div></div>
+      <div class="ab-grid"><div class="ab-card"><div class="ab-photo"><img src="/images/clinic/almaty/3.jpg" alt="AsiaKoz Алматы" width="900" height="675" loading="lazy" decoding="async"></div><div class="ab-body"><h3><a class="link" href="/almaty/">Алматы</a></h3><p>проспект Райымбека, 176А</p><p>WhatsApp: <a href="https://wa.me/77003600180" target="_blank" rel="noopener" data-fixed-contact>+7 700 360 01 80</a></p><p>Пн–Пт 09:00–17:00, Сб до 14:00</p><p><a href="https://2gis.kz/almaty/firm/70000001081905733/tab/reviews" target="_blank" rel="noopener">2ГИС: ★ 4,9 · 1 443 оценок</a></p><p style="color:var(--text-muted)">ReLEx SMILE, катаракта, витрэктомия, косоглазие, пересадка роговицы, глаукома, детский приём</p></div></div><div class="ab-card"><div class="ab-photo"><img src="/images/clinic/aktau/1.jpg" alt="AsiaKoz Актау" width="900" height="675" loading="lazy" decoding="async"></div><div class="ab-body"><h3><a class="link" href="/aktau/">Актау</a></h3><p>7А микрорайон, 11/3, 1 этаж</p><p>WhatsApp: <a href="https://wa.me/77758630180" target="_blank" rel="noopener" data-fixed-contact>+7 775 863 01 80</a></p><p>Пн–Пт 09:00–17:00, Сб до 14:00</p><p><a href="https://2gis.kz/aktau/firm/70000001104276081/tab/reviews" target="_blank" rel="noopener">2ГИС: ★ 4,8 · 521 оценок</a></p><p style="color:var(--text-muted)">ReLEx SMILE, косоглазие, катаракта, приём взрослых и детей</p></div></div><div class="ab-card"><div class="ab-photo"><img src="/images/clinic/shymkent/2.jpg" alt="AsiaKoz Шымкент" width="900" height="675" loading="lazy" decoding="async"></div><div class="ab-body"><h3><a class="link" href="/shymkent/">Шымкент</a></h3><p>улица Байтурсынова, 86/7, мкр. Туран</p><p>WhatsApp: <a href="https://wa.me/77080750180" target="_blank" rel="noopener" data-fixed-contact>+7 708 075 01 80</a></p><p>Пн–Пт 09:00–17:00, Сб до 14:00</p><p><a href="https://2gis.kz/shymkent/firm/70000001116492847/tab/reviews" target="_blank" rel="noopener">2ГИС: ★ 4,9 · 116 оценок</a></p><p style="color:var(--text-muted)">LASIK и PRK, катаракта, диагностика, хирургия</p></div></div></div>
 
       <h2 class="section-title">Врачи</h2>
-      <ul class="ab-docs"><li><a href="/doctor-mehmet-esat-teker/">Мехмет Есат Текер</a> · Алматы<br><span style="color:var(--text-muted)">ведущий офтальмохирург: катаракта, роговица, лазерная коррекция</span></li><li><a href="/doctor-orel/">Орел Талип</a> · Алматы<br><span style="color:var(--text-muted)">офтальмохирург: витрэктомия, сетчатка, ReLEx SMILE (8 000+ лазерных коррекций)</span></li><li><a href="/doctor-aliya/">Алия Усманова</a> · Алматы<br><span style="color:var(--text-muted)">офтальмохирург высшей категории: катаракта</span></li><li><a href="/doctor-musay/">Нурмухамед Мусай</a> · Алматы<br><span style="color:var(--text-muted)">главный врач: глаукома, диагностика</span></li><li><a href="/doctor-ali-keskin/">Али Кескин</a> · Актау<br><span style="color:var(--text-muted)">офтальмохирург: косоглазие, ReLEx SMILE</span></li><li><a href="/doctor-erol/">Эрол Джошкун</a> · Актау<br><span style="color:var(--text-muted)">офтальмохирург: ReLEx SMILE, косоглазие</span></li><li><a href="/doctor-nazgul/">Назгуль Сагындыкова</a> · Актау<br><span style="color:var(--text-muted)">врач-офтальмолог: приём взрослых и детей</span></li><li><a href="/doctor-kadyr-kyrboga/">Кадыр Кырбога</a> · Шымкент<br><span style="color:var(--text-muted)">офтальмохирург из Турции</span></li></ul>
-      <p><a class="link" href="/doctors/">Все врачи и их опыт →</a></p>
+      <ul class="ab-docs"><li class="ab-doc"><div class="ph"><img src="/images/doctors/mehmet-esat-teker.webp" alt="Мехмет Есат Текер" width="768" height="1024" loading="lazy" decoding="async"></div><div class="tx"><a href="/doctor-mehmet-esat-teker/">Мехмет Есат Текер</a><br><span class="city">Алматы · Шымкент</span><br>Ведущий офтальмолог и хирург<br><span style="color:var(--text-muted)">лазерная коррекция, катаракта, глаукома, птоз век</span></div></li><li class="ab-doc"><div class="ph"><img src="/images/doctors/orel-talip.webp" alt="Орел Талип" width="768" height="1024" loading="lazy" decoding="async"></div><div class="tx"><a href="/doctor-orel/">Орел Талип</a><br><span class="city">Алматы</span><br>Офтальмохирург<br><span style="color:var(--text-muted)">витрэктомия, сетчатка и макула, косоглазие, катаракта</span></div></li><li class="ab-doc"><div class="ph"><img src="/images/doctors/aliya.webp" alt="Алия Ганимуратовна Усманова" width="768" height="1024" loading="lazy" decoding="async"></div><div class="tx"><a href="/doctor-aliya/">Алия Ганимуратовна Усманова</a><br><span class="city">Алматы</span><br>Ведущий офтальмохирург высшей категории<br><span style="color:var(--text-muted)">лазерная коррекция, катаракта, блефаропластика, глаукома</span></div></li><li class="ab-doc"><div class="ph"><img src="/images/doctors/musay.webp" alt="Нурмухамед Мусай" width="768" height="1024" loading="lazy" decoding="async"></div><div class="tx"><a href="/doctor-musay/">Нурмухамед Мусай</a><br><span class="city">Алматы</span><br>Главный врач<br><span style="color:var(--text-muted)">диагностика, сложные случаи, ведение до и после операции</span></div></li><li class="ab-doc"><div class="ph"><img src="/images/doctors/ali-keskin.webp" alt="Али Кескин" width="768" height="1024" loading="lazy" decoding="async"></div><div class="tx"><a href="/doctor-ali-keskin/">Али Кескин</a><br><span class="city">Актау</span><br>Ведущий офтальмохирург<br><span style="color:var(--text-muted)">катаракта, глаукома, косоглазие, витрэктомия</span></div></li><li class="ab-doc"><div class="ph"><img src="/images/doctors/erol-joshkun.webp" alt="Эрол Джошкун" width="768" height="1024" loading="lazy" decoding="async"></div><div class="tx"><a href="/doctor-erol/">Эрол Джошкун</a><br><span class="city">Актау</span><br>Офтальмолог-хирург<br><span style="color:var(--text-muted)">косоглазие, катаракта, глаукома, интраокулярные линзы</span></div></li><li class="ab-doc"><div class="ph"><img src="/images/doctors/nazgul-sagyndykova.webp" alt="Назгуль Темирбеккызы Сагындыкова" width="768" height="1024" loading="lazy" decoding="async"></div><div class="tx"><a href="/doctor-nazgul/">Назгуль Темирбеккызы Сагындыкова</a><br><span class="city">Актау</span><br>Врач-офтальмолог<br><span style="color:var(--text-muted)">диагностика, взрослые и дети, оптометрия, подбор очков и линз</span></div></li><li class="ab-doc"><div class="ph"><img src="/images/doctors/kadyr-kyrboga.webp" alt="Кадыр Кырбога" width="768" height="1024" loading="lazy" decoding="async"></div><div class="tx"><a href="/doctor-kadyr-kyrboga/">Кадыр Кырбога</a><br><span class="city">Шымкент</span><br>Квалифицированный офтальмохирург<br><span style="color:var(--text-muted)">диагностика, лазерная коррекция, катаракта, косоглазие</span></div></li></ul>
+      <p style="margin-top:14px"><a class="link" href="/doctors/">Все врачи и их опыт →</a></p>
+
+      <h2 class="section-title">Как выглядит клиника</h2>
+      <div class="ab-gal"><figure><img src="/images/clinic/almaty/3.jpg" alt="Ресепшн AsiaKoz в Алматы" width="900" height="1200" loading="lazy" decoding="async"></figure><figure><img src="/images/clinic/aktau/5.jpg" alt="Диагностический прибор Zeiss в AsiaKoz" width="900" height="1200" loading="lazy" decoding="async"></figure><figure><img src="/images/clinic/aktau/6.jpg" alt="Кабинет диагностики AsiaKoz Актау" width="900" height="1200" loading="lazy" decoding="async"></figure><figure><img src="/images/clinic/aktau/4.jpg" alt="Детский уголок в AsiaKoz Актау" width="900" height="1200" loading="lazy" decoding="async"></figure><figure><img src="/images/clinic/aktau/2.jpg" alt="Холл AsiaKoz Актау" width="900" height="1200" loading="lazy" decoding="async"></figure><figure><img src="/images/clinic/almaty/1.jpg" alt="Зона ожидания AsiaKoz Алматы" width="900" height="1200" loading="lazy" decoding="async"></figure><figure><img src="/images/clinic/shymkent/1.jpg" alt="AsiaKoz Шымкент" width="900" height="1200" loading="lazy" decoding="async"></figure><figure><img src="/images/clinic/almaty/2.jpg" alt="Интерьер AsiaKoz Алматы" width="900" height="1200" loading="lazy" decoding="async"></figure></div>
 
       <h2 class="section-title">Что мы лечим</h2>
-      <ul class="plain-list">
-        <li><a class="link" href="/laser/">Лазерная коррекция зрения ReLEx SMILE</a> — Алматы и Актау; LASIK и PRK — Шымкент</li>
-        <li><a class="link" href="/katarakta-almaty/">Катаракта</a> — замена хрусталика (линзы Alcon, Rayner)</li>
-        <li><a class="link" href="/vitrektomiya-almaty/">Витрэктомия и болезни сетчатки</a></li>
-        <li><a class="link" href="/kosoglazie/">Косоглазие у детей и взрослых</a></li>
-        <li><a class="link" href="/peresadka-rogovitsy-almaty/">Пересадка роговицы, кератоконус</a></li>
-        <li><a class="link" href="/glaukoma-almaty/">Глаукома</a>, <a class="link" href="/deti-almaty/">детский офтальмолог</a>, <a class="link" href="/diagnostika-almaty/">диагностика зрения</a></li>
-      </ul>
+      <ul class="ab-treat"><li><a class="link" href="/laser/">Лазерная коррекция</a><br><span style="color:var(--text-muted)">ReLEx SMILE — Алматы и Актау; LASIK и PRK — Шымкент</span></li><li><a class="link" href="/katarakta-almaty/">Катаракта</a><br><span style="color:var(--text-muted)">Замена хрусталика, линзы Alcon и Rayner</span></li><li><a class="link" href="/vitrektomiya-almaty/">Сетчатка и витрэктомия</a><br><span style="color:var(--text-muted)">Отслойка сетчатки, кровоизлияния, макула</span></li><li><a class="link" href="/kosoglazie/">Косоглазие</a><br><span style="color:var(--text-muted)">Операции у детей и взрослых</span></li><li><a class="link" href="/glaukoma-almaty/">Глаукома</a><br><span style="color:var(--text-muted)">Давление, капли, лазер, операция</span></li><li><a class="link" href="/deti-almaty/">Детский офтальмолог</a><br><span style="color:var(--text-muted)">Проверка зрения, близорукость, косоглазие</span></li></ul>
 
       <h2 class="section-title">Цены</h2>
-      <table class="ab-price"><tbody><tr><td>Приём турецкого офтальмолога (диагностика, врач и переводчик включены)</td><td>20 000 ₸</td></tr><tr><td>Приём казахстанского офтальмолога</td><td>10 000–15 000 ₸</td></tr><tr><td>ReLEx SMILE, оба глаза (Алматы, Актау)</td><td>650 000 ₸</td></tr><tr><td>LASIK / PRK, оба глаза (Шымкент)</td><td>от 300 000 / от 200 000 ₸</td></tr><tr><td>Операция катаракты</td><td>от 450 000 ₸</td></tr><tr><td>Операция при глаукоме</td><td>от 500 000 ₸</td></tr><tr><td>Операция на косоглазие</td><td>от 600 000 ₸</td></tr><tr><td>Витрэктомия</td><td>от 1 000 000 ₸</td></tr></tbody></table>
+      <table class="ab-price"><tbody><tr><td>Приём турецкого офтальмолога (диагностика, врач и переводчик включены)</td><td>20 000 ₸</td></tr><tr><td>Приём казахстанского офтальмолога</td><td>10 000–15 000 ₸</td></tr><tr><td>ReLEx SMILE, оба глаза (Алматы, Актау)</td><td>650 000 ₸</td></tr><tr><td>LASIK / PRK, оба глаза (Шымкент)</td><td>от 300 000 / от 200 000 ₸</td></tr><tr><td>Операция катаракты</td><td>от 450 000 ₸</td></tr><tr><td>Операция при глаукоме</td><td>от 500 000 ₸</td></tr><tr><td>Операция на косоглазие</td><td>от 600 000 ₸</td></tr><tr><td>Витрэктомия (Алматы, Актау)</td><td>от 1 000 000 ₸</td></tr><tr><td>Витрэктомия (Шымкент)</td><td>от 600 000 ₸</td></tr></tbody></table>
       <p style="color:var(--text-muted);font-size:15px">Точная стоимость операции — после диагностики. Полный прайс: <a class="link" href="/prices/">цены</a>.</p>
 
       <h2 class="section-title">Отзывы пациентов</h2>
       <p>Рейтинг в 2ГИС: Алматы — 4,9 (1 443 оценки), Актау — 4,8 (521), Шымкент — 4,9 (116). Видеоотзывы пациентов собраны на странице <a class="link" href="/otzyvy-asiakoz-almaty/">отзывы</a>.</p>
 
       <h2 class="section-title" id="rekvizity">Лицензия и реквизиты</h2>
-      <p>ТОО «ASIA KOZ», БИН 231040028960. Государственная лицензия на медицинскую деятельность № 23027526 от 20.12.2023, приложение 002 от 12.01.2024: офтальмология. Выдана Департаментом Комитета медицинского и фармацевтического контроля МЗ РК по городу Алматы.
-        <a class="link" href="https://elicense.kz/" target="_blank" rel="noopener">eLicense</a></p>
+      <div class="ab-lic"><p style="margin:0">ТОО «ASIA KOZ», БИН 231040028960. Государственная лицензия на медицинскую деятельность № 23027526 от 20.12.2023, приложение 002 от 12.01.2024: офтальмология. Выдана Департаментом Комитета медицинского и фармацевтического контроля МЗ РК по городу Алматы.
+        <a class="link" href="https://elicense.kz/" target="_blank" rel="noopener">eLicense</a></p></div>
       <p style="margin-top:24px"><a class="btn" href="https://wa.me/77003600180" target="_blank" rel="noopener">Записаться в WhatsApp</a></p>
     </article>
     <div class="cta-block">
