@@ -136614,5 +136614,14 @@
     "city": "almaty",
     "language": "ru",
     "session_id": "mxd4dwsz-fb685yz8"
+  },
+  {
+    "id": "1796638946419-wa15xn",
+    "ts": 1796638946419,
+    "event": "page_view",
+    "page_path": "/laser/",
+    "city": "almaty",
+    "language": "ru",
+    "session_id": "mxd4f3sm-5fezrqfq"
   }
 ]
