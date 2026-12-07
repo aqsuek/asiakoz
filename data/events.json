@@ -136100,5 +136100,15 @@
     "language": "ru",
     "session_id": "mxcq9q3b-qejvalm2",
     "referrer": "https://asiakoz.com/uslugi/"
+  },
+  {
+    "id": "1796616386749-vl42zw",
+    "ts": 1796616386749,
+    "event": "branch_select",
+    "page_path": "/",
+    "city": "almaty",
+    "language": "ru",
+    "session_id": "mxcq9q3b-qejvalm2",
+    "referrer": "https://asiakoz.com/doctors/"
   }
 ]
