@@ -1,0 +1,22 @@
+# Cloudflare Pages headers
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  Strict-Transport-Security: max-age=31536000
+  X-Frame-Options: SAMEORIGIN
+
+/assets/*
+  Cache-Control: public, max-age=31536000, immutable
+/almaty/assets/*
+  Cache-Control: public, max-age=31536000, immutable
+/aktau/assets/*
+  Cache-Control: public, max-age=31536000, immutable
+/shymkent/assets/*
+  Cache-Control: public, max-age=31536000, immutable
+/laser/assets/*
+  Cache-Control: public, max-age=31536000, immutable
+/admin/assets/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/admin/*
+  X-Robots-Tag: noindex
