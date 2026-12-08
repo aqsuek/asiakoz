@@ -137220,5 +137220,15 @@
     "utm_source": "ig",
     "utm_medium": "social",
     "referrer": "https://l.instagram.com/"
+  },
+  {
+    "id": "1796700165833-g6i3ex",
+    "ts": 1796700165833,
+    "event": "page_view",
+    "page_path": "/aktau/",
+    "city": "aqtau",
+    "language": "ru",
+    "session_id": "mxe4wwag-9475gdk1",
+    "referrer": "https://www.google.com/"
   }
 ]
