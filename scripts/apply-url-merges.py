@@ -288,7 +288,7 @@ def write_emergency_hub() -> None:
   <meta property="og:title" content="Срочные симптомы глаз — когда к офтальмологу в Алматы" />
   <meta property="og:description" content="Какие симптомы глаз требуют осмотра в тот же день и что делать до приёма врача." />
   <meta property="og:image" content="https://asiakoz.com/images/logo.png" />
-  <link rel="stylesheet" href="/css/style.css?v=20261130b" />
+  <link rel="stylesheet" href="/css/style.css?v=20261208a" />
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -451,7 +451,7 @@ def write_uslugi_catalog() -> None:
   {"@context":"https://schema.org","@type":"MedicalWebPage","name":"Услуги AsiaKoz","url":"https://asiakoz.com/uslugi/","isPartOf":{"@type":"WebSite","name":"AsiaKoz","url":"https://asiakoz.com/"}}
   </script>
   <link rel="icon" href="/favicon.ico" />
-  <link rel="stylesheet" href="/css/style.css?v=20261130b" />
+  <link rel="stylesheet" href="/css/style.css?v=20261208a" />
 </head>
 <body>
 <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-TJ4QBS3W" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
