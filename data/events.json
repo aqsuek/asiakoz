@@ -137539,5 +137539,15 @@
     "city": "almaty",
     "language": "kk",
     "session_id": "mxeexquu-6v965lmx"
+  },
+  {
+    "id": "1796717290768-9xnv75",
+    "ts": 1796717290768,
+    "event": "page_view",
+    "page_path": "/",
+    "city": "almaty",
+    "language": "ru",
+    "session_id": "mxef28fl-6yj97x03",
+    "referrer": "https://www.google.com/"
   }
 ]
