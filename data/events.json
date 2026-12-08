@@ -137381,5 +137381,14 @@
     "language": "ru",
     "session_id": "mxebjhs8-pdgk82u5",
     "button_location": "hero"
+  },
+  {
+    "id": "1796712373105-mmhv95",
+    "ts": 1796712373105,
+    "event": "page_view",
+    "page_path": "/",
+    "city": "almaty",
+    "language": "ru",
+    "session_id": "mxec4dq9-s5wt62du"
   }
 ]
