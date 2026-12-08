@@ -137325,5 +137325,14 @@
     "city": "aqtau",
     "language": "kk",
     "session_id": "mxea89qj-385bpx2t"
+  },
+  {
+    "id": "1796709274693-tlzp6o",
+    "ts": 1796709274693,
+    "event": "page_view",
+    "page_path": "/kk/aqtau/",
+    "city": "aqtau",
+    "language": "kk",
+    "session_id": "mxeaadp4-ou6uc7uh"
   }
 ]
