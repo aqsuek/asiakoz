@@ -137512,5 +137512,14 @@
     "city": "almaty",
     "language": "kk",
     "session_id": "mxeetrni-hieouuqy"
+  },
+  {
+    "id": "1796716997515-pihkxn",
+    "ts": 1796716997515,
+    "event": "page_view",
+    "page_path": "/kk/laser/",
+    "city": "almaty",
+    "language": "kk",
+    "session_id": "mxeev472-ll6z7yt2"
   }
 ]
