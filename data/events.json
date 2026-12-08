@@ -137371,5 +137371,15 @@
     "language": "kk",
     "session_id": "mxebiqc9-ccytnuvw",
     "referrer": "https://www.google.com/"
+  },
+  {
+    "id": "1796711410373-6yuhv6",
+    "ts": 1796711410373,
+    "event": "phone_click",
+    "page_path": "/almaty/",
+    "city": "almaty",
+    "language": "ru",
+    "session_id": "mxebjhs8-pdgk82u5",
+    "button_location": "hero"
   }
 ]
