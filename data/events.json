@@ -137390,5 +137390,15 @@
     "city": "almaty",
     "language": "ru",
     "session_id": "mxec4dq9-s5wt62du"
+  },
+  {
+    "id": "1796713506061-cgvr0g",
+    "ts": 1796713506061,
+    "event": "page_view",
+    "page_path": "/aktau/",
+    "city": "aqtau",
+    "language": "ru",
+    "session_id": "mxect17o-chzv55fk",
+    "referrer": "https://www.google.com/"
   }
 ]
