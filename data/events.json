@@ -137644,5 +137644,15 @@
     "language": "ru",
     "session_id": "mxeil2z6-rxvi2cz8",
     "referrer": "https://www.google.com/"
+  },
+  {
+    "id": "1796723304270-3xdo09",
+    "ts": 1796723304270,
+    "event": "branch_select",
+    "page_path": "/",
+    "city": "aqtau",
+    "language": "ru",
+    "session_id": "mxeil2z6-rxvi2cz8",
+    "referrer": "https://www.google.com/"
   }
 ]
