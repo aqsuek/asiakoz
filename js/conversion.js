@@ -164,6 +164,20 @@
     document.head.appendChild(style);
   }
 
+  // ~30 pages have no Google Ads tag in their HTML: load it here so gclid is kept and conversions count
+  if (typeof window.gtag !== "function") {
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = function () {
+      window.dataLayer.push(arguments);
+    };
+    window.gtag("js", new Date());
+    window.gtag("config", "AW-17817733574");
+    var gs = document.createElement("script");
+    gs.async = true;
+    gs.src = "https://www.googletagmanager.com/gtag/js?id=AW-17817733574";
+    (document.head || document.documentElement).appendChild(gs);
+  }
+
   // ---- Google Search → WhatsApp: own prefill so the ad panel counts these chats (codes П01/П02) ----
   var GOOGLE_KEY = "asiakoz_google_click";
   var GOOGLE_TTL = 30 * 86400000;
