@@ -137634,5 +137634,15 @@
     "utm_source": "ig",
     "utm_medium": "social",
     "referrer": "https://l.instagram.com/"
+  },
+  {
+    "id": "1796723209508-weib3k",
+    "ts": 1796723209508,
+    "event": "page_view",
+    "page_path": "/",
+    "city": "almaty",
+    "language": "ru",
+    "session_id": "mxeil2z6-rxvi2cz8",
+    "referrer": "https://www.google.com/"
   }
 ]
