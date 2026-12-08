@@ -71,7 +71,7 @@ export default function NewsPage({ onLogout }) {
       editPost(post);
     } catch (err) {
       if (err.message === "github_token_missing") {
-        setError("Сақтау конфигурациясы жоқ. Админ build-ке GitHub token қосу керек.");
+        setError("Админнен сақтау өшірулі (қауіпсіздік үшін). Өзгерісті маркетинг бөлімі арқылы енгізіңіз.");
       } else {
         setError(err.message || "Сақтау сәтсіз");
       }

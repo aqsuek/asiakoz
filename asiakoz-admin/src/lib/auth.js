@@ -1,8 +1,6 @@
 const SESSION_KEY = "asiakoz_admin_session";
 const TOKEN_KEY = "asiakoz_github_token";
 
-let cachedToken = "";
-
 export function getSession() {
   try {
     const raw = sessionStorage.getItem(SESSION_KEY);
@@ -19,15 +17,16 @@ export function saveSession(session) {
 export function clearSession() {
   sessionStorage.removeItem(SESSION_KEY);
   sessionStorage.removeItem(TOKEN_KEY);
-  cachedToken = "";
 }
 
 export function isAuthed() {
   return Boolean(getSession()?.ok);
 }
 
+// The admin no longer holds a GitHub token (it was public in /admin/config.json).
+// Saving doctors/news from the admin is off; edits go through the repo.
 export function getGithubToken() {
-  return sessionStorage.getItem(TOKEN_KEY) || cachedToken || "";
+  return "";
 }
 
 export function canWriteToGithub() {
@@ -40,24 +39,8 @@ export function verifyCredentials(username, password) {
   return username.trim() === expectedUser && password === expectedPass;
 }
 
-export async function loadGithubToken() {
-  if (cachedToken) return cachedToken;
-  const res = await fetch(`${import.meta.env.BASE_URL}config.json`, { cache: "no-store" });
-  if (!res.ok) throw new Error("config_missing");
-  const data = await res.json();
-  let token = String(data.githubToken || "").trim();
-  if (!token && Array.isArray(data.p)) {
-    token = data.p.map((part) => String(part).split("").reverse().join("")).join("");
-  }
-  if (!token) throw new Error("config_missing");
-  cachedToken = token;
-  sessionStorage.setItem(TOKEN_KEY, token);
-  return token;
-}
-
 export async function login(username, password) {
   if (!verifyCredentials(username, password)) return false;
-  await loadGithubToken();
   saveSession({ ok: true });
   return true;
 }

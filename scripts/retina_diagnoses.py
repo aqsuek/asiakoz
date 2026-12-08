@@ -144,6 +144,6 @@ def build():
    s=p.read_text(); block=section('retina-diagnoses','Тор қабық диагноздары' if prefix else 'Диагнозы сетчатки','<div class="retina-related-grid">'+''.join(f'<p><a class="link" href="/{prefix}{slug}-almaty/">{v[1 if prefix else 0]}</a></p>' for slug,v in DATA.items())+'</div>')
    s=re.sub(r'<section class="section" id="retina-diagnoses">.*?</section>','',s,flags=re.S)
    marker=s.find('<footer'); s=s[:marker]+block+s[marker:] if marker>=0 else s
-   s=re.sub(r'(/js/compliance\.js)\?v=[^"\s]+',r'\1?v=14',s)
+   s=re.sub(r'(/js/compliance\.js)\?v=[^"\s]+',r'\1?v=15',s)
    p.write_text(s,encoding='utf-8')
 if __name__=='__main__': build()

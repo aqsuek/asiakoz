@@ -115,5 +115,5 @@ def build():
    p=ROOT/('kk' if lang=='kk' else '')/(slug+'-almaty')/'index.html';p.parent.mkdir(parents=True,exist_ok=True);p.write_text(render(slug,lang),encoding='utf-8')
  for pre in ('','kk/'):
   p=ROOT/pre/'katarakta-almaty/index.html';s=p.read_text();block=section('cataract-diagnoses','Катаракта түрлері және байланысты ем' if pre else 'Виды катаракты и связанные методы лечения','<div class="retina-related-grid">'+''.join(f'<p><a class="link" href="/{pre}{slug}-almaty/">{v[int(bool(pre))]}</a></p>' for slug,v in DATA.items())+'</div>')
-  s=re.sub(r'<section class="section" id="cataract-diagnoses">.*?</section>','',s,flags=re.S);s=s.replace('<footer',block+'<footer',1);s=re.sub(r'(/js/compliance\.js)\?v=[^"\s]+',r'\1?v=14',s);p.write_text(s,encoding='utf-8')
+  s=re.sub(r'<section class="section" id="cataract-diagnoses">.*?</section>','',s,flags=re.S);s=s.replace('<footer',block+'<footer',1);s=re.sub(r'(/js/compliance\.js)\?v=[^"\s]+',r'\1?v=15',s);p.write_text(s,encoding='utf-8')
 if __name__=='__main__':build()

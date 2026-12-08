@@ -1,6 +1,17 @@
 import { useEffect, useMemo, useState } from "react";
 import AdminNav from "../components/AdminNav";
-import { readPublicJson } from "../lib/github";
+const EVENTS_RPC = "https://kuovnefojyjxuquidbvn.supabase.co/rest/v1/rpc/site_events_recent";
+const SUPABASE_KEY = "sb_publishable_jirQzjltMTCttJrPJ-ekgA_GzFZ_HM1";
+
+async function loadEvents(days) {
+  const res = await fetch(EVENTS_RPC, {
+    method: "POST",
+    headers: { apikey: SUPABASE_KEY, "Content-Type": "application/json" },
+    body: JSON.stringify({ days: Math.max(days, 1) + 1 }),
+  });
+  if (!res.ok) throw new Error("events_failed");
+  return res.json();
+}
 import { summarize } from "../lib/store";
 
 const EVENT_LABELS = {
@@ -42,7 +53,7 @@ export default function StatsPage({ onLogout }) {
   async function loadStats(nextDays = days) {
     setRefreshing(true);
     try {
-      const events = await readPublicJson("data/events.json");
+      const events = await loadEvents(nextDays);
       setStats(summarize(events, nextDays));
       setUpdatedAt(new Date());
       setError("");
@@ -86,7 +97,7 @@ export default function StatsPage({ onLogout }) {
         ) : null}
       </div>
       <p style={{ fontSize: 12, color: "#7A8494", marginTop: 8 }}>
-        Жаңа кіру 1–2 минутта пайда болады (GitHub Action). Бет 45 секунд сайын өзі жаңартылады.
+        Жаңа кіру бірден пайда болады (Supabase). Бет 45 секунд сайын өзі жаңартылады.
       </p>
       {error ? <p style={{ color: "#b42318", marginTop: 12 }}>{error}</p> : null}
 

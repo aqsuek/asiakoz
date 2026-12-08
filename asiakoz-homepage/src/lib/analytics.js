@@ -9,8 +9,24 @@ const EVENT_ALIASES = {
 };
 
 const SESSION_KEY = "asiakoz_session_id";
-const TOKEN_KEY = "asiakoz_github_token";
-const GITHUB_REPO = "aqsuek/asiakoz";
+// Site events go to Supabase (AsiaKoz Analytics, table site_events). The key is the
+// public "publishable" key: it can only insert into site_events (RLS), nothing else.
+const SUPABASE_URL = "https://kuovnefojyjxuquidbvn.supabase.co/rest/v1/site_events";
+const SUPABASE_KEY = "sb_publishable_jirQzjltMTCttJrPJ-ekgA_GzFZ_HM1";
+// column -> max length (same limits as the table's checks)
+const EVENT_FIELDS = {
+  event: 60,
+  page_path: 300,
+  session_id: 60,
+  city: 30,
+  language: 10,
+  referrer: 500,
+  utm_source: 120,
+  utm_medium: 120,
+  utm_campaign: 200,
+  button_location: 120,
+};
+
 
 function sessionId() {
   try {
@@ -25,28 +41,6 @@ function sessionId() {
   }
 }
 
-async function githubToken() {
-  try {
-    const cached = sessionStorage.getItem(TOKEN_KEY);
-    if (cached) return cached;
-  } catch {
-    /* ignore */
-  }
-  try {
-    const res = await fetch("/admin/config.json", { cache: "no-store" });
-    if (!res.ok) return "";
-    const data = await res.json();
-    let token = String(data.githubToken || "").trim();
-    if (!token && Array.isArray(data.p)) {
-      token = data.p.map((part) => String(part).split("").reverse().join("")).join("");
-    }
-    if (token) sessionStorage.setItem(TOKEN_KEY, token);
-    return token;
-  } catch {
-    return "";
-  }
-}
-
 function sendToAdmin(payload) {
   const body = {
     ...payload,
@@ -54,22 +48,23 @@ function sendToAdmin(payload) {
     referrer: typeof document !== "undefined" ? document.referrer : undefined,
   };
 
-  githubToken().then((token) => {
-    if (!token) return;
-    fetch(`https://api.github.com/repos/${GITHUB_REPO}/dispatches`, {
+  const row = {};
+  Object.keys(EVENT_FIELDS).forEach((key) => {
+    const value = body[key];
+    if (value !== undefined && value !== null && value !== "") row[key] = String(value).slice(0, EVENT_FIELDS[key]);
+  });
+  if (row.event) {
+    fetch(SUPABASE_URL, {
       method: "POST",
       headers: {
-        Accept: "application/vnd.github+json",
-        Authorization: `Bearer ${token}`,
+        apikey: SUPABASE_KEY,
         "Content-Type": "application/json",
+        Prefer: "return=minimal",
       },
-      body: JSON.stringify({
-        event_type: "analytics_event",
-        client_payload: body,
-      }),
+      body: JSON.stringify(row),
       keepalive: true,
     }).catch(() => {});
-  });
+  }
 
   const endpoint = import.meta.env.VITE_ANALYTICS_ENDPOINT;
   if (!endpoint) return;
