@@ -163,9 +163,9 @@ PY
 # Append compliance.js if missing
 if ! grep -q 'compliance.js' "$ROOT/index.html"; then
   if [[ "$(uname)" == "Darwin" ]]; then
-    sed -i '' 's|</body>|  <script src="/js/compliance.js?v=14"></script>\n  <script src="/js/conversion.js?v=2"></script>\n</body>|' "$ROOT/index.html"
+    sed -i '' 's|</body>|  <script src="/js/compliance.js?v=15"></script>\n  <script src="/js/conversion.js?v=3"></script>\n</body>|' "$ROOT/index.html"
   else
-    sed -i 's|</body>|  <script src="/js/compliance.js?v=14"></script>\n  <script src="/js/conversion.js?v=2"></script>\n</body>|' "$ROOT/index.html"
+    sed -i 's|</body>|  <script src="/js/compliance.js?v=15"></script>\n  <script src="/js/conversion.js?v=3"></script>\n</body>|' "$ROOT/index.html"
   fi
 fi
 

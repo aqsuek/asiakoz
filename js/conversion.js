@@ -73,18 +73,97 @@
     return l.indexOf("kk") === 0 ? "kk" : "ru";
   }
 
+  // Generic greetings that say nothing about the page (site default, branch default, KK default).
+  var GENERIC_WA =
+    /^(Здравствуйте! Хочу записаться в (AsiaKoz|клинику Азиякоз (Алматы|Актау|Шымкент))\.|Сәлеметсіз бе! (AsiaKoz|Азиякөз) клиникасына жазылғым келеді\.?( \((Алматы|Ақтау|Шымкент)\))?)$/;
+  var CITY_KK = { "Алматы": "Алматы", "Актау": "Ақтау", "Шымкент": "Шымкент" };
+
+  function decodeWaText(href) {
+    var m = String(href || "").match(/[?&]text=([^&]*)/);
+    if (!m) return "";
+    try {
+      return decodeURIComponent(m[1].replace(/\+/g, " "));
+    } catch (e) {
+      return "";
+    }
+  }
+
+  function isGenericWa(text) {
+    return !text || GENERIC_WA.test(String(text).split("\n")[0].trim());
+  }
+
+  function h1Topic(full) {
+    var h = document.querySelector("h1");
+    var t = h ? (h.textContent || "").replace(/\s+/g, " ").trim() : "";
+    if (!full) {
+      var head = t.split(/[:?]| — /)[0].trim();
+      if (head.length >= 12) t = head;
+    }
+    return t.slice(0, 90);
+  }
+
+  // Page-specific first line for pages whose buttons carry no topic of their own.
+  function pageTopicText(lang) {
+    var kk = lang === "kk";
+    var hi = kk ? "Сәлеметсіз бе! " : "Здравствуйте! ";
+    var p = location.pathname.replace(/^\/kk\//, "/");
+    var h = h1Topic(false);
+    var T = {
+      "/doctors/": ["Хочу записаться к врачу. Подскажите, к кому лучше обратиться.", "Дәрігерге жазылғым келеді. Қай дәрігерге барған дұрыс, кеңес беріңізші."],
+      "/uslugi/": ["Хочу записаться. Подскажите, какая услуга мне нужна.", "Жазылғым келеді. Маған қай қызмет керек екенін айтып беріңізші."],
+      "/prices/": ["Хочу уточнить цену и записаться.", "Бағасын нақтылап, жазылғым келеді."],
+      "/kontakty/": ["Хочу записаться на приём.", "Қабылдауға жазылғым келеді."],
+      "/o-klinike/": ["Хочу записаться на приём.", "Қабылдауға жазылғым келеді."],
+      "/otzyvy-asiakoz-almaty/": ["По отзывам на сайте: хочу записаться на приём.", "Сайттағы пікірлерді оқыдым, қабылдауға жазылғым келеді."],
+      "/smile-lasik-prk/": ["Хочу узнать, какая лазерная коррекция мне подходит: SMILE, LASIK или PRK.", "Маған қай лазерлік түзету келетінін білгім келеді: SMILE, LASIK немесе PRK."],
+      "/news/": ["Хочу записаться на консультацию.", "Кеңеске жазылғым келеді."],
+      "/stati/": ["Хочу записаться на консультацию.", "Кеңеске жазылғым келеді."],
+      "/news/smile-aksiya-dekabr-2026/": ["Хочу записаться на ReLEx SMILE по акции в Алматы (600 000 ₸).", "Алматыдағы ReLEx SMILE акциясына (600 000 ₸) жазылғым келеді."],
+      "/news/shymkent-ashyldy/": ["Хочу записаться в филиал в Шымкенте.", "Шымкент филиалына жазылғым келеді."],
+    };
+    if (T[p]) return hi + T[p][kk ? 1 : 0];
+    if (/^\/(doctor-[^/]+|[a-z]+\/doctor\/[^/]+)\/$/.test(p) && h) {
+      return hi + (kk ? "Дәрігерге жазылғым келеді: " + h + "." : "Хочу записаться к врачу: " + h + ".");
+    }
+    if (/^\/(stati|news)\/[^/]+\/$/.test(p) && h) {
+      return hi + (kk ? "«" + h + "» бойынша сұрағым бар, кеңеске жазылғым келеді." : "Вопрос по теме «" + h + "». Хочу записаться на консультацию.");
+    }
+    return "";
+  }
+
+  // KK pages: turn a Russian generic greeting into Kazakh, keeping the branch name.
+  function kkGeneric(text) {
+    var m = String(text).match(/Азиякоз (Алматы|Актау|Шымкент)/);
+    return "Сәлеметсіз бе! Азиякөз клиникасына жазылғым келеді." + (m ? " (" + CITY_KK[m[1]] + ")" : "");
+  }
+
+  function pageFallbackText(lang) {
+    var topic = pageTopicText(lang);
+    if (topic) return topic;
+    // otherwise reuse the most common page-specific text already on the page
+    var counts = {};
+    var best = "";
+    document.querySelectorAll('a[href*="wa.me"]').forEach(function (a) {
+      var t = decodeWaText(a.getAttribute("href")).split("\n")[0].trim();
+      if (!t || isGenericWa(t)) return;
+      if (lang === "kk" && /^Здравствуйте/.test(t)) return;
+      counts[t] = (counts[t] || 0) + 1;
+      if (!best || counts[t] > counts[best]) best = t;
+    });
+    return best;
+  }
+
   function enhanceWaLinks() {
     var lang = pageLang();
+    var fallback = pageFallbackText(lang);
     document.querySelectorAll('a[href*="wa.me"]').forEach(function (a) {
       var href = a.getAttribute("href") || "";
       if (href.indexOf("wa.me") === -1) return;
-      var match = href.match(/[?&]text=([^&]*)/);
-      var base = match ? decodeURIComponent(match[1].replace(/\+/g, " ")) : "";
-      if (!base) {
-        base =
-          lang === "kk"
-            ? "Сәлеметсіз бе! AsiaKoz клиникасына жазылғым келеді."
-            : "Здравствуйте! Хочу записаться в AsiaKoz.";
+      var base = decodeWaText(href);
+      if (isGenericWa(base) && base.indexOf("\n") === -1) {
+        if (fallback) base = fallback;
+        else if (lang === "kk") base = kkGeneric(base);
+        else if (!base) base = "Здравствуйте! Хочу записаться в AsiaKoz.";
       }
       if (base.indexOf("Реклама:") !== -1 || base.indexOf("Жарнама:") !== -1) return;
       if (base.indexOf("\nСтраница: ") !== -1 || base.indexOf("\nБет: ") !== -1) return;

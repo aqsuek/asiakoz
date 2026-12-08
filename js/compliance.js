@@ -485,5 +485,9 @@
     if (typeof window.asiakozCaptureAttribution === "function") {
       window.asiakozCaptureAttribution();
     }
+    // the floating WhatsApp button is built above: give it the page's own text too
+    if (!isSpaPage() && typeof window.asiakozEnhanceWaLinks === "function") {
+      window.asiakozEnhanceWaLinks();
+    }
   });
 })();

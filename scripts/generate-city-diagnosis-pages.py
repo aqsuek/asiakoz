@@ -1226,8 +1226,8 @@ def _render_page(dx_id: str, city: str, lang: str) -> str:
       </div>
     </footer>
   </div>
-  <script src="/js/compliance.js?v=14"></script>
-  <script src="/js/conversion.js?v=2"></script>
+  <script src="/js/compliance.js?v=15"></script>
+  <script src="/js/conversion.js?v=3"></script>
 </body>
 </html>
 """

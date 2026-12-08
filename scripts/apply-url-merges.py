@@ -414,8 +414,8 @@ def write_emergency_hub() -> None:
 
     <p style="margin:24px 0;"><a class="link" href="/diagnostika-almaty/">Диагностика зрения в Алматы →</a> · <a class="link" href="/setchatka-almaty/">Сетчатка →</a> · <a class="link" href="/prices/">Цены →</a></p>
   </div>
-  <script src="/js/conversion.js?v=2"></script>
-  <script src="/js/compliance.js?v=14"></script>
+  <script src="/js/conversion.js?v=3"></script>
+  <script src="/js/compliance.js?v=15"></script>
 </body>
 </html>
 """
@@ -550,7 +550,7 @@ def write_uslugi_catalog() -> None:
       <a href="https://wa.me/77080750180" class="btn btn-outline" target="_blank" rel="noopener" style="margin-left:8px;">WhatsApp Шымкент</a>
     </div>
   </div>
-  <script src="/js/compliance.js?v=14"></script>
+  <script src="/js/compliance.js?v=15"></script>
 </body>
 </html>
 """

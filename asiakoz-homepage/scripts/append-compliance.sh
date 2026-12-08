@@ -15,5 +15,5 @@ append_before_body() {
   fi
 }
 
-append_before_body '<script src="/js/compliance.js?v=14"></script>'
-append_before_body '<script src="/js/conversion.js?v=2"></script>'
+append_before_body '<script src="/js/compliance.js?v=15"></script>'
+append_before_body '<script src="/js/conversion.js?v=3"></script>'

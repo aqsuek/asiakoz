@@ -775,7 +775,7 @@ def write_kk_hub_from_ru(ru_path: Path, kk_path: Path, page_key: str, branch_id:
     <p><a class="btn" href="{wa}" target="_blank" rel="noopener">{cta}</a></p>
     <p><a href="{ru_url}">Орысша нұсқа / RU</a></p>
   </div>
-  <script src="/js/compliance.js?v=14"></script>
+  <script src="/js/compliance.js?v=15"></script>
 </body>
 </html>
 """
@@ -1155,8 +1155,8 @@ def write_html_sitemap(entries: list[tuple[str, str, float]]) -> None:
 {chr(10).join(sections)}
     </section>
   </div>
-  <script src="/js/conversion.js?v=2"></script>
-  <script src="/js/compliance.js?v=14"></script>
+  <script src="/js/conversion.js?v=3"></script>
+  <script src="/js/compliance.js?v=15"></script>
 </body>
 </html>
 """
@@ -1510,7 +1510,7 @@ def noindex_legacy_root_html() -> None:
 
 def inject_conversion_js() -> None:
     """Add conversion.js before compliance.js on static pages missing UTM capture."""
-    tag = '<script src="/js/conversion.js?v=2"></script>'
+    tag = '<script src="/js/conversion.js?v=3"></script>'
     n = 0
     for path in ROOT.rglob("index.html"):
         if any(p in SKIP_DIRS for p in path.parts):
@@ -1521,8 +1521,8 @@ def inject_conversion_js() -> None:
         if is_redirect(html):
             continue
         new_html = html.replace(
-            '<script src="/js/compliance.js?v=14"></script>',
-            f"{tag}\n  <script src=\"/js/compliance.js?v=14\"></script>",
+            '<script src="/js/compliance.js?v=15"></script>',
+            f"{tag}\n  <script src=\"/js/compliance.js?v=15\"></script>",
             1,
         )
         if new_html != html:
