@@ -164,6 +164,108 @@
     document.head.appendChild(style);
   }
 
+  // ---- Google Search → WhatsApp: own prefill so the ad panel counts these chats (codes П01/П02) ----
+  var GOOGLE_KEY = "asiakoz_google_click";
+  var GOOGLE_TTL = 30 * 86400000;
+  var GOOGLE_PREFILL = {
+    ru: "Здравствуйте! Хочу записаться в AsiaKoz. Нашёл вас в Google.",
+    kk: "Сәлеметсіз бе! AsiaKoz клиникасына жазылғым келеді. Google-дан таптым.",
+  };
+  var SITE_PREFILL = [
+    "Здравствуйте! Хочу записаться в AsiaKoz.",
+    "Сәлеметсіз бе! AsiaKoz клиникасына жазылғым келеді.",
+  ];
+
+  function isGoogleAttr(attr) {
+    if (attr.gclid || attr.gbraid || attr.wbraid) return true;
+    var source = String(attr.utm_source || "").toLowerCase();
+    var medium = String(attr.utm_medium || "").toLowerCase();
+    return source.indexOf("google") !== -1 && (medium === "cpc" || medium === "ppc" || medium === "paid");
+  }
+
+  function rememberGoogle(attr) {
+    if (!isGoogleAttr(attr)) return;
+    try {
+      localStorage.setItem(GOOGLE_KEY, JSON.stringify({ at: Date.now(), gclid: attr.gclid || attr.gbraid || attr.wbraid || "" }));
+    } catch (e) {}
+  }
+
+  function cameFromGoogle() {
+    if (isGoogleAttr(readAttr())) return true;
+    try {
+      var g = JSON.parse(localStorage.getItem(GOOGLE_KEY) || "null");
+      return !!(g && g.at && Date.now() - g.at < GOOGLE_TTL);
+    } catch (e) {
+      return false;
+    }
+  }
+
+  function googleText(text, lang) {
+    var t = String(text || "");
+    if (t.indexOf(GOOGLE_PREFILL.ru) === 0 || t.indexOf(GOOGLE_PREFILL.kk) === 0) return t;
+    var useLang = lang;
+    for (var i = 0; i < SITE_PREFILL.length; i++) {
+      if (t.indexOf(SITE_PREFILL[i]) === 0) {
+        useLang = i === 0 ? "ru" : "kk";
+        t = t.slice(SITE_PREFILL[i].length).replace(/^\s+/, "");
+        break;
+      }
+    }
+    // page-specific text: keep it, without a second greeting
+    t = t.replace(/^(Здравствуйте|Сәлеметсіз бе|Салеметсиз бе)!?\s*/i, "");
+    return GOOGLE_PREFILL[useLang] + (t ? "\n\n" + t : "");
+  }
+
+  function rewriteForGoogle(a) {
+    var href = a.getAttribute("href") || "";
+    var phone = href.match(/wa\.me\/\+?(\d+)/) || href.match(/[?&]phone=%2B?\+?(\d+)/);
+    if (!phone) return;
+    var m = href.match(/[?&]text=([^&]*)/);
+    var text = "";
+    try {
+      text = m ? decodeURIComponent(m[1].replace(/\+/g, " ")) : "";
+    } catch (e) {}
+    var next = googleText(text, pageLang());
+    if (next === text) return;
+    a.setAttribute("href", "https://wa.me/" + phone[1] + "?text=" + encodeURIComponent(next));
+  }
+
+  // capture phase: runs before the click opens WhatsApp, on static pages and SPAs alike
+  document.addEventListener(
+    "click",
+    function (e) {
+      var a = e.target && e.target.closest ? e.target.closest('a[href*="wa.me"], a[href*="api.whatsapp.com/send"]') : null;
+      if (!a || !cameFromGoogle()) return;
+      rewriteForGoogle(a);
+    },
+    true
+  );
+
+  // SPA sticky bar opens WhatsApp with window.open (no link to click): rewrite and count it here
+  var nativeOpen = window.open;
+  window.open = function (url) {
+    var args = Array.prototype.slice.call(arguments);
+    var u = String(url || "");
+    if (/wa\.me\/|api\.whatsapp\.com\/send/.test(u)) {
+      if (cameFromGoogle()) {
+        var tmp = document.createElement("a");
+        tmp.setAttribute("href", u);
+        rewriteForGoogle(tmp);
+        args[0] = tmp.getAttribute("href");
+      }
+      if (typeof window.gtag === "function") {
+        window.gtag("event", "conversion", { send_to: "AW-17817733574/ls3DCIGy0ccdEMaTlLBC" });
+      }
+      window.dataLayer = window.dataLayer || [];
+      window.dataLayer.push({ event: "whatsapp_click", link_url: args[0], page_path: location.pathname });
+    }
+    return nativeOpen.apply(window, args);
+  };
+
+  window.asiakozGoogleWa = { fromGoogle: cameFromGoogle, text: googleText };
+
+  rememberGoogle(captureAttribution());
+
   document.addEventListener("DOMContentLoaded", function () {
     if (document.getElementById("root")) return;
     captureAttribution();

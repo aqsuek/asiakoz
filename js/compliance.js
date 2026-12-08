@@ -130,8 +130,9 @@
           link_url: href,
           link_text: (link.textContent || "").trim()
         });
-        if (typeof window.gtag_report_conversion === "function") {
-          window.gtag_report_conversion();
+        // Google Ads: «WhatsApp басу (сайт)» (Контакт). Forms keep the old label.
+        if (typeof window.gtag === "function") {
+          window.gtag("event", "conversion", { send_to: "AW-17817733574/ls3DCIGy0ccdEMaTlLBC" });
         }
       }
 
