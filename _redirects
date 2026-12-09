@@ -78,3 +78,17 @@
 /pelena-pered-glazom-almaty/ /srochnye-simptomy-glaz-almaty/ 301
 /rezkoe-uhudshenie-zreniya-almaty /srochnye-simptomy-glaz-almaty/ 301
 /rezkoe-uhudshenie-zreniya-almaty/ /srochnye-simptomy-glaz-almaty/ 301
+# Old doctor/duplicate folders: real 301 instead of noindex stub (09.12)
+/doctor-gorgani /doctor-ali-keskin/ 301
+/doctor-gorgani/ /doctor-ali-keskin/ 301
+/doctor-gargoni /doctor-ali-keskin/ 301
+/doctor-gargoni/ /doctor-ali-keskin/ 301
+/doctor-tekche /doctor-mehmet-esat-teker/ 301
+/doctor-tekche/ /doctor-mehmet-esat-teker/ 301
+/doctor-madina /doctors/ 301
+/doctor-madina/ /doctors/ 301
+/kk/lazer-almaty /kk/laser/ 301
+/kk/lazer-almaty/ /kk/laser/ 301
+/kk/aktau/* /kk/aqtau/:splat 301
+/index.legacy.html / 301
+/index.legacy / 301

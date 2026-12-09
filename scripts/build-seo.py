@@ -852,7 +852,7 @@ def write_llms() -> None:
         "",
         f"Сайт: {SITE}/",
         f"Sitemap: {SITE}/sitemap.xml",
-        f"HTML sitemap: {SITE}/sitemap.html",
+        f"HTML sitemap: {SITE}/sitemap",
         f"Цены: {SITE}/prices/",
         f"Подробная справка для ИИ-ассистентов (цены, врачи, филиалы): {SITE}/ai/clinic-knowledge.md",
         f"Политика конфиденциальности: {SITE}/politika-konfidentsialnosti/",
@@ -1139,7 +1139,7 @@ def write_html_sitemap(entries: list[tuple[str, str, float]]) -> None:
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Карта сайта AsiaKoz — все страницы</title>
   <meta name="description" content="Полный список страниц сайта AsiaKoz для поиска: филиалы, врачи, услуги, диагнозы, новости. RU и KK." />
-  <link rel="canonical" href="{SITE}/sitemap.html" />
+  <link rel="canonical" href="{SITE}/sitemap" />
   <link rel="stylesheet" href="/css/style.css?v=20261208a" />
 </head>
 <body>
@@ -1696,7 +1696,7 @@ def main() -> None:
     write_llms()
     entries = collect_urls(lastmod_cache)
     # Always include HTML sitemap itself
-    entries.append((f"{SITE}/sitemap.html", TODAY, 0.7))
+    entries.append((f"{SITE}/sitemap", TODAY, 0.7))
     # dedupe again after append
     seen = set()
     deduped = []
