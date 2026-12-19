@@ -1691,6 +1691,9 @@ def main() -> None:
     overrides_script = ROOT / "scripts" / "render-seo-overrides.py"
     if overrides_script.exists():
         subprocess.check_call([sys.executable, str(overrides_script)], cwd=str(ROOT))
+    faq_aeo_script = ROOT / "scripts" / "render-faq-aeo.py"
+    if faq_aeo_script.exists():
+        subprocess.check_call([sys.executable, str(faq_aeo_script)], cwd=str(ROOT))
     trim_long_titles()
     ensure_basic_schema()
     write_llms()
